@@ -2,7 +2,6 @@ import {registerReleaseWorker} from './serviceWorkerRegistration.js';
 import {createGunLibraryCoordinator} from './gunLibraryCoordinator.js';
 import {createPreferenceState,createPreferenceActions} from './preferenceCoordinator.js';
 import {normalizeMeasurementSystem} from './measurementUnits.js';
-import {localizeStaticSettings} from '../apps/web/src/app/localizedSettings.ts';
 import {loadLocale} from '../apps/web/src/localization/runtime.ts';
 import {startGunPreferenceReads} from './gunPreferenceReads.js';
 import {parseAppPath,isAppPath,appPathFor,appTitleFor,isIndexableAppPath,setupForGuide} from './appPaths.js';
@@ -14,7 +13,6 @@ import { resolveRouteView } from '@dryfire/web/route-context';
 import { createInformationBridge } from '@dryfire/web/information-bridge';
 import { PAGE_IDS } from './pageDefinitions.js';
 import { createPracticeGuideBridge } from './practiceGuideBridge.js';
-import {localizeAppShell,localizedShellCopy} from '../apps/web/src/app/localizedShell.ts';
 import { recordFeatureVector, startContinuousListening } from './audio.js';
 import { recognizeRecording } from './recognition.js';
 import { DRILLS, SEQUENCE_DRILLS, advanceDrill, createDrillState, getDrill } from './drills.js';
@@ -198,10 +196,14 @@ async function applyDevicePreferences({appearance:saved,vibrationFeedback:vibrat
   preferenceState.rejected = false;
   applyAppearance();
   await loadLocale(preferenceState.language);
-  refreshAppShellLocale();
+  await refreshAppShellLocale();
   renderInstallStatus();renderDeviceCheck();renderSafetyDisclosure();
 }
-function refreshAppShellLocale(){
+async function refreshAppShellLocale(){
+ const [{localizeStaticSettings},{localizeAppShell,localizedShellCopy}]=await Promise.all([
+  import('../apps/web/src/app/localizedSettings.ts'),
+  import('../apps/web/src/app/localizedShell.ts'),
+ ]);
  const locale=preferenceState.language;
  localizeAppShell(document,locale,localizedShellCopy(translate),(view,activeLocale)=>appPathFor({view,locale:activeLocale}));
  if(!settingsPage)localizeStaticSettings(document,translate,locale);
@@ -462,7 +464,7 @@ function renderSafetyDisclosure(){
   renderSafetySummary();
 }
 async function refreshLocalizedViews(){
-  refreshAppShellLocale();
+  await refreshAppShellLocale();
   renderGunControls();renderPreferences();renderInstallStatus();renderDeviceCheck();renderSettingsOutcome();renderSafetyDisclosure();
   renderClassCards();renderDrillCatalog();renderCustomCatalog();renderLiveButton();renderDrill();
   await Promise.all([practiceController?.refresh(),sessionController?.refresh()]);practiceGuideController?.refreshLocale();soundCheckController?.updateLocale?.();
