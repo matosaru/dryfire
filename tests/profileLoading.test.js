@@ -30,11 +30,11 @@ function setup(gun={id:'a',name:'Test',type:'Handguns'}){
   getCalibrationExamples:jest.fn(async()=>[{kind:'noise'}]),getSetting:jest.fn(async(key)=>key==='appearance'?'light':true),
   normalizeAudioPreferences,normalizeMeasurementSystem,normalizeEnabledLabels,initialEnabledLabels,normalizeMaxResults,currentDrill:jest.fn(id=>id==='valid'?{id}:null),
   sessionController:{reset:jest.fn()},practiceController:{reset:jest.fn()},customEditor:{reset:jest.fn()},DRILLS:[{id:'valid',title:'Valid sequence'}],
-  loadLocale:jest.fn(async()=>{}),localizeAppShell:jest.fn(),localizeStaticSettings:jest.fn(),localizedShellCopy:jest.fn(()=>({})),appURLs:false,appPathFor:jest.fn(()=>'/'),renderInstallStatus:jest.fn(),renderDeviceCheck:jest.fn(),renderSafetyDisclosure:jest.fn(),applyAppearance:jest.fn(),selectDrillCollection:jest.fn(),renderGunControls:jest.fn(),renderClassCards:jest.fn(),renderDrillCatalog:jest.fn(),
+  loadLocale:jest.fn(async()=>{}),refreshAppShellLocale:jest.fn(async()=>{}),localizeAppShell:jest.fn(),localizeStaticSettings:jest.fn(),localizedShellCopy:jest.fn(()=>({})),appURLs:false,appPathFor:jest.fn(()=>'/'),renderInstallStatus:jest.fn(),renderDeviceCheck:jest.fn(),renderSafetyDisclosure:jest.fn(),applyAppearance:jest.fn(),selectDrillCollection:jest.fn(),renderGunControls:jest.fn(),renderClassCards:jest.fn(),renderDrillCatalog:jest.fn(),
   renderCustomCatalog:jest.fn(),resetDrill:jest.fn(),renderPreferences:jest.fn(),renderHome:jest.fn(async()=>{}),
  };
  bindPreferenceContext(context);
- const load=vm.runInNewContext(extract('function historyDisabled(', 'const liveHandlers')+'\n'+extract('function liveText(', 'function bindSettings(')+'\n'+extract('async function loadDevicePreferences()','function renderPreferences()')+'\n'+extract('function renderModelNotice(', 'function learningProps(')+'\n'+extract('async function loadActiveGun(','function openGunSetup(')+'\n({load:loadActiveGun,loadPreferences:loadDevicePreferences});',context);
+ const load=vm.runInNewContext(extract('function historyDisabled(', 'const liveHandlers')+'\n'+extract('function liveText(', 'function bindSettings(')+'\n'+extract('async function loadDevicePreferences()','async function refreshAppShellLocale()')+'\n'+extract('function renderModelNotice(', 'function learningProps(')+'\n'+extract('async function loadActiveGun(','function openGunSetup(')+'\n({load:loadActiveGun,loadPreferences:loadDevicePreferences});',context);
  return{context,...load};
 }
 test('profile loading preserves owned values, preference normalization and final reset/render state',async()=>{
