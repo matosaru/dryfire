@@ -2,7 +2,7 @@
   "version": 1,
   "measuredOn": "2026-11-29",
   "applicationRevision": "7f1b148e0ac996e68a0b87e901d8812e0f0bfd04",
-  "note": "Accepted transfer and asset baseline for localization release 0.8.13. Public and preview artifacts were built from the same immutable application revision; browser runtime timing gates remain enabled and use that revision as their matched reference.",
+  "note": "Accepted transfer and asset baseline for localization release 0.8.13. Gzip values were measured with the CI Node.js v22.23.5 runtime to avoid zlib-version variance. Public and preview artifacts were built from the same immutable application revision; browser runtime timing gates remain enabled and use that revision as their matched reference.",
   "editions": {
     "public": {
       "version": 1,
@@ -163,7 +163,7 @@
       "critical": {
         "js": {
           "raw": 165065,
-          "gzip": 51413,
+          "gzip": 51425,
           "files": [
             "/assets/drills-BZ0odwIT.js",
             "/assets/index-BVjdcOYl.js",
