@@ -65,7 +65,8 @@
     "pretypecheck": "npm run localization:compile",
     "prelint:components": "npm run localization:compile",
     "prelint:runtime": "npm run localization:compile",
-    "preverify:architecture": "npm run localization:compile"
+    "preverify:architecture": "npm run localization:compile",
+    "pretest:seo": "npm run localization:compile"
   },
   "dependencies": {
     "@capacitor/core": "^8.0.0",
