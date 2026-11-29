@@ -2,7 +2,8 @@ import { readFileSync } from 'node:fs';
 import { resolve, relative, dirname } from 'node:path';
 
 export const lazyStyleOwners = Object.freeze({
-  'src/optional/progressView.js': Object.freeze(['packages/ui/src/ProgressContent/ProgressContent.css'])
+  'src/optional/progressView.js': Object.freeze(['packages/ui/src/ProgressContent/ProgressContent.css']),
+  'apps/web/src/app/historyPage.tsx': Object.freeze(['packages/ui/src/HistoryDeleteControl/HistoryDeleteControl.css'])
 });
 
 export function lazyStyleSources() {

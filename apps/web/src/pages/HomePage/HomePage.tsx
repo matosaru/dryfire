@@ -1,5 +1,5 @@
 import {GunContext} from '@dryfire/ui/GunContext';
-import {useLocaleMessages} from '../../localization/runtime.ts';
+import {useLocaleMessages} from '../../localization/react.ts';
 export type HomePageProps={gunName?:string;contextHidden?:boolean;training?:string;events?:number;accuracy?:string;onNavigate?:(view:string)=>void};
 /** Stateless presentation; the existing feature retains gun-scoped reads and recognition readiness. */
 export function HomePage({gunName='',contextHidden=false,training='0 / 32',events=0,accuracy='—',onNavigate}:HomePageProps){const {t}=useLocaleMessages('home');return <><article className="welcome-card"><h2 id="home-title">{t('welcome.title')}</h2><p>{t('welcome.lineOne')}<br/>{t('welcome.lineTwo')}</p><span className="orange-rule"></span></article>

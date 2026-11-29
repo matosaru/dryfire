@@ -1,6 +1,6 @@
 # Application localization refactor plan — CHG-070
 
-**Status:** Corrective runtime localization is implemented and locally validated on `codex/environment-recovery-2026-11-19`. Settings dynamic summaries, retained Practice and Sequence setup labels, page headings and guide content refresh from the active YAML catalog; input drafts and local training data are preserved. Unit, smoke, type, lint, architecture, localization, docs, English visual, public build and preview build gates pass. Exact live-build identity from the cropped screenshot URL remains unverified. `b` and `main` are unchanged; version remains 0.8.0, with no release prepared.
+**Status:** Localization fixes are complete on feature branch `localisation`, pending final artifact verification and push. This pass fixed locale-dependent SSR sentinels, path-authoritative language selection, retained Settings/Practice/Sequence refresh, guide examples, a fragile public stylesheet selection, and first-render edition visibility on Drills. It also corrected an offline asset test to select JavaScript bundles. Jest passes **1,336 tests**, all focused checks pass, and the full pinned Chromium suite passes **112 / 117** (5 skipped). Docs, lint, catalog, type, architecture and smoke checks pass. Exact live-build identity from the owner's cropped screenshot remains unverified. `b` and `main` are unchanged; version remains **0.8.0**; no release is prepared.
 **Scope requested:** English remains the default; add English, German and Dutch; put user-facing copy in page-and-language YAML files plus one shared common-message file; support parameterized messages; allow language selection in Settings; preserve correct SEO; require tests to pass. Visual tests are required for the English release only.
 
 ## Final acceptance status (2026-11-21)
@@ -37,6 +37,17 @@ The owner's screenshots show German header/navigation and portions of Settings, 
 | **Total remaining** | **Engineering work** | **0 h** |
 
 These are forward estimates only. Time spent on this analysis/documentation update was not tracked; do not count it as implementation time. Fluent German/Dutch review and the owner's final browser/device acceptance are outside the engineering estimate. The user-requested policy remains: visual screenshots are English-only; German/Dutch correctness must be covered by runtime/unit/accessibility assertions.
+
+## Final runtime completion pass — 2026-11-29
+
+| Ticket | Summary | Status |
+| --- | --- | --- |
+| LOC-16 Static locale catalog ownership | Install the selected generated catalog before static app/manual rendering so default and localized SSR never emits translation-key sentinels. | Done; covered by template parity and localized public route tests. |
+| LOC-17 Public stylesheet ownership | Generate public documents using the CSS linked from the app entry HTML, not Rollup's unstable first CSS asset (which may be a lazy page stylesheet). | Done; public mobile screenshots pass after rebuild. |
+| LOC-18 First-render feature edition state | Pass edition-owned custom-drill visibility into the first React Drills render; fix offline tests to import only `.js` assets. | Done; covered by Drills unit test and edition/offline browser tests. |
+| LOC-19 Final acceptance and branch update | Run full unit, localization, architecture, docs, build/artifact and pinned English Chromium checks; push completed feature to `localisation` only. | In progress pending preview/public artifact verification and push. |
+
+Validation: Jest **196 suites / 1,336 tests**, typecheck, `localization:complete`, architecture verification, both linters, smoke **16/16**, docs check, focused browser reruns, and pinned full Chromium **112 passed / 5 skipped / 0 failed**. Preview/public artifact and profile checks are completing. Version stays **0.8.0** until the feature is complete; this update does not change `b` or `main`.
 
 **Tracked corrective increment — 2026-11-21:** Fixed locale refresh for retained Settings, Practice and Sequence copy, including labels created before their lazy React owners mount. Added retained-form and end-to-end German/Dutch assertions for summaries, titles, setup labels, sound steps, route changes and draft preservation. Full validation passes: Jest **189 suites / 1,319 tests**, smoke **16/16**, typecheck, both linters, architecture, localization completeness, docs, public and preview artifacts; pinned visual suite **181 passed / 38 skipped / 0 failed**. Regenerated the 10 English guide animations from the pinned browser. Active elapsed time is approximately **45 minutes (0.75 h)**, including verification waits. Live version/deployment correlation remains unverified because the screenshot URL is cropped. No version bump, release or deployment; `b` and `main` remain unchanged.
 

@@ -1,7 +1,7 @@
 import { PageHeading } from '@dryfire/ui/PageHeading';
 import { InformationCard } from '@dryfire/ui/InformationCard';
 import {EmailContact} from './EmailContact.tsx';
-import {useLocaleMessages} from '../../localization/runtime.ts';
+import {useLocaleMessages} from '../../localization/react.ts';
 
 export interface ContactPageProps { onBack?: () => void }
 

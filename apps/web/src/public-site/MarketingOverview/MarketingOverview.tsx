@@ -3,7 +3,7 @@ import {InformationCard} from '@dryfire/ui/InformationCard';
 // @ts-expect-error Shared runtime mode registry remains JavaScript.
 import {PRACTICE_MODE_IDS} from '../../../../../src/practiceModes.js';
 import {guidePathFor} from '../../../../../src/appPaths.js';
-import {useLocaleMessages} from '../../localization/runtime.ts';
+import {useLocaleMessages} from '../../localization/react.ts';
 export type MarketingOverviewProps={full?:boolean;variant?:'overview'|'links';afterIntro?:ReactNode;namespace?:'about'|'public-site'};
 /** Retained marketing content, shared by About and the public mode directory. */
 export function MarketingOverview({full=false,variant='overview',afterIntro,namespace='about'}:MarketingOverviewProps){

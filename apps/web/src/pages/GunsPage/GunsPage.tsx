@@ -1,4 +1,4 @@
-import {useLocaleMessages} from '../../localization/runtime.ts';
+import {useLocaleMessages} from '../../localization/react.ts';
 export type GunProfile = {id:string;name?:string;type?:string;needsDetails?:boolean};
 export type GunLibraryRow = {gun:GunProfile;image:string;triggerReady:boolean;optionalReady:number;samples:number;presets:number};
 export type GunsPageProps = {

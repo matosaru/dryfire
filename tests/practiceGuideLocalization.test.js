@@ -3,9 +3,12 @@
  * @jest-environment-options {"customExportConditions":["node","node-addons"]}
  */
 import '@dryfire/testing/setup';
+import {act} from '@testing-library/react';
 import {serialize,deserialize} from 'node:v8';
 import {renderPageTemplates} from '../tools/page-templates.mjs';
 import {createPracticeGuideController} from '../src/practiceGuideController.js';
+import {mountGuidePage} from '../apps/web/src/app/guidePage.tsx';
+import {mountGuideContents} from '../apps/web/src/app/guideContents.tsx';
 import {loadLocale} from '../apps/web/src/localization/runtime.ts';
 const originalClone=globalThis.structuredClone;
 beforeAll(()=>{globalThis.structuredClone=value=>deserialize(serialize(value));});
@@ -20,6 +23,20 @@ test('an already open guide refreshes all retained guidance after locale changes
  expect(document.getElementById('practiceGuideKind')).toHaveTextContent('ÜBUNGSANLEITUNG');
  expect(document.getElementById('practiceGuideName').textContent).not.toBe('Single trigger press');
  expect(document.getElementById('practiceGuideSteps').textContent).not.toContain('Wait');
+});
+test('retained guide example labels follow locale changes after mounting',async()=>{
+ await loadLocale('en');document.body.innerHTML=renderPageTemplates('{{app}}');
+ const controller=createPracticeGuideController({onBack:()=>{}});let exampleView,pageView;
+ controller.open({type:'practice',mode:'single',gunId:'gun-a',routeKey:'setup-a',config:{repetitions:2}});
+ act(()=>{controller.connectView((...args)=>exampleView=mountGuideContents(...args));controller.connectPage((...args)=>pageView=mountGuidePage(...args));});
+ await loadLocale('de');act(()=>controller.refreshLocale());
+ const guide=document.getElementById('practiceGuideView');
+ expect(guide?.querySelector('.guide-example-label')).toHaveTextContent('SIMULIERTES BEISPIEL');
+ expect(guide?.querySelector('.practice-counters > div:nth-child(2) > span')).toHaveTextContent('Klicks');
+ expect(guide?.querySelector('#example-practiceCompletedLabel')).toHaveTextContent('Versuche');
+ expect(guide?.querySelector('#example-practiceRemainingLabel')).toHaveTextContent('Übrig');
+ expect(guide?.querySelector('#practiceGuidePlayBtn')).toHaveTextContent('Beispiel abspielen');
+ act(()=>{exampleView?.dispose();pageView?.dispose();});
 });
 test.each([
  ['de','Beispiel abspielen','Beispiel stoppen','Beispiel: Das Mikrofon hört zu.'],

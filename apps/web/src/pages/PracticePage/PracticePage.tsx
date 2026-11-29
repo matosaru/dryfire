@@ -5,7 +5,7 @@ import type {ReactNode} from 'react';
 import {PageHeading} from '@dryfire/ui/PageHeading';
 import {PracticeRun} from '@dryfire/ui/PracticeRun';
 import {PracticeReview} from '@dryfire/ui/PracticeReview';
-import {useLocaleMessages} from '../../localization/runtime.ts';
+import {useLocaleMessages} from '../../localization/react.ts';
 import {sessionUiLabels} from '../../app/sessionUiLabels.ts';
 export type PracticePageProps={title?:string;mode?:string;gunName?:string;contextHidden?:boolean;guideHidden?:boolean;guideHref?:string;configure?:ReactNode;run?:ReactNode;review?:ReactNode;steps?:ReactNode;presetName?:string;onBack?:()=>void;onGuide?:React.MouseEventHandler<HTMLAnchorElement>;onAction?:(id:string)=>void};
 /** Shared parent source; native configuration and child-root lifetimes may be retained explicitly. */

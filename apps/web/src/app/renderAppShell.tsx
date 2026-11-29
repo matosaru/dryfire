@@ -3,13 +3,15 @@ import { AppShell } from '@dryfire/ui/AppShell';
 import { GunSwitcher } from '@dryfire/ui/GunSwitcher';
 import { SafetyDisclosure } from '@dryfire/ui/SafetyDisclosure';
 import { SafetyDialog } from '@dryfire/ui/SafetyDialog';
-import {LocalizationProvider,type AppLocale,type Catalog} from '../localization/runtime.ts';
+import {type AppLocale,type Catalog} from '../localization/runtime.ts';
+import {LocalizationProvider} from '../localization/react.ts';
 import english from '../localization/generated/catalog.en.ts';
 import german from '../localization/generated/catalog.de.ts';
 import dutch from '../localization/generated/catalog.nl.ts';
 
 const catalogs:Record<AppLocale,Catalog>={en:english,de:german,nl:dutch};
-const labelsFor=(catalog:Catalog)=>{const text=(key:string,parameters:Record<string,string|number>={})=>{const value=catalog.common[key];if(typeof value!=='string')throw new Error(`Missing shared shell message: ${key}`);return value.replace(/\{\{(\w+)\}\}/g,(_match,name)=>String(parameters[name]??''));};return{
+export function interpolateShellMessage(value:string,parameters:Record<string,string|number>={}){return value.replace(/\{\{(\w+)\}\}/g,(_match,name)=>String(parameters[name]??''));}
+export const labelsFor=(catalog:Catalog)=>{const text=(key:string,parameters:Record<string,string|number>={})=>{const value=catalog.common[key];if(typeof value!=='string')throw new Error(`Missing shared shell message: ${key}`);return interpolateShellMessage(value,parameters);};return{
  header:{home:text('header.home'),about:text('header.about'),contact:text('header.contact'),settings:text('header.settings'),information:text('header.information'),beta:text('header.beta')},
  navigation:{home:text('navigation.home'),learn:text('navigation.learn'),drills:text('navigation.drills'),history:text('navigation.history')},
  navigationLabel:text('navigation.label'),

@@ -3,7 +3,7 @@ import {PageHeading} from '@dryfire/ui/PageHeading';
 import type {ReactNode} from 'react';
 import {DrillCard,type DrillCardProps} from '@dryfire/ui/DrillCard';
 import {PracticeCatalog} from '@dryfire/ui/PracticeCatalog';
-import {useLocaleMessages} from '../../localization/runtime.ts';
+import {useLocaleMessages} from '../../localization/react.ts';
 // @ts-expect-error Product drill definitions remain shared JavaScript.
 import {PRACTICE_MODE_IDS} from '../../../../../src/practiceModes.js';
 type PracticeModeDefinition={id:string};

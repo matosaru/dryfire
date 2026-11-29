@@ -1,5 +1,5 @@
 import {useState} from 'react';
-import {useLocaleMessages} from '../../localization/runtime.ts';
+import {useLocaleMessages} from '../../localization/react.ts';
 
 export const CONTACT_EMAIL='easydryfire@gmail.com';
 

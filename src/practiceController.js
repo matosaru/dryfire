@@ -12,8 +12,6 @@ import { requestFeedbackVibration } from './feedback.js';
 import { readNumberInput } from './inputLimits.js';
 import {materializeStaticCatalog} from './staticCatalog.js';
 import {formatLocaleNumber,translate} from '../apps/web/src/localization/runtime.ts';
-import {translateAudioStatus} from './localizedAudioStatus.js';
-import {localizeRetainedSetup} from '../apps/web/src/localization/retainedSetup.ts';
 
 const $ = id => document.getElementById(id);
 
@@ -22,6 +20,9 @@ export function createPracticeController({ getContext, titleFor, ensureSafe, onN
   onProcessing, vibrationEnabled, onVibration, onCatalogLock, loadPresentation = () => import('./sessionPresentation.js') }) {
   let presentation;
   const preparePresentation = async () => presentation ??= await loadPresentation();
+  let audioStatusModule,audioStatusModulePromise;
+  const prepareAudioStatus=()=>audioStatusModulePromise??=import('./localizedAudioStatus.js').then(module=>(audioStatusModule=module));
+  const localizeSetup=()=>import('../apps/web/src/localization/retainedSetup.ts').then(module=>module.localizeRetainedSetup($('practiceConfigure'),'practice')).catch(onError);
   let mode = 'single', state = null, review = null, microphone = null, cue = null, abortCapture = null;
   let pending = false, saving = false, closing = false, saveError = null, savedRevision = null;
   let operation = 0, captureToken = 0, readToken = 0, timer = null, tickQueued = false, interruption = null;
@@ -194,7 +195,7 @@ export function createPracticeController({ getContext, titleFor, ensureSafe, onN
     const session = await startContinuousListening({ sensitivity: context.sensitivity, audioPreferences: context.audioPreferences, onProcessing,
       onLevel: level => { if (capture === captureToken) receiveLevel(level); },
       signal: abortCapture.signal, detectionEnabled: false,
-      onState: status => { if (capture === captureToken) onStatus(translateAudioStatus(status)); },
+      onState: status => { if (capture === captureToken) onStatus(audioStatusModule?.translateAudioStatus(status)??status); },
       onError: error => { if (capture === captureToken) interrupt('microphone-failure').then(() => onError(error)).catch(onError); },
       onEvent: (pcm, sampleRate, timing) => {
         enqueue(async () => {
@@ -283,11 +284,11 @@ export function createPracticeController({ getContext, titleFor, ensureSafe, onN
   async function open(id, config = null) {
     if (locked() || getContext().available === false || !practiceDefinition(id)) return;
     const token = ++readToken, owner = getContext().gun?.id;
-    await configQueue; const [saved] = await Promise.all([getGunSetting('practiceConfig', {}, owner), preparePresentation()]);
+    await configQueue; const [saved] = await Promise.all([getGunSetting('practiceConfig', {}, owner), preparePresentation(),prepareAudioStatus()]);
     if (token !== readToken || owner !== getContext().gun?.id || locked() || getContext().available === false) return;
     routeKey = crypto.randomUUID(); mode = id; state = null; review = null; saveError = null; savedRevision = null;
     try { fillConfig(config || saved[id] || {}); } catch { fillConfig({}); }
-    changed(); await onNavigate('practice');localizeRetainedSetup($('practiceConfigure'),'practice'); $('practice-title').setAttribute('tabindex', '-1'); $('practice-title').focus();
+    changed(); await onNavigate('practice');await localizeSetup(); $('practice-title').setAttribute('tabindex', '-1'); $('practice-title').focus();
   }
   async function showRecord(record) {
     if (locked() || record.gunId !== getContext().gun?.id || record.kind !== 'practice') return;
@@ -341,7 +342,7 @@ export function createPracticeController({ getContext, titleFor, ensureSafe, onN
     return true;
   }
   function connectPage(mount,onGuide){if(page||locked())return false;page=mount($('practiceView'),{onBack,onGuide});render();return true;}
-  function refresh(){render();localizeRetainedSetup($('practiceConfigure'),'practice');}
+  function refresh(){render();return page?localizeSetup():Promise.resolve();}
   return { practiceMode:()=>mode, connectPage,hasPage:()=>!!page,updateContext:props=>page?.update(props),connectView, open, showRecord, guideContext, interrupt, locked, routeKey: () => routeKey, hasUnsavedResults: () => !!saveError, renderCatalog, refresh, flush: () => Promise.all([configQueue, queue]),
     reset() { if (!locked()) { readToken++; routeKey = null; state = null; review = null; saveError = null; savedRevision = null; } } };
 }

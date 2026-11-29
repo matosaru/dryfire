@@ -3,7 +3,7 @@ import { createRoot, type Root } from 'react-dom/client';
 import { flushSync } from 'react-dom';
 import { BrandHeaderContent } from '@dryfire/ui/BrandHeader';
 import { BottomNavigationContent } from '@dryfire/ui/BottomNavigation';
-import {useLocaleMessages} from '../localization/runtime.ts';
+import {useLocaleMessages} from '../localization/react.ts';
 import {appPathFor} from '../../../../src/appPaths.js';
 import type { ChromeFactory } from './chromeBridge.ts';
 

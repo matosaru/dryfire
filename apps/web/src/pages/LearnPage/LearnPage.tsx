@@ -3,7 +3,7 @@ import {PageHeading} from '@dryfire/ui/PageHeading';
 import type {ReactNode} from 'react';
 import {SoundCard,type SoundCardProps} from '@dryfire/ui/SoundCard';
 import {TriggerProfileStatus,type TriggerProfileQuality} from '@dryfire/ui/TriggerProfileStatus';
-import {useLocaleMessages} from '../../localization/runtime.ts';
+import {useLocaleMessages} from '../../localization/react.ts';
 export type LearnCardProps=Omit<SoundCardProps,'messages'>;
 export type LearnPageProps={cards?:LearnCardProps[];locked?:boolean;calibration?:ReactNode;triggerQuality?:TriggerProfileQuality;profileCss?:string;gunName?:string;contextHidden?:boolean;notice?:string;noticeHidden?:boolean;optionalOpen?:boolean;calibrationOpen?:boolean;listenDisabled?:boolean;onBack?:()=>void;onSoundCheck?:()=>void;onTestLearnedSounds?:()=>void};
 const emptyQuality:TriggerProfileQuality={status:'needs-samples',sampleCount:0,needed:3,outlierIndexes:[]};

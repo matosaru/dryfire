@@ -1,7 +1,7 @@
 import {GunContext} from '@dryfire/ui/GunContext';
 import {PageHeading} from '@dryfire/ui/PageHeading';
 import {normalizeMeasurementSystem} from '../../../../../src/measurementUnits.js';
-import {useLocaleMessages} from '../../localization/runtime.ts';
+import {useLocaleMessages} from '../../localization/react.ts';
 
 export function SoundCheckPage({gunName,measurementSystem='metric'}:{gunName?:string;measurementSystem?:string}){const {t}=useLocaleMessages('sound-check'),{t:common}=useLocaleMessages('common'),system=normalizeMeasurementSystem(measurementSystem);return <>
  <PageHeading id="soundCheck-title" title={t('page.title')} eyebrow={t('page.eyebrow')} backLabel={common('navigation.back')} reactBack={false}/>

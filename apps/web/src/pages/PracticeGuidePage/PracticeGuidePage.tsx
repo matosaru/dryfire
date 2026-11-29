@@ -5,7 +5,7 @@ import {PracticeRun} from '@dryfire/ui/PracticeRun';
 import {PracticeReview} from '@dryfire/ui/PracticeReview';
 import {SequenceRun} from '@dryfire/ui/SequenceRun';
 import {SequenceReview} from '@dryfire/ui/SequenceReview';
-import {useLocaleMessages} from '../../localization/runtime.ts';
+import {useLocaleMessages} from '../../localization/react.ts';
 import {sessionUiLabels} from '../../app/sessionUiLabels.ts';
 export type PracticeGuidePageProps={title?:string;texts?:Record<string,string>;sequence?:ReactNode;steps?:ReactNode;example?:ReactNode;early?:boolean;sequenceHidden?:boolean;examplesHidden?:boolean;onBack?:()=>void;onAction?:(id:string)=>void};
 /** Shared parent source; native configuration and child-root lifetimes may be retained explicitly. */

@@ -16,9 +16,11 @@ export function createGuideExampleRenderer(doc) {
   const details = row => practiceResultDetails(row, { node, titleFor });
   const resultDetails = row => sequenceResultDetails(row, { node, titleFor });
   let view=null;
+  let currentFrame=null,currentGuide=null;
   const models={};
   const present=key=>model=>{models[key]=model;if(!view)return false;view[key](model);return true;};
   const render = (frame, guide) => {
+    currentFrame=frame;currentGuide=guide;
     const { state, config, atMs: now } = frame;
     const sequence = guide.kind === 'sequence', review = state?.phase === 'review';
     for (const type of ['practice', 'session']) {
@@ -46,6 +48,6 @@ export function createGuideExampleRenderer(doc) {
       } });
     doc.getElementById('practiceGuideExample').dataset.phase = frame.phase;
   };
-  render.connectView=(mount,onAction)=>{if(view)return false;view=mount(doc,{models,titleFor,onAction});return true;};
+  render.connectView=(mount,onAction)=>{if(view)return false;view=mount(doc,{models,titleFor,onAction});if(currentFrame&&currentGuide)render(currentFrame,currentGuide);return true;};
   return render;
 }

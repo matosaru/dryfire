@@ -3,7 +3,7 @@ import {SettingsAction} from '../../features/settings/components/SettingsAction/
 import {GunContext} from '@dryfire/ui/GunContext';
 import {SettingsSection} from '../../features/settings/components/SettingsSection/index.ts';
 import {PageHeading} from '@dryfire/ui/PageHeading';
-import {useLocaleMessages} from '../../localization/runtime.ts';
+import {useLocaleMessages} from '../../localization/react.ts';
 import type {ReactNode,ChangeEventHandler} from 'react';
 export type SettingsState={gunName?:string;language?:'en'|'de'|'nl';contextHidden?:boolean;installationOpen?:boolean;texts?:Record<string,string>;disabled?:Record<string,boolean>};
 export type SettingsPageProps={state?:SettingsState;fileInput?:ReactNode;preview?:ReactNode;onBack?:()=>void;onAction?:(id:string)=>void;onPreference?:(id:string,value:string|boolean)=>void;onImport?:ChangeEventHandler<HTMLInputElement>};

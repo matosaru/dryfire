@@ -6,7 +6,7 @@ import{transform}from'lightningcss';
 import{PublicPage}from'../apps/web/src/public-site/PublicPage/PublicPage.tsx';
 import{PUBLIC_ROUTES,ALL_PUBLIC_ROUTES,CANONICAL_ORIGIN,publicAssetPath,sitemapXML,robotsTXT}from'../site/routes.js';
 import{publicLocaleCatalog}from'../site/locales.js';
-import{LocalizationProvider}from'../apps/web/src/localization/runtime.ts';
+import{LocalizationProvider}from'../apps/web/src/localization/react.ts';
 import{minifyProductionHtml,prioritizeAppStyles}from'./minify-html.mjs';
 import{prerenderAppScreen}from'./app-document.mjs';
 import{renderNotFoundHTML}from'../site/fallbacks.js';
@@ -33,12 +33,14 @@ export function publicPagesPlugin(){return{name:'public-pages',generateBundle:{o
  const css=transform({filename:'public-site.css',code:Buffer.from(readFileSync('apps/web/src/public-site/PublicPage/PublicPage.css')),minify:true}).code;
  const name=`assets/public-site-${createHash('sha256').update(css).digest('hex').slice(0,8)}.css`;
  this.emitFile({type:'asset',fileName:name,source:css});
- const shared=Object.keys(bundle).find(file=>file.endsWith('.css')&&file!==name);
- if(!shared)throw new Error('Public pages need the existing shared application styles.');
  const index=bundle['index.html'];if(index?.type!=='asset')throw new Error('Public pages require the compiled app document.');
  const app=String(index.source);
+ // Use the CSS linked by the application entry document. Picking the first
+ // stylesheet in Rollup's bundle is unstable: lazy page CSS can precede it.
+ const shared=[...app.matchAll(/<link[^>]+href="\/([^\"]+\.css)"/g)].map(match=>match[1]);
+ if(!shared.length)throw new Error('Public pages need the application entry stylesheet.');
  for(const route of ALL_PUBLIC_ROUTES){
-  const html=route.appView?appDocumentHead(prerenderAppScreen(app,route),route):renderPublicHTML(route,[shared,name]);
+  const html=route.appView?appDocumentHead(prerenderAppScreen(app,route),route):renderPublicHTML(route,[...shared,name]);
   const release=app.match(/data-release-id="([a-f0-9]{64})"/)?.[1];
   const versioned=release&&!html.includes('data-release-id=')?html.replace('<html',`<html data-release-id="${release}"`):html;
   const source=await minifyProductionHtml(prioritizeAppStyles(versioned));

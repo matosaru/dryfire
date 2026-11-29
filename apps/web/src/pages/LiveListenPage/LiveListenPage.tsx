@@ -4,7 +4,7 @@ import {LiveModePanel} from '../../features/live-listen/components/LiveModePanel
 import {GunContext} from '@dryfire/ui/GunContext';
 import {PageHeading} from '@dryfire/ui/PageHeading';
 import type {LiveListenState} from '../../features/live-listen/index.ts';
-import {useLocaleMessages} from '../../localization/runtime.ts';
+import {useLocaleMessages} from '../../localization/react.ts';
 export type {LiveListenState} from '../../features/live-listen/index.ts';
 export type LiveListenPageProps={state?:LiveListenState;onBack?:()=>void;onAction?:(id:string)=>void;onChange?:(id:string)=>void};
 /** Live presentation only: microphone, recognition, persistence and timing remain feature-owned. */

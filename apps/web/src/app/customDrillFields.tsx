@@ -2,7 +2,7 @@ import {StrictMode} from 'react';
 import {createRoot} from 'react-dom/client';
 import {flushSync} from 'react-dom';
 import {CustomDrillFields,type CustomDrillFieldsProps,type CustomDrillMessages} from '@dryfire/ui/CustomDrillEditor';
-import {useLocaleMessages} from '../localization/runtime.ts';
+import {useLocaleMessages} from '../localization/react.ts';
 type State=Omit<CustomDrillFieldsProps,'onAdd'|'onCancel'|'onStep'>;
 type Actions=Pick<CustomDrillFieldsProps,'onAdd'|'onCancel'|'onStep'>;
 function LocalizedCustomDrillFields(props:CustomDrillFieldsProps){if(props.title!==undefined&&typeof props.title!=='string')throw new TypeError('Custom drill title must be text.');const {t}=useLocaleMessages('drills'),{t:common}=useLocaleMessages('common');const messages:CustomDrillMessages={create:t('editor.create'),edit:t('editor.edit'),name:t('editor.name'),namePlaceholder:t('editor.namePlaceholder'),sequence:t('editor.sequence'),actionOrder:t('editor.actionOrder'),removeAction:index=>t('editor.removeAction',{index}),moveAction:(direction,index)=>t('editor.moveAction',{direction,index}),up:t('editor.up'),down:t('editor.down'),addSound:t('editor.addSound'),addAction:t('editor.addAction'),reorderHint:t('editor.reorderHint'),save:t('editor.save'),cancel:t('editor.cancel'),sounds:{draw:common('sound.draw'),rack:common('sound.rack'),trigger:common('sound.trigger'),reload:common('sound.reload')}};const stepLabels=props.stepLabels?.map(label=>messages.sounds[label as keyof CustomDrillMessages['sounds']]??label);return <CustomDrillFields {...props} title={undefined} stepLabels={stepLabels} messages={messages}/>;}

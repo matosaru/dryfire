@@ -2,6 +2,7 @@ import {registerReleaseWorker} from './serviceWorkerRegistration.js';
 import {createGunLibraryCoordinator} from './gunLibraryCoordinator.js';
 import {createPreferenceState,createPreferenceActions} from './preferenceCoordinator.js';
 import {normalizeMeasurementSystem} from './measurementUnits.js';
+import {localizeStaticSettings} from '../apps/web/src/app/localizedSettings.ts';
 import {loadLocale} from '../apps/web/src/localization/runtime.ts';
 import {startGunPreferenceReads} from './gunPreferenceReads.js';
 import {parseAppPath,isAppPath,appPathFor,appTitleFor,isIndexableAppPath,setupForGuide} from './appPaths.js';
@@ -13,6 +14,7 @@ import { resolveRouteView } from '@dryfire/web/route-context';
 import { createInformationBridge } from '@dryfire/web/information-bridge';
 import { PAGE_IDS } from './pageDefinitions.js';
 import { createPracticeGuideBridge } from './practiceGuideBridge.js';
+import {localizeAppShell,localizedShellCopy} from '../apps/web/src/app/localizedShell.ts';
 import { recordFeatureVector, startContinuousListening } from './audio.js';
 import { recognizeRecording } from './recognition.js';
 import { DRILLS, SEQUENCE_DRILLS, advanceDrill, createDrillState, getDrill } from './drills.js';
@@ -43,7 +45,6 @@ import {materializeStaticCatalog} from './staticCatalog.js';
 import {renderLegacyPracticeCatalog as updateLegacyPracticeCatalog} from './optional/localizedDrillCatalog.js';
 import { afterPaint } from './afterPaint.js';
 import {formatLocaleDate,formatLocaleNumber,translate} from '../apps/web/src/localization/runtime.ts';
-import {translateAudioStatus,translateApplicationError} from './localizedAudioStatus.js';
 
 const labelMeta = {
   draw: { tone: 'blue' },
@@ -64,6 +65,7 @@ async function missingSequence(){await switchView('drills');setMessage(translate
 async function openAppEntry(entry){
   await applyRouteLocale(entry);
   if(entry.view==='practiceGuide' && entry.guideId) return openPublicGuide(entry.guideId);
+  if(entry.view==='gunSetup'){await loadProfilePages();return openGunSetup(activeGun);}
   if((!activeGun||activeGun.needsDetails) && ['practice','session'].includes(entry.view)){pendingEntry=entry;openGunSetup(activeGun);return;}
   if(entry.mode)return practiceController.open(entry.mode);
   if(entry.view==='session'){
@@ -133,6 +135,7 @@ let homeRenderToken = 0;
 let homePage, homePagePending, profilePages;
 let settingsPage,settingsPagePromise;
 let learnPage;
+let learnPageModule,learnPagePending;
 let soundCheckController,soundCheckPage,soundCheckPending;
 let legacyHistoryRenderer;
 let livePage,livePageModule,livePagePending;
@@ -195,6 +198,13 @@ async function applyDevicePreferences({appearance:saved,vibrationFeedback:vibrat
   preferenceState.rejected = false;
   applyAppearance();
   await loadLocale(preferenceState.language);
+  refreshAppShellLocale();
+  renderInstallStatus();renderDeviceCheck();renderSafetyDisclosure();
+}
+function refreshAppShellLocale(){
+ const locale=preferenceState.language;
+ localizeAppShell(document,locale,localizedShellCopy(translate),(view,activeLocale)=>appPathFor({view,locale:activeLocale}));
+ if(!settingsPage)localizeStaticSettings(document,translate,locale);
 }
 function renderPreferences() {
   previewTesting?.render();
@@ -314,7 +324,8 @@ async function loadActiveGun(overview) {
   // The selected gun, library and device preferences come from one read-only transaction.
   const library = overview ?? await getLibraryOverview();
   activeGun = library.activeGun; guns = library.guns;
-  await applyDevicePreferences(library.devicePreferences);
+  const pathLocale=appURLs?(parseAppPath(location.pathname)?.locale??'en'):library.devicePreferences.language??'en';
+  await applyDevicePreferences({...library.devicePreferences,language:pathLocale});
   const id = activeGun?.id;
   if (id) initializeTimedControllers();
   examples = id ? await getExamples(id) : [];
@@ -399,7 +410,8 @@ function mountSettingsPage(module){
 function loadDrillsPageModule(){return drillsPagePromise||=afterPaint(()=>{renderLegacyDrills();return import('../apps/web/src/app/drillsPage.tsx');});}
 function mountDrillsPage(module){
   if(drillsPage||activeView!=='drills'||profileLocked()||$('#safetyModal').open)return;
-  try{drillsPage=module.mountDrillsPage($('#drillsView'),{...drillCards(),onBack:()=>goBack(),onCollection:selectDrillCollection,onCreate:()=>customEditor.open()},id=>{if(!practiceController.locked())practiceController.open(id).catch(showError);});}
+  const limited=!CAPABILITIES.customDrillCreation&&!customDrills.length;
+  try{drillsPage=module.mountDrillsPage($('#drillsView'),{...drillCards(),collectionHidden:limited,customTabHidden:limited,customSelected:customDrillCollectionSelected,createHidden:!customDrillCollectionSelected||!CAPABILITIES.customDrillCreation,onBack:()=>goBack(),onCollection:selectDrillCollection,onCreate:()=>customEditor.open()},id=>{if(!practiceController.locked())practiceController.open(id).catch(showError);});}
   catch(error){showError(error);return;}
   try{customEditor.connectView(module.mountCustomDrillFields);}catch(error){showError(error);}
 }
@@ -416,7 +428,7 @@ async function chooseDrill(id) {
   await sessionController.open(drill).catch(showError);
 }
 function renderCustomCatalog() {
-  if(drillsPage){const view=drillCards();drillsPage.update({customs:view.customs,emptyCustom:view.emptyCustom});return;}
+  if(drillsPage){const view=drillCards();drillsPage.update({customs:view.customs,emptyCustom:view.emptyCustom});selectDrillCollection(customDrillCollectionSelected,false);return;}
   renderLegacyDrills();
 }
 async function saveEditedCustomDrill(drill, gunId) {
@@ -428,7 +440,9 @@ async function saveEditedCustomDrill(drill, gunId) {
 }
 
 function titleFor(label) { return labelMeta[label] ? translate('common',`sound.${label}`) : translate('common','sound.unknown'); }
-function setStatus(text) { informationPages.setStatus(translateAudioStatus(text)); }
+let localizedAudioStatusPromise;
+const localizedAudioStatus=()=>localizedAudioStatusPromise??=import('./localizedAudioStatus.js');
+function setStatus(text) { void localizedAudioStatus().then(module=>informationPages.setStatus(module.translateAudioStatus(text))).catch(()=>informationPages.setStatus(text)); }
 function setMessage(text = '') {
   $('#appMessage').textContent = text;
   $('#appMessage').classList.toggle('hidden', !text);
@@ -448,9 +462,10 @@ function renderSafetyDisclosure(){
   renderSafetySummary();
 }
 async function refreshLocalizedViews(){
+  refreshAppShellLocale();
   renderGunControls();renderPreferences();renderInstallStatus();renderDeviceCheck();renderSettingsOutcome();renderSafetyDisclosure();
   renderClassCards();renderDrillCatalog();renderCustomCatalog();renderLiveButton();renderDrill();
-  practiceController?.refresh();sessionController?.refresh();practiceGuideController?.refreshLocale();soundCheckController?.updateLocale?.();
+  await Promise.all([practiceController?.refresh(),sessionController?.refresh()]);practiceGuideController?.refreshLocale();soundCheckController?.updateLocale?.();
   if(activeView==='home')renderHome().catch(showError);
   if(activeView==='history')await renderHistory();
 }
@@ -681,10 +696,9 @@ function displayView(name) {
   }
   if(name==='learn'){
     import('./profileQuality.js').then(module=>{profileQuality=module;renderClassCards();}).catch(showError);
-    const learnModule=preparePageModule('learn',()=>import('../apps/web/src/app/learnPage.tsx'));
-    if(!learnPage && learnModule && !profileLocked() && !$('#safetyModal').open){
-      try{learnPage=learnModule.mountLearnPage($('#learnView'),{...learningProps(),onBack:()=>goBack(),onTestLearnedSounds:()=>switchView('recognize')});}catch(error){showError(error);}
-    }
+    const connectLearnPage=module=>{if(learnPage||activeView!=='learn'||profileLocked()||$('#safetyModal').open)return;try{learnPage=module.mountLearnPage($('#learnView'),{...learningProps(),onBack:()=>goBack(),onTestLearnedSounds:()=>switchView('recognize')});}catch(error){showError(error);}};
+    if(learnPageModule)connectLearnPage(learnPageModule);
+    else if(!learnPagePending)learnPagePending=afterPaint(()=>import('../apps/web/src/app/learnPage.tsx')).then(module=>{learnPageModule=module;connectLearnPage(module);}).catch(showError).finally(()=>{learnPagePending=null;});
     renderClassCards();
   }
   if(name==='soundCheck'){
@@ -742,7 +756,7 @@ function recordDrillPrediction(result) {
 function showError(error) {
   console.error(error);
   setStatus(translate('common','runtimeMain.attention'));
-  setMessage(translateApplicationError(error));
+  void localizedAudioStatus().then(module=>setMessage(module.translateApplicationError(error))).catch(()=>setMessage(translate('common','runtimeErrors.unexpected')));
 }
 
 async function capture(action) {

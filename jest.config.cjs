@@ -13,6 +13,7 @@ module.exports = {
     'apps/web/src/**/*.{ts,tsx}',
     'packages/ui/src/**/*.{ts,tsx}',
     '!**/*.test.{js,ts,tsx}',
+    '!**/*.d.ts',
     '!**/index.ts',
   ],
   coverageDirectory: 'coverage',

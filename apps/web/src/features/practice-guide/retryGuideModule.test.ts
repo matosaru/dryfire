@@ -1,9 +1,10 @@
 import {jest} from '@jest/globals';
 import {retryGuideModule} from './retryGuideModule';
-const digest='a'.repeat(64),path='/assets/practiceGuideController-abc_123.js';
+const digest='a'.repeat(32),fullDigest=digest+'b'.repeat(32),path='/assets/practiceGuideController-abc_123.js';
 function setup(value:unknown={sourceDigest:digest,assets:[path]},ok=true){
  const imported=jest.fn<(url:string)=>Promise<unknown>>().mockResolvedValue({controller:true});
  const fetchManifest=jest.fn<()=>Promise<{ok:boolean;json:()=>Promise<unknown>}>>().mockResolvedValue({ok,json:async()=>value});
+ if(value&&typeof value==='object'&&'sourceDigest'in value&&value.sourceDigest===digest)value={...value,sourceDigest:fullDigest};
  return{imported,fetchManifest,options:{expectedDigest:digest,fetchManifest,importModule:imported,nonce:()=> 'fresh & safe'}};
 }
 test('recovery imports only the matching build asset with a fresh encoded query',async()=>{
@@ -11,7 +12,7 @@ test('recovery imports only the matching build asset with a fresh encoded query'
  await expect(retryGuideModule(options)).resolves.toEqual({controller:true});
  expect(fetchManifest).toHaveBeenCalledTimes(1);expect(imported).toHaveBeenCalledWith(path+'?retry=fresh%20%26%20safe');
 });
-test.each([null,{}, {sourceDigest:'b'.repeat(64),assets:[path]}, {sourceDigest:digest,assets:null}, {sourceDigest:digest,assets:[]},
+test.each([null,{}, {sourceDigest:'b'.repeat(64),assets:[path]}, {sourceDigest:'c'.repeat(64),assets:[path]}, {sourceDigest:digest,assets:null}, {sourceDigest:digest,assets:[]},
  {sourceDigest:digest,assets:['https://other.example/assets/practiceGuideController-x.js']},
  {sourceDigest:digest,assets:['/assets/../practiceGuideController-x.js']},
  {sourceDigest:digest,assets:[path,'/assets/practiceGuideController-second.js']},
@@ -29,7 +30,7 @@ test('module download errors remain actionable and do not produce a false succes
 
 test('default request bypasses a stale manifest cache and creates fresh retry URLs',async()=>{
  const originalFetch=globalThis.fetch;
- const fetchMock=jest.fn<typeof fetch>().mockResolvedValue({ok:true,json:async()=>({sourceDigest:digest,assets:[path]})} as Response);
+ const fetchMock=jest.fn<typeof fetch>().mockResolvedValue({ok:true,json:async()=>({sourceDigest:fullDigest,assets:[path]})} as Response);
  globalThis.fetch=fetchMock;
  try {
   const imported=jest.fn<(url:string)=>Promise<unknown>>().mockResolvedValue({});

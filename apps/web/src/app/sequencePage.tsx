@@ -2,7 +2,7 @@ import {SequencePage,type SequencePageProps} from '../pages/SequencePage';
 import {RetainedNode} from '@dryfire/ui/RetainedNode';
 import {mountRetainedPage} from './retainedPage';
 import {registerRetainedSetupLocalization} from '../localization/retainedSetup.ts';
-import {useLocaleMessages} from '../localization/runtime.ts';
+import {useLocaleMessages} from '../localization/react.ts';
 type Step={label?:string;text:string;className:string};
 type Model={guideHidden:boolean;guideHref:string;gunName:string;contextHidden:boolean;steps:Step[];presetName:string};
 export function mountSequencePage(host:HTMLElement,callbacks:Pick<SequencePageProps,'onBack'|'onGuide'>){

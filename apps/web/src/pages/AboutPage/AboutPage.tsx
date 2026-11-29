@@ -1,7 +1,7 @@
 import {MarketingOverview} from '../../public-site/MarketingOverview';
 import { PageHeading } from '@dryfire/ui/PageHeading';
 import { InformationCard } from '@dryfire/ui/InformationCard';
-import {useLocaleMessages} from '../../localization/runtime.ts';
+import {useLocaleMessages} from '../../localization/react.ts';
 
 export interface AboutPageProps { full?: boolean; onBack?: () => void }
 

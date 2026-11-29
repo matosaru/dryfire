@@ -13,8 +13,14 @@ import { renderCalibrationCatalog } from '../apps/web/src/app/renderCalibrationC
 import { renderAppShell } from '../apps/web/src/app/renderAppShell.tsx';
 import { renderNumberInput } from '../apps/web/src/app/renderNumberInput.tsx';
 import { renderPracticeCatalog } from '../apps/web/src/app/renderPracticeCatalog.tsx';
+import {installLocaleCatalog} from '../apps/web/src/localization/runtime.ts';
+import english from '../apps/web/src/localization/generated/catalog.en.ts';
 import { PRACTICE_MODE_IDS } from '../src/practiceModes.js';
 import { PAGE_DEFINITIONS } from '../src/pageDefinitions.js';
+
+// Build-time native page shells need complete English copy before browser
+// locale chunks load. The browser still loads its selected catalog lazily.
+installLocaleCatalog('en',english);
 
 const read = name => readFileSync(new URL(`../src/templates/${name}.html`, import.meta.url), 'utf8');
 const triggerProfileCss=readFileSync(new URL('../packages/ui/src/TriggerProfileStatus/TriggerProfileStatus.css',import.meta.url),'utf8').trim();

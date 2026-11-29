@@ -33,12 +33,6 @@
       "functions": 100,
       "lines": 66.66
     },
-    "apps/web/src/pages/AboutPage/AboutPage.copy.ts": {
-      "statements": 100,
-      "branches": 100,
-      "functions": 100,
-      "lines": 100
-    },
     "apps/web/src/pages/AboutPage/AboutPage.tsx": {
       "statements": 100,
       "branches": 100,
@@ -322,12 +316,6 @@
       "lines": 100
     },
     "packages/ui/src/BrandHeader/BrandHeader.tsx": {
-      "statements": 100,
-      "branches": 100,
-      "functions": 100,
-      "lines": 100
-    },
-    "packages/ui/src/CalibrationCatalog/CalibrationCatalog.copy.ts": {
       "statements": 100,
       "branches": 100,
       "functions": 100,

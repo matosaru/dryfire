@@ -9,6 +9,7 @@ import {renderToStaticMarkup} from 'react-dom/server';
 import {GunSwitcher} from '@dryfire/ui/GunSwitcher';
 import {SafetyDisclosure} from '@dryfire/ui/SafetyDisclosure';
 import {SafetyDialog} from '@dryfire/ui/SafetyDialog';
+import {renderPageTemplates} from '../tools/page-templates.mjs';
 function tree(node:Node):unknown {
  if(node.nodeType===Node.TEXT_NODE)return node.textContent?.replace(/\s+/g,' ').trim()||null;
  if(!(node instanceof Element))return null;
@@ -35,6 +36,14 @@ test('the compiled shell includes the same context/dialog without extra wrappers
  expect(tree(rendered)).toEqual(tree(parse(legacy)));
 });
 
+test('build-time page templates contain complete English copy before browser locale chunks load',()=>{
+ const html=renderPageTemplates('{{app}}');
+ expect(html).not.toContain('⟦');
+ expect(html).toContain('Gun name');
+ expect(html).toContain('Single trigger press');
+ expect(html).toContain('Export backup');
+});
+
 test.each([
  ['de','Sicherheitsprüfung','Aktive Waffe','Öffne deine gespeicherten Waffenprofile','Alle Rechte vorbehalten'],
  ['nl','Veiligheidscontrole','Actief wapen','Je opgeslagen wapenprofielen openen','Alle rechten voorbehouden'],
@@ -50,7 +59,7 @@ test.each([
 });
 
 
-test('ordered CSS matches the reviewed CHG-063 local candidate',()=>{
+test('ordered global CSS matches the CHG-063 candidate after History delete styles became component-owned',()=>{
  const proof=JSON.parse(readFileSync(new URL('../docs/design/proposals/chg-063/review.json',import.meta.url),'utf8'));
- expect(createHash('sha256').update(composedStyles().css).digest('hex')).toBe(proof.expandedCSSSha256);
+ expect(createHash('sha256').update(composedStyles().css).digest('hex')).toBe(proof.globalCssAfterHistoryComponentExtractionSha256);
 });

@@ -2,7 +2,7 @@ import {PracticePage,type PracticePageProps} from '../pages/PracticePage';
 import {RetainedNode} from '@dryfire/ui/RetainedNode';
 import {mountRetainedPage} from './retainedPage';
 import {registerRetainedSetupLocalization} from '../localization/retainedSetup.ts';
-import {useLocaleMessages} from '../localization/runtime.ts';
+import {useLocaleMessages} from '../localization/react.ts';
 type Step={label?:string;text:string;className:string};
 type Model={mode?:string;guideHidden:boolean;guideHref:string;gunName:string;contextHidden:boolean;steps:Step[]};
 export function mountPracticePage(host:HTMLElement,callbacks:Pick<PracticePageProps,'onBack'|'onGuide'>){

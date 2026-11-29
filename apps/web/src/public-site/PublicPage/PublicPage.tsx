@@ -1,7 +1,7 @@
 import {AppShell} from '@dryfire/ui/AppShell';
 import {MarketingOverview} from '../MarketingOverview';
 import {EmailContact} from '../../pages/ContactPage/EmailContact.tsx';
-import {useLocaleMessages} from '../../localization/runtime.ts';
+import {useLocaleMessages} from '../../localization/react.ts';
 import type {ReactNode} from 'react';
 
 type Guide={id:string;title:string;purpose:string;measures:string;steps:string[];expect:string;requires:string};

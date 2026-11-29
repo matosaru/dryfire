@@ -18,7 +18,7 @@ for(const theme of ['dark','light'])test(`Learn preserves ${theme} content and l
   const nativeParity=await captureRenderParity(page,'#learnView',['#learn-title','#classCards','.listen-panel','#optionalClassCards']);
   const before=await page.locator('#learnView').screenshot({animations:'disabled'});
   const loaded=page.waitForResponse(response=>/\/assets\/learnPage-/.test(response.url()));release();await loaded;
-  await expect(page.locator('#learnView')).not.toHaveAttribute('data-react-learn');
+  await expect(page.locator('#learnView')).toHaveAttribute('data-react-learn','');
   await page.locator('.tab[data-view="home"]').click();await page.locator('.tab[data-view="learn"]').click();await expect(page.locator('#learnView')).toHaveAttribute('data-react-learn','');
   for(const disclosure of await disclosures.all())await expect(disclosure).toHaveAttribute('open','');
   for(const image of await page.locator('#learnView img').all()){await image.scrollIntoViewIfNeeded();await expect.poll(()=>image.evaluate(node=>node.complete&&node.naturalWidth>0)).toBe(true);}

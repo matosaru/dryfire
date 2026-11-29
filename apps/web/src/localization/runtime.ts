@@ -1,27 +1,35 @@
-import {createContext,createElement,useContext,useSyncExternalStore,type ReactNode} from 'react';
 import {normalizeLocale as normalizeSupportedLocale} from '../../../../src/locales.js';
-import fallbackEnglish from './generated/catalog.en.ts';
 
 export type AppLocale='en'|'de'|'nl';
 type Message=string|Record<string,string>;
 export type Catalog=Record<string,Record<string,Message>>;
 export type MessageParameters=Record<string,string|number>;
 const loaders:Record<AppLocale,()=>Promise<{default:Catalog}>>={
- en:()=>Promise.resolve({default:fallbackEnglish}),
+ en:()=>import('./generated/catalog.en.ts'),
  de:()=>import('./generated/catalog.de.ts'),
  nl:()=>import('./generated/catalog.nl.ts'),
 };
 const listeners=new Set<()=>void>();
 let locale:AppLocale='en';
-let catalog:Catalog=fallbackEnglish;
+// Keep translated copy in async locale chunks instead of the critical entry.
+// The app resolves the route locale before mounting its localized view tree.
+let catalog:Catalog={};
 let loading:Partial<Record<AppLocale,Promise<Catalog>>>={};
 let generation=0;
-const LocalizationContext=createContext<{locale:AppLocale;catalog:Catalog}|null>(null);
-const subscribe=(listener:()=>void)=>{listeners.add(listener);return()=>listeners.delete(listener);};
-const snapshot=()=>locale;
 const publish=()=>listeners.forEach(listener=>listener());
 export function subscribeLocale(listener:()=>void){listeners.add(listener);return()=>listeners.delete(listener);}
+export function currentLocale():AppLocale{return locale;}
+export function currentCatalog():Catalog{return catalog;}
 export const normalizeLocale=(value:unknown):AppLocale=>normalizeSupportedLocale(value);
+
+/** Installs an already available catalog for static rendering and build tooling. */
+export function installLocaleCatalog(value:unknown,messages:Catalog){
+ generation++;
+ locale=normalizeLocale(value);
+ catalog=messages;
+ if(typeof document!=='undefined'){document.documentElement.lang=locale;refreshLocalizedNumericHints();}
+ publish();
+}
 
 export async function loadLocale(value:unknown):Promise<AppLocale>{
  const next=normalizeLocale(value);
@@ -70,17 +78,6 @@ function translated(messages:Catalog,active:AppLocale,namespace:string,key:strin
   text=text[category]??text.other;
  }
  return interpolate(text,parameters,namespace,key);
-}
-
-export function useLocaleMessages(namespace:string){
- const active=useSyncExternalStore(subscribe,snapshot,snapshot);
- const supplied=useContext(LocalizationContext);
- const selected=supplied?.locale??active,messages=supplied?.catalog??catalog;
- return {locale:selected,t:(key:string,parameters:MessageParameters={})=>translated(messages,selected,namespace,key,parameters)};
-}
-
-export function LocalizationProvider({value,children}:{value:{locale:AppLocale;catalog:Catalog};children:ReactNode}){
- return createElement(LocalizationContext.Provider,{value},children);
 }
 
 export function formatLocaleNumber(value:number,options?:Intl.NumberFormatOptions):string{return new Intl.NumberFormat(locale,options).format(value);}

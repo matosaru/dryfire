@@ -33,3 +33,4 @@ export function mountHistoryPage(host:Element,initial:Data,actions:Actions){
   dispose(){if(disposed)return;disposed=true;unsubscribeLocale();host.removeAttribute('data-react-history');flushSync(()=>root.unmount());},
  };
 }
+import '../../../../packages/ui/src/HistoryDeleteControl/HistoryDeleteControl.css';

@@ -12,8 +12,6 @@ import { getGunSetting, setGunSetting, saveSession, getSessions } from './storag
 import { requestFeedbackVibration } from './feedback.js';
 import { readNumberInput } from './inputLimits.js';
 import {formatLocaleDate,formatLocaleNumber,translate} from '../apps/web/src/localization/runtime.ts';
-import {translateAudioStatus} from './localizedAudioStatus.js';
-import {localizeRetainedSetup} from '../apps/web/src/localization/retainedSetup.ts';
 
 const $ = selector => document.querySelector(selector);
 
@@ -23,6 +21,9 @@ export function createSessionController({ getContext, titleFor, ensureSafe, onNa
   onChange, onError, onStatus, onProcessing, vibrationEnabled, onVibration, onPracticeRecord, onDeleteSaved, loadPresentation = () => import('./sessionPresentation.js') }) {
   let presentation;
   const preparePresentation = async () => presentation ??= await loadPresentation();
+  let audioStatusModule,audioStatusModulePromise;
+  const prepareAudioStatus=()=>audioStatusModulePromise??=import('./localizedAudioStatus.js').then(module=>(audioStatusModule=module));
+  const localizeSetup=()=>import('../apps/web/src/localization/retainedSetup.ts').then(module=>module.localizeRetainedSetup($('#sessionConfigure'),'sequence')).catch(onError);
   let selection = null;
   let state = null;
   let review = null;
@@ -220,7 +221,7 @@ export function createSessionController({ getContext, titleFor, ensureSafe, onNa
       onProcessing,
       signal: abortCapture.signal,
       detectionEnabled: false,
-      onState: status => { if (capture === captureToken) onStatus(translateAudioStatus(status)); },
+      onState: status => { if (capture === captureToken) onStatus(audioStatusModule?.translateAudioStatus(status)??status); },
       onError: error => { if (capture === captureToken) void interrupt('microphone-failure').then(() => onError(error)); },
       onEvent: (pcm, sampleRate, timing) => {
         const detectedAtMs = timing?.onsetMs;
@@ -336,7 +337,7 @@ export function createSessionController({ getContext, titleFor, ensureSafe, onNa
     const token = ++readToken;
     const gunId = getContext().gun?.id;
     await configQueue;
-    const [saved] = await Promise.all([config || getGunSetting('drillConfig', DEFAULT_SESSION_CONFIG, gunId), preparePresentation()]);
+    const [saved] = await Promise.all([config || getGunSetting('drillConfig', DEFAULT_SESSION_CONFIG, gunId), preparePresentation(),prepareAudioStatus()]);
     if (token !== readToken || getContext().gun?.id !== gunId || locked()) return;
     selection = structuredClone(drill);
     state = null;
@@ -345,7 +346,7 @@ export function createSessionController({ getContext, titleFor, ensureSafe, onNa
     try { fillConfig(saved); } catch { fillConfig(DEFAULT_SESSION_CONFIG); }
     changed();
     routeKey = crypto.randomUUID(); await onNavigate('session');
-    localizeRetainedSetup($('#sessionConfigure'),'sequence');
+    await localizeSetup();
     $('#session-title').setAttribute('tabindex', '-1'); $('#session-title').focus();
   }
 
@@ -426,7 +427,7 @@ export function createSessionController({ getContext, titleFor, ensureSafe, onNa
     return true;
   }
   function connectPage(mount,onGuide){if(page||locked()||saveError)return false;page=mount($('#sessionView'),{onBack,onGuide});return true;}
-  function refresh(){render();localizeRetainedSetup($('#sessionConfigure'),'sequence');}
+  function refresh(){render();return page?localizeSetup():Promise.resolve();}
   return { connectPage,hasPage:()=>!!page,updateContext:props=>page?.update(props),connectView, open, showRecord, guideContext, interrupt, openSavedRecord, renderSavedSessions, refresh, locked, routeKey: () => routeKey, selectionId: () => selection?.id ?? null, hasUnsavedResults: () => !!saveError, flush: () => Promise.all([configQueue, queue]),
     reset() { if (!locked()) { readToken += 1; routeKey = null; selection = null; state = null; review = null; saveError = null; savedRevision = null; } } };
 }

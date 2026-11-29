@@ -1,5 +1,5 @@
 import {useState,type FormEventHandler} from 'react';
-import {useLocaleMessages} from '../../localization/runtime.ts';
+import {useLocaleMessages} from '../../localization/react.ts';
 export type GunSetupVariant='first'|'add'|'edit'|'repair';
 export type GunSetupPageProps={name?:string;type?:string;title?:string;description?:string;notice?:string;noticeMode?:'limit'|'full';submitLabel?:string;variant?:GunSetupVariant;cancelHidden?:boolean;saving?:boolean;onSubmit?:FormEventHandler<HTMLFormElement>;onCancel?:()=>void;onRestore?:()=>void};
 /** Name uses native form state; radio/hidden type share a React state owner. */

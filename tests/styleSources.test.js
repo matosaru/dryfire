@@ -39,9 +39,17 @@ test('the shipping stylesheet does not restore retired component selectors', () 
 
 test('private progress presentation styles load with their only runtime owner', () => {
   const path = 'packages/ui/src/ProgressContent/ProgressContent.css';
+  const historyPath='packages/ui/src/HistoryDeleteControl/HistoryDeleteControl.css';
   expect(styleSources()).not.toContain(path);
-  expect(lazyStyleSources()).toEqual([path]);
+  expect(styleSources()).not.toContain(historyPath);
+  expect(lazyStyleSources()).toEqual([path,historyPath]);
   expect(lazyStyleOwners['src/optional/progressView.js']).toEqual([path]);
+  expect(lazyStyleOwners['apps/web/src/app/historyPage.tsx']).toEqual([historyPath]);
+  expect(readFileSync(resolve(process.cwd(), 'apps/web/src/app/historyPage.tsx'), 'utf8'))
+    .toContain("import '../../../../packages/ui/src/HistoryDeleteControl/HistoryDeleteControl.css';");
+  const historyCss=readFileSync(resolve(process.cwd(),historyPath),'utf8');
+  expect(historyCss).toContain('.history-delete-button:hover,.history-delete-button:focus-visible');
+  expect(historyCss).toContain('.history-delete-confirm .button { min-height:36px; padding:6px 10px; }');
   expect(readFileSync(resolve(process.cwd(), 'src/optional/progressView.js'), 'utf8'))
     .toContain("import progressStyles from '../../packages/ui/src/ProgressContent/ProgressContent.css?inline';");
 });
