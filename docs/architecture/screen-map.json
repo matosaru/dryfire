@@ -839,7 +839,7 @@
     "src/sessionController.js": "d115f8bd81d7a78de2e93f910107b9b050a412e23b637748da044b6d9c157c0f",
     "src/safetyGate.js": "71b6805d8981265b18118a764ea78379db1996bec4194b8fff61d01dda4edbbb",
     "src/inputLimits.js": "1aeeb5369f15b50b0510b6463537b92beb6a5d0d1763a140a0915f9b9126fbc6",
-    "src/optional/progressView.js": "f911cadb64edd8ba6367f1b0f5988ae345ef01493643310cbe91b0700d42c157",
+    "src/optional/progressView.js": "285e6f5b33522e9f3b14abddb177876e188634dd3019819cfdce54cea427385b",
     "src/buildEdition.js": "564c90134c15e21bca974bdfa4bbb03887b6a28d756476ad0517ad1a033d1c43",
     "src/optional/customDrillEditor.js": "00e01287a7d6adaaff92dc9c45b7dcc573f1b8e468b4172c5d0caaa7fc4ef7fe",
     "src/storage.js": "3ccac1ce123193aa403afde4f74cd5469ef6ffd1a560aa2cddb1dc799c14612f",
