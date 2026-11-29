@@ -22,3 +22,13 @@ stats:
   samples: Trainingsbeispiele
   events: Neue Erkennungen
   accuracy: Bestätigte Genauigkeit
+seo:
+  title: Kostenlose Dry-Fire-Übungen im Browser
+  intro: Dry Fire With Ease ist eine kostenlose Dry-Fire-Übungs-App im Browser.
+    Lerne dein Abzugsgeräusch kennen, trainiere Zeitintervalle und prüfe
+    erkannte Ergebnisse. Entdecke unsere
+  practiceModes: Übungsarten
+  sequenceGuide: Anleitung für Sequenzübungen
+  calibrationGuide: Anleitung zur Kalibrierung des Abzugsgeräuschs
+  end: Die Erkennung hängt von deinem Gerät und deiner Umgebung ab.
+  linksMiddle: und

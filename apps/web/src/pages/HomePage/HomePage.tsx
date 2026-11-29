@@ -1,8 +1,9 @@
+import './HomePage.css';
 import {GunContext} from '@dryfire/ui/GunContext';
 import {useLocaleMessages} from '../../localization/react.ts';
 export type HomePageProps={gunName?:string;contextHidden?:boolean;training?:string;events?:number;accuracy?:string;onNavigate?:(view:string)=>void};
 /** Stateless presentation; the existing feature retains gun-scoped reads and recognition readiness. */
-export function HomePage({gunName='',contextHidden=false,training='0 / 32',events=0,accuracy='—',onNavigate}:HomePageProps){const {t}=useLocaleMessages('home');return <><article className="welcome-card"><h2 id="home-title">{t('welcome.title')}</h2><p>{t('welcome.lineOne')}<br/>{t('welcome.lineTwo')}</p><span className="orange-rule"></span></article>
+export function HomePage({gunName='',contextHidden=false,training='0 / 32',events=0,accuracy='—',onNavigate}:HomePageProps){const {t}=useLocaleMessages('home');return <><article className="welcome-card"><h1 id="home-title">{t('seo.title')}</h1><p>{t('seo.intro')} <a href="/practice-modes/">{t('seo.practiceModes')}</a>, <a href="/sequence-drills-guide/">{t('seo.sequenceGuide')}</a>, {t('seo.linksMiddle')} <a href="/trigger-click-calibration-guide/">{t('seo.calibrationGuide')}</a>. {t('seo.end')}</p><span className="orange-rule"></span></article>
       <GunContext name={gunName} hidden={contextHidden} prefix={t('gunContext.prefix')} suffix={t('gunContext.suffix')}/>
       <div className="home-actions">
         <button id="homeLearnBtn" onClick={()=>onNavigate?.('learn')} className="dashboard-card" type="button"><span className="dashboard-icon orange"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M3 10v4m4-7v10m5-13v16m5-13v10m4-7v4"/></svg></span><span><strong>{t('cards.learn.title')}</strong><small>{t('cards.learn.lineOne')}<br/>{t('cards.learn.lineTwo')}</small></span><span className="chevron" aria-hidden="true">›</span></button>

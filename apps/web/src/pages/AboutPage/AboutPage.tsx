@@ -1,3 +1,4 @@
+import './AboutPage.css';
 import {MarketingOverview} from '../../public-site/MarketingOverview';
 import { PageHeading } from '@dryfire/ui/PageHeading';
 import { InformationCard } from '@dryfire/ui/InformationCard';
@@ -10,7 +11,7 @@ export function AboutPage({ full = false, onBack }: AboutPageProps) {
   const {t:common}=useLocaleMessages('common');
   return <>
     <PageHeading id="about-title" title={t('page.title')} backLabel={common('navigation.back')} onBack={onBack} />
-    <MarketingOverview full={full} namespace="about" afterIntro={<InformationCard id="aboutBetaTitle" title={t('feedback.title')}><p>{t('feedback.description')}</p></InformationCard>} />
+    <MarketingOverview full={full} namespace="about" version={__APP_VERSION__} afterIntro={<InformationCard id="aboutBetaTitle" title={t('feedback.title')}><p>{t('feedback.description')}</p></InformationCard>} />
     <InformationCard id="aboutDataTitle" title={t('saved.title')}>
       <p>{t('saved.description')}</p>
     </InformationCard>

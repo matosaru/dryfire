@@ -25,8 +25,9 @@ export function appDocumentHead(html,route){
 }
 export function renderPublicHTML(route,styles){
  const locale=route.locale??'en';
+ const appVersion=JSON.parse(readFileSync('package.json','utf8')).version;
  const provider={value:{locale,catalog:publicLocaleCatalog(locale)}};
- const markup=renderToStaticMarkup(createElement(LocalizationProvider,provider,createElement(PublicPage,{route,routes:ALL_PUBLIC_ROUTES}))).replace(/<link rel="preload"[^>]+>/g,'');
+ const markup=renderToStaticMarkup(createElement(LocalizationProvider,provider,createElement(PublicPage,{route,routes:ALL_PUBLIC_ROUTES,version:appVersion}))).replace(/<link rel="preload"[^>]+>/g,'');
  return `<!doctype html><html lang="${locale}" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0a0e11">${publicHead(route)}<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" type="image/x-icon"><link rel="apple-touch-icon" href="/apple-touch-icon.png">${styles.map(path=>`<link rel="stylesheet" href="/${path}">`).join('')}</head><body class="public-site">${markup}</body></html>`;
 }
 export function publicPagesPlugin(){return{name:'public-pages',generateBundle:{order:'post',async handler(_options,bundle){

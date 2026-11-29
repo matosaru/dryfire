@@ -1,3 +1,4 @@
+import './SettingsPage.css';
 import {PreferenceToggle} from '@dryfire/ui/PreferenceToggle';
 import {SettingsAction} from '../../features/settings/components/SettingsAction/index.ts';
 import {GunContext} from '@dryfire/ui/GunContext';
@@ -5,7 +6,9 @@ import {SettingsSection} from '../../features/settings/components/SettingsSectio
 import {PageHeading} from '@dryfire/ui/PageHeading';
 import {useLocaleMessages} from '../../localization/react.ts';
 import type {ReactNode,ChangeEventHandler} from 'react';
-export type SettingsState={gunName?:string;language?:'en'|'de'|'nl';contextHidden?:boolean;installationOpen?:boolean;texts?:Record<string,string>;disabled?:Record<string,boolean>};
+import type {preferencePresentation} from '../../features/settings/preferencePresentation.ts';
+type Preferences=ReturnType<typeof preferencePresentation>;
+export type SettingsState={gunName?:string;language?:'en'|'de'|'nl';contextHidden?:boolean;installationOpen?:boolean;texts?:Record<string,string>;disabled?:Record<string,boolean>;preferences?:Preferences};
 export type SettingsPageProps={state?:SettingsState;fileInput?:ReactNode;preview?:ReactNode;onBack?:()=>void;onAction?:(id:string)=>void;onPreference?:(id:string,value:string|boolean)=>void;onImport?:ChangeEventHandler<HTMLInputElement>};
 /** Shared source for Settings; persistence/capabilities/preview lifetimes remain feature-owned. */
 export function SettingsPage({state,fileInput,preview,onBack,onAction,onPreference,onImport}:SettingsPageProps){const {locale,t}=useLocaleMessages('settings'),{t:common}=useLocaleMessages('common');return <><PageHeading id="settings-title" title={t('page.title')} eyebrow={t('page.eyebrow')} backLabel={common('navigation.back')} reactBack={false} onBack={onBack}/>
@@ -30,16 +33,16 @@ export function SettingsPage({state,fileInput,preview,onBack,onAction,onPreferen
         <p className="small muted">{t('backup.importNote')}</p>
       </SettingsSection>
       <SettingsSection title={t('audio.title')} className="preference-group">
-        <PreferenceToggle id="noiseFilter" label={t('audio.noiseFilter')} description={state?.texts?.noiseFilterStatus??t('audio.checking')} descriptionId="noiseFilterStatus" descriptionRole="status" onChange={event=>onPreference?.('noiseFilter',event.currentTarget.checked)}/>
-        <PreferenceToggle id="autoGainControl" label={t('audio.autoGain')} description={state?.texts?.autoGainStatus??t('audio.checking')} descriptionId="autoGainStatus" descriptionRole="status" onChange={event=>onPreference?.('autoGainControl',event.currentTarget.checked)}/>
+        <PreferenceToggle id="noiseFilter" label={t('audio.noiseFilter')} description={state?.preferences?.audio?.[0]?.status??state?.texts?.noiseFilterStatus??t('audio.checking')} descriptionId="noiseFilterStatus" descriptionRole="status" defaultChecked={state?.preferences?.audio?.[0]?.checked} disabled={state?.preferences?.audio?.[0]?.disabled} onChange={event=>onPreference?.('noiseFilter',event.currentTarget.checked)}/>
+        <PreferenceToggle id="autoGainControl" label={t('audio.autoGain')} description={state?.preferences?.audio?.[1]?.status??state?.texts?.autoGainStatus??t('audio.checking')} descriptionId="autoGainStatus" descriptionRole="status" defaultChecked={state?.preferences?.audio?.[1]?.checked} disabled={state?.preferences?.audio?.[1]?.disabled} onChange={event=>onPreference?.('autoGainControl',event.currentTarget.checked)}/>
         <p className="muted small">{t('audio.note')}</p>
       </SettingsSection>
       <SettingsSection title={t('preferences.title')} className="preference-group">
-        <label className="preference-select" htmlFor="appearance"><span>{t('preferences.appearance')}</span><select id="appearance" onChange={event=>onPreference?.('appearance',event.currentTarget.value)}><option value="dark">{t('preferences.dark')}</option><option value="light">{t('preferences.light')}</option><option value="system">{t('preferences.system')}</option></select></label>
-        <label className="preference-select" htmlFor="measurementSystem"><span>{t('preferences.units')}</span><select id="measurementSystem" onChange={event=>onPreference?.('measurementSystem',event.currentTarget.value)}><option value="metric">{t('preferences.metric')}</option><option value="imperial">{t('preferences.imperial')}</option></select></label>
+        <label className="preference-select" htmlFor="appearance"><span>{t('preferences.appearance')}</span><select id="appearance" defaultValue={state?.preferences?.appearance.value} disabled={state?.preferences?.appearance.disabled} onChange={event=>onPreference?.('appearance',event.currentTarget.value)}><option value="dark">{t('preferences.dark')}</option><option value="light">{t('preferences.light')}</option><option value="system">{t('preferences.system')}</option></select></label>
+        <label className="preference-select" htmlFor="measurementSystem"><span>{t('preferences.units')}</span><select id="measurementSystem" defaultValue={state?.preferences?.measurementSystem.value} disabled={state?.preferences?.measurementSystem.disabled} onChange={event=>onPreference?.('measurementSystem',event.currentTarget.value)}><option value="metric">{t('preferences.metric')}</option><option value="imperial">{t('preferences.imperial')}</option></select></label>
         <label className="preference-select" htmlFor="language"><span>{t('language.label')}</span><select id="language" value={state?.language??locale} aria-describedby="languageHelp" onChange={event=>onPreference?.('language',event.currentTarget.value)}><option value="en">{t('language.english')}</option><option value="de">{t('language.german')}</option><option value="nl">{t('language.dutch')}</option></select></label>
         <p id="languageHelp" className="muted small">{t('language.description')}</p>
-        <PreferenceToggle id="vibrationFeedback" label={t('preferences.vibration')} description={state?.texts?.vibrationStatus??t('audio.checking')} descriptionId="vibrationStatus" descriptionRole="status" onChange={event=>onPreference?.('vibrationFeedback',event.currentTarget.checked)}/>
+        <PreferenceToggle id="vibrationFeedback" label={t('preferences.vibration')} description={state?.preferences?.vibration.status??state?.texts?.vibrationStatus??t('audio.checking')} descriptionId="vibrationStatus" descriptionRole="status" defaultChecked={state?.preferences?.vibration.checked} disabled={state?.preferences?.vibration.disabled} onChange={event=>onPreference?.('vibrationFeedback',event.currentTarget.checked)}/>
         <p className="muted small">{t('preferences.vibrationNote')}</p>
       </SettingsSection>
       <SettingsSection title={t('deleteData.title')}><p className="muted small">{t('deleteData.description')}</p><button id="resetLibraryBtn" disabled={state?.disabled?.resetLibraryBtn} onClick={()=>onAction?.('resetLibraryBtn')} className="button danger wide-action" type="button">{t('deleteData.action')}</button></SettingsSection>

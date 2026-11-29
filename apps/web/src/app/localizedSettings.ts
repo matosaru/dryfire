@@ -8,7 +8,7 @@ export function localizeStaticSettings(doc:Document,t:Translate,locale:'en'|'de'
  const set=(selector:string,key:string)=>{const node=root.querySelector<HTMLElement>(selector);if(node)node.textContent=message(key);};
  set('#settings-title','page.title');set('.section-head .eyebrow','page.eyebrow');
  const back=root.querySelector<HTMLButtonElement>('.section-head .back-button');
- if(back){const label=t('common','navigation.back');back.setAttribute('aria-label',label);back.setAttribute('title',label);}
+ if(back){const label=t('common','navigation.back');back.removeAttribute('title');back.setAttribute('aria-label',label);}
  const gunContext=root.querySelector<HTMLElement>('.gun-context');
  if(gunContext){
   const prefix=[...gunContext.childNodes].find(node=>node.nodeType===Node.TEXT_NODE);

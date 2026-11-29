@@ -1,3 +1,4 @@
+import './SafetyDisclosure.css';
 export type SafetyDisclosureProps = { confirmed?: boolean; onChange?: (confirmed: boolean) => void; copy?: { summary: string; confirmed: string; required: string; heading: string; instructions: string; acknowledgement: string } };
 
 const defaultCopy = { summary: 'Safety check', confirmed: 'Confirmed for this session', required: 'Required before recording', heading: 'Safety first', instructions: 'Verify unloaded; remove live ammunition from the area; use a safe direction and backstop.', acknowledgement: 'I confirm the safety check.' };

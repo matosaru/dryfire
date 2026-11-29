@@ -1,3 +1,4 @@
+import './HistoryDeleteControl.css';
 export type HistoryDeleteControlProps={
  open:boolean;
  triggerLabel:string;

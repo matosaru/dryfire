@@ -1,3 +1,4 @@
+import './BrandHeader.css';
 import type { MouseEvent, ReactNode } from 'react';
 
 export type BrandHeaderProps = {
@@ -26,7 +27,7 @@ function HeaderLink({destination,view,href,onNavigate,action,label}:{destination
     onNavigate(destination);
   };
   const Control=action?'button':'a';
-  return <Control type={action?'button':undefined} id={destination==='settings'?'settingsShortcut':destination+'Btn'} className={`header-link${view===destination?' active':''}`} href={action?undefined:href} aria-label={label} title={label} aria-current={view===destination?'page':undefined} onClick={activate} onKeyDown={event=>{if(event.key==='Escape')event.currentTarget.dataset.tipOff='true';}} onBlur={event=>{delete event.currentTarget.dataset.tipOff;}} onPointerLeave={event=>{if(event.currentTarget.ownerDocument.activeElement!==event.currentTarget)delete event.currentTarget.dataset.tipOff;}}>
+  return <Control type={action?'button':undefined} id={destination==='settings'?'settingsShortcut':destination+'Btn'} className={`header-link${view===destination?' active':''}`} href={action?undefined:href} aria-label={label} aria-current={view===destination?'page':undefined} onClick={activate} onKeyDown={event=>{if(event.key==='Escape')event.currentTarget.dataset.tipOff='true';}} onBlur={event=>{delete event.currentTarget.dataset.tipOff;}} onPointerLeave={event=>{if(event.currentTarget.ownerDocument.activeElement!==event.currentTarget)delete event.currentTarget.dataset.tipOff;}}>
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">{icons[destination]}</svg>
     <span className="header-tooltip" aria-hidden="true">{label}</span>
   </Control>;
@@ -41,7 +42,7 @@ export function BrandHeaderContent({ status = 'Loading…', view = 'home', links
       if(!onNavigate||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
       event.preventDefault();onNavigate('home');
     }}>
-    <img className="brand-logo" src="/logo.svg" width="47" height="47" alt="" />
+    <img className="brand-logo" src="/logo.svg" width="47" height="47" alt="Dry Fire With Ease logo" />
     <div className="hero-copy">
     <div className="brand-heading"><Heading className="brand-name" aria-label="Dry Fire With Ease"><span className="brand-eyebrow">DRY <span>FIRE</span></span><span className="brand-tagline">WITH EASE</span></Heading><span className="beta-badge" aria-label={headerLabels.beta}>BETA</span></div>
     </div>

@@ -5,6 +5,7 @@ type LocalizedShellCopy={
  navigation:Record<'home'|'learn'|'drills'|'history',string>;
  navigationLabel:string;
  footer:{privacy:string;copyright:string};
+ gunImageAlt:string;
  safety:{title:string;description:string;limitation:string;acknowledgement:string;confirm:string;cancel:string;summary:string;confirmed:string;required:string;heading:string;instructions:string;disclosureAcknowledgement:string};
 };
 type Translate=(namespace:string,key:string,parameters?:Record<string,string|number>)=>string;
@@ -14,10 +15,11 @@ export function localizedShellCopy(t:Translate):LocalizedShellCopy{return{
  navigation:Object.fromEntries(['home','learn','drills','history'].map(key=>[key,t('common',`navigation.${key}`)])) as LocalizedShellCopy['navigation'],
  navigationLabel:t('common','navigation.label'),
  footer:{privacy:t('common','footer.dataDisclosure'),copyright:t('common','footer.copyright',{year:new Date().getFullYear()})},
+ gunImageAlt:t('common','shellGun.imageAlt',{type:'{{type}}'}),
  safety:{title:t('common','shellSafety.dialogTitle'),description:t('common','shellSafety.dialogDescription'),limitation:t('common','shellSafety.dialogLimitation'),acknowledgement:t('common','shellSafety.acknowledgement'),confirm:t('common','shellSafety.confirm'),cancel:t('common','shellSafety.cancel'),summary:t('common','shellSafety.summary'),confirmed:t('common','shellSafety.confirmed'),required:t('common','shellSafety.required'),heading:t('common','shellSafety.heading'),instructions:t('common','shellSafety.instructions'),disclosureAcknowledgement:t('common','shellSafety.disclosureAcknowledgement')},
 };}
 
-function setLabel(element:Element|null,label:string){if(!element)return;element.setAttribute('aria-label',label);element.setAttribute('title',label);}
+function setLabel(element:Element|null,label:string){if(!element)return;element.removeAttribute('title');element.setAttribute('aria-label',label);}
 function setLabelText(label:HTMLLabelElement|null,text:string){
  if(!label)return;
  const node=[...label.childNodes].find(child=>child.nodeType===Node.TEXT_NODE);
@@ -35,6 +37,7 @@ export function localizeAppShell(doc:Document,locale:AppLocale,copy:LocalizedShe
  const home=doc.getElementById('brandHome');
  setLabel(home,copy.header.home);
  setLabel(doc.querySelector('.beta-badge'),copy.header.beta);
+ const activeGunImage=doc.getElementById('activeGunImage') as HTMLImageElement|null;if(activeGunImage){const type=doc.getElementById('activeGunType')?.textContent?.trim()||'gun';activeGunImage.alt=copy.gunImageAlt.replace('{{type}}',type);}
  if(home)home.setAttribute('href',pathFor('home',locale));
  for(const view of ['about','contact','settings'] as const){
   const control=doc.getElementById(view==='settings'?'settingsShortcut':`${view}Btn`);

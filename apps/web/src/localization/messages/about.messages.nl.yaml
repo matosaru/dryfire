@@ -10,7 +10,7 @@ safety:
   title: Oefen veilig
   description: Voltooi de veiligheidscontrole voordat je opneemt of oefent. Geluidsherkenning is experimenteel. De app kan niet controleren of een vuurwapen ongeladen is, of je goed richt of veilig handelt en is geen gekalibreerd meetinstrument.
 intro:
-  version: Geluidstrainer · Bèta · v0.8.0
+  version: Geluidstrainer · Bèta · v{{version}}
   headlineOne: Droog oefenen,
   headlineTwo: eenvoudig gemaakt.
   description: Gebruik de microfoon van je apparaat om je aangeleerde trekkerklik te herkennen, herhalingen te timen en je voortgang te bekijken.

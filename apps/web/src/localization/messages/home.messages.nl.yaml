@@ -22,3 +22,13 @@ stats:
   samples: Trainingsvoorbeelden
   events: Recente detecties
   accuracy: Bevestigde nauwkeurigheid
+seo:
+  title: Gratis dryfire-oefeningen in je browser
+  intro: Dry Fire With Ease is een gratis dryfire-oefenapp in je browser. Leer het
+    geluid van je trekker kennen, oefen tijdsintervallen en bekijk herkende
+    resultaten. Bekijk onze
+  practiceModes: oefenvormen
+  sequenceGuide: handleiding voor sequentieoefeningen
+  calibrationGuide: handleiding voor trekkerklik-kalibratie
+  end: Herkenning hangt af van je apparaat en omgeving.
+  linksMiddle: en

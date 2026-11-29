@@ -33,23 +33,41 @@ if (files.some(path => path.endsWith('.map') || path.startsWith('src/') || path.
 const cssAssets = await Promise.all(files.filter(path => path.endsWith('.css')).map(async path => ({ path, css: await readFile(join(distPath, path), 'utf8') })));
 const progressStyles = cssAssets.filter(({ css }) => css.includes('.progress-stats'));
 if (expectedEdition === 'public' && progressStyles.length) throw new Error('Private progress styles leaked into the public build.');
-if (expectedEdition === 'preview' && progressStyles.length) throw new Error('Private progress styles must stay inside their lazy JavaScript owner.');
+if (expectedEdition === 'preview' && (progressStyles.length !== 1 || !/assets[\\/]progressView-.*\.css$/.test(progressStyles[0].path))) throw new Error('Preview must emit one lazy progress stylesheet.');
+const historyDeleteStyles = cssAssets.filter(({ css }) => css.includes('.history-delete-button'));
+if (historyDeleteStyles.length !== 1 || !/assets[\\/](?:presentation|historyPage)-.*\.css$/.test(historyDeleteStyles[0]?.path ?? '')) {
+  throw new Error('History deletion controls must emit one presentation-owned lazy stylesheet.');
+}
+const publicPageStyles = cssAssets.filter(({ css }) => css.includes('.public-article>h1'));
+if (publicPageStyles.length !== 1 || !/assets[\\/]public-site-.*\.css$/.test(publicPageStyles[0]?.path ?? '')) {
+  throw new Error('Public SEO pages must emit exactly one separately delivered public-site stylesheet.');
+}
 const criticalStyle = html.match(/<link\b[^>]*rel="stylesheet"[^>]*href="([^"]+)"/)?.[1];
 if (!criticalStyle || cssAssets.find(({ path }) => `/${path.replaceAll('\\', '/')}` === criticalStyle)?.css.includes('.progress-stats')) {
   throw new Error('Private progress styles must not block application startup.');
 }
-let progressStyleOwners = 0;
+const criticalCss = cssAssets.find(({ path }) => `/${path.replaceAll('\\', '/')}` === criticalStyle)?.css ?? '';
+for (const marker of ['.about-card', '.preset-card', '.class-card', '.history-list', '.section-head', '.preference-toggle', '.gun-context', '.practice-stop', '.session-result-card>summary']) {
+  if (!criticalCss.includes(marker)) throw new Error(`Startup component styles are missing from the critical stylesheet: ${marker}`);
+  if (cssAssets.some(({ path, css }) => `/${path.replaceAll('\\', '/')}` !== criticalStyle && css.includes(marker))) {
+    throw new Error(`Startup component styles were emitted more than once: ${marker}`);
+  }
+}
+let progressStyleReferences = 0;
 for (const file of files.filter(path => path.endsWith('.js'))) {
   const js = await readFile(join(distPath, file), 'utf8');
-  if (js.includes('.progress-stats')) { progressStyleOwners++; if (!/assets[\\/]progressView-.*\.js$/.test(file)) throw new Error('Private progress styles escaped their lazy owner.'); }
+  if (js.includes('.progress-stats')) throw new Error('Private progress styles must not be duplicated in JavaScript.');
+  if (progressStyles.length && js.includes(progressStyles[0].path.replaceAll('\\', '/'))) {
+    progressStyleReferences++;
+    if (!/assets[\\/]index-.*\.js$/.test(file) || !/progressView-.*\.js/.test(js)) throw new Error('Private progress stylesheet escaped its lazy dependency graph.');
+  }
   if (expectedEdition === 'public' && js.includes('progress-chart')) throw new Error('Optional chart implementation leaked into the public build.');
   if (expectedEdition === 'public' && /dryfire-private-preview-mode|previewTestMode/.test(js)) throw new Error('Private testing override leaked into public JavaScript.');
   if (js.includes('function renderClassCards()') || js.includes('function startContinuousListening(') || js.includes('class PcmCaptureProcessor extends AudioWorkletProcessor')) {
     throw new Error('Development code signatures detected in published JS; verify minifier settings.');
   }
 }
-if (expectedEdition === 'public' && progressStyleOwners) throw new Error('Private progress styles leaked into public JavaScript.');
-if (expectedEdition === 'preview' && progressStyleOwners !== 1) throw new Error('Preview must contain one lazy progress style owner.');
+if (expectedEdition === 'preview' && progressStyleReferences !== 1) throw new Error('Preview must reference its lazy progress stylesheet once.');
 for (const worker of ['sw.js', 'pcm-capture.worklet.js']) {
   if (!files.includes(worker)) throw new Error(`Missing bundled worker ${worker}`);
   new Script(await readFile(join(distPath, worker), 'utf8'), { filename: worker });

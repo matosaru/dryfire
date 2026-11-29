@@ -1,7 +1,7 @@
 {
   "status": "reviewed local candidate; 26 canonical mobile Chromium page captures pass",
   "expandedCSSSha256": "fe6f546346036f239c64715ea3438395267b56c088946aed91497dbce06f33ce",
-  "globalCssAfterHistoryComponentExtractionSha256": "5bf26639542744929ec32e602ef701929390b4a298734054df440e7871a891d7",
+  "globalCssAfterHistoryComponentExtractionSha256": "1d93b01afa0227313e7020efccb9aa7a51bcf914ef77b774c1e1710f09abc59f",
   "reviewedChanges": [
     "Trigger profile guidance card",
     "Shared Test start sound control",

@@ -1,3 +1,4 @@
+import './SoundCard.css';
 export type SoundCardMessages={sampleProgress:(count:number,max:number,summary:string)=>string;imageAlt:(title:string)=>string;record:(title:string)=>string;train:string;sampleLimit:string;replace:(title:string)=>string;reset:(title:string)=>string;recognize:(title:string)=>string;recognizeLabel:string;primary:string;optional:string;limitReached:string;recommendedReached:string;ready:string;minimumRemaining:(count:number)=>string;replaceLabel:string;resetLabel:string};
 export type SoundCardProps={label:string;meta:{tone:string;title:string;description:string};count:number;maxExamples:number;minExamples:number;recommendedExamples:number;locked:boolean;messages:SoundCardMessages;optional?:boolean;enabled?:boolean;onRecord?:()=>void;onReplace?:()=>void;onReset?:()=>void;onToggle?:(enabled:boolean)=>void};
 /** Numeric features and capture/reset persistence remain owned by the learning feature. */

@@ -1,3 +1,4 @@
+import './CustomDrillEditor.css';
 import type {FormEventHandler} from 'react';
 export type StepAction='up'|'down'|'remove';
 export type CustomDrillMessages={create:string;edit:string;name:string;namePlaceholder:string;sequence:string;actionOrder:string;removeAction:(index:number)=>string;moveAction:(direction:string,index:number)=>string;up:string;down:string;addSound:string;addAction:string;reorderHint:string;save:string;cancel:string;sounds:Record<'draw'|'rack'|'trigger'|'reload',string>};

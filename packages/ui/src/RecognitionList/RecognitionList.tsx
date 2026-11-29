@@ -1,3 +1,4 @@
+import './RecognitionList.css';
 import {useState} from 'react';
 import {HistoryDeleteControl} from '../HistoryDeleteControl';
 export type RecognitionRow={id:string;title:string;date:string;score:string;sequence?:string;actualLabel:string};

@@ -13,6 +13,7 @@ const localizedAttributes = new Set(['aria-label', 'aria-description', 'placehol
 const exceptions = new Map([
   ['apps/web/src/public-site/MarketingOverview/MarketingOverview.tsx|jsx-text|Dry Fire With Ease', 'Approved product name'],
   ['packages/ui/src/BrandHeader/BrandHeader.tsx|jsx-aria-label|Dry Fire With Ease', 'Accessible product name'],
+  ['packages/ui/src/BrandHeader/BrandHeader.tsx|jsx-alt|Dry Fire With Ease logo', 'Approved product logo alternative'],
   ['packages/ui/src/BrandHeader/BrandHeader.tsx|jsx-text|DRY', 'Approved brand lockup'],
   ['packages/ui/src/BrandHeader/BrandHeader.tsx|jsx-text|FIRE', 'Approved brand lockup'],
   ['packages/ui/src/BrandHeader/BrandHeader.tsx|jsx-text|WITH EASE', 'Approved brand lockup'],

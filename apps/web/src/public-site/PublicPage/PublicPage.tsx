@@ -1,3 +1,4 @@
+import './PublicPage.css';
 import {AppShell} from '@dryfire/ui/AppShell';
 import {MarketingOverview} from '../MarketingOverview';
 import {EmailContact} from '../../pages/ContactPage/EmailContact.tsx';
@@ -6,11 +7,11 @@ import type {ReactNode} from 'react';
 
 type Guide={id:string;title:string;purpose:string;measures:string;steps:string[];expect:string;requires:string};
 export type PublicRoute={id:string;path:string;title:string;heading:string;description:string;guide?:Guide;locale?:'en'|'de'|'nl'};
-export type PublicPageProps={route:PublicRoute;routes:PublicRoute[]};
+export type PublicPageProps={route:PublicRoute;routes:PublicRoute[];version?:string};
 
 function Panel({title,children}:{title:string;children:ReactNode}){return <section className="public-panel"><h2>{title}</h2>{children}</section>;}
 
-export function PublicPage({route}:PublicPageProps){
+export function PublicPage({route,version}:PublicPageProps){
  const {t,locale}=useLocaleMessages('public-site');
  const {t:guideText}=useLocaleMessages('practice-guide');
  const {t:helpText}=useLocaleMessages('help');
@@ -30,7 +31,7 @@ export function PublicPage({route}:PublicPageProps){
  return <AppShell view={['about','contact'].includes(route.id)?route.id:'public'} status={common('header.beta')} labels={labels} links={links}>
   <nav className="public-top-links" aria-label={t('navigation.aria')}><a href={localizedPath('/')}>{t('navigation.home')}</a><a href={localizedPath('/practice-modes/')}>{t('navigation.practiceModes')}</a><a href={localizedPath('/help/')}>{t('navigation.help')}</a></nav>
   <article id="public-content" className="public-article"><p className="public-kicker">{t(guide?'kicker.guide':'kicker.beta')}</p><h1>{t(`${routeKey}.heading`)}</h1><p className="public-intro">{t(`${routeKey}.description`)}</p>
-  {route.id==='home'&&<MarketingOverview/>}
+  {route.id==='home'&&<MarketingOverview version={version}/>}
   {route.id==='practice'&&<Panel title={t('practice.title')}><MarketingOverview variant="links"/></Panel>}
   {guide&&<><Panel title={t('guide.measures')}><p>{guideText(`${guideKey}.measures`)}</p></Panel><p><a href={`/guide-examples/${guide.id}.gif`}>{t('guide.example')}</a></p><p className="muted small">{t('guide.exampleNote')}</p><Panel title={t('guide.how')}><ol>{guideText(`${guideKey}.steps`).split('\n').filter(Boolean).map(step=><li key={step}>{step}</li>)}</ol></Panel><Panel title={t('guide.goodToKnow')}><p>{guideText(`${guideKey}.expect`)}</p><p>{guideText(`${guideKey}.requires`)}</p></Panel><a className="button primary public-start" href={modePath}>{t('practice.configure')}</a><p className="muted small">{t('practice.configurationNote')}</p></>}
   {route.id==='sequence'&&<><Panel title={t('sequence.builtIn')}><ul><li>{t('sequence.rackTrigger')}</li><li>{t('sequence.magazineTrigger')}</li><li>{t('sequence.drawMagazineTrigger')}</li></ul><p>{t('sequence.distinctSounds')}</p></Panel><Panel title={t('sequence.repetition')}><ol><li>{t('sequence.stepOne')}</li><li>{t('sequence.stepTwo')}</li><li>{t('sequence.stepThree')}</li></ol><p>{t('sequence.timing')}</p></Panel><a className="button primary public-start" href={localizedPath('/drills/')}>{t('sequence.choose')}</a></>}

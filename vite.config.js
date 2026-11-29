@@ -9,19 +9,21 @@ import { publicPagesPlugin } from './tools/public-pages.mjs';
 import {publicRoute,publicAssetPath} from './site/routes.js';
 import {isAppPath, offlineAppPaths, legacyPathRedirect, legacyRedirects} from './src/appPaths.js';
 import { minifyProductionHtml, prioritizeAppStyles } from './tools/minify-html.mjs';
+import { componentCssOwnerPlugin } from './tools/startup-css-owner.mjs';
 
 // Ship minified production code without exposing the readable src/ modules.
 // Worker entries also pass through Oxc, unlike files copied from public/.
 export default defineConfig(({ mode }) => {
   const edition = resolveBuildEdition({ defaultEdition: readBuildProfile(), explicit: process.env.APP_EDITION, mode });
   const identity=buildIdentity();
+  const appVersion = JSON.parse(readFileSync(resolve(import.meta.dirname, 'package.json'), 'utf8')).version;
   return {
-  define: { __BUILD_RELEASE_ID__: JSON.stringify(identity.release), __APP_NAV_REDIRECTS__: JSON.stringify(legacyRedirects()), __APP_OFFLINE_PATHS__: JSON.stringify(offlineAppPaths()), __BUILD_SOURCE_DIGEST_PREFIX__: JSON.stringify(identity.sourceDigest.slice(0,32)), __BUILD_EDITION__: JSON.stringify(edition), __FULL_PREVIEW__: JSON.stringify(edition === 'preview') },
+  define: { __APP_VERSION__: JSON.stringify(appVersion), __BUILD_RELEASE_ID__: JSON.stringify(identity.release), __APP_NAV_REDIRECTS__: JSON.stringify(legacyRedirects()), __APP_OFFLINE_PATHS__: JSON.stringify(offlineAppPaths()), __BUILD_SOURCE_DIGEST_PREFIX__: JSON.stringify(identity.sourceDigest.slice(0, 32)), __BUILD_EDITION__: JSON.stringify(edition), __FULL_PREVIEW__: JSON.stringify(edition === 'preview') },
   server: { host: '127.0.0.1' },
   // The optimized preview serves same-origin assets, like the production Worker.
   // Avoid development CORS Vary headers invalidating preloaded offline assets.
   preview: { host: '127.0.0.1', cors: false, ...(edition === 'preview' ? { headers: { 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex, nofollow, noarchive' } } : {}) },
-  plugins: [publicPagesPlugin(), { name: 'page-templates', transformIndexHtml: { order: 'pre', handler: renderPageTemplates },
+  plugins: [componentCssOwnerPlugin(), publicPagesPlugin(), { name: 'page-templates', transformIndexHtml: { order: 'pre', handler: renderPageTemplates },
     configurePreviewServer(server){server.middlewares.use((req,res,next)=>{
       const url=new URL(req.url,'http://localhost'),path=url.pathname,legacy=legacyPathRedirect(path);
       const target=legacy??(!path.endsWith('/')&&(isAppPath(path+'/')||publicRoute(path+'/'))?path+'/':null);

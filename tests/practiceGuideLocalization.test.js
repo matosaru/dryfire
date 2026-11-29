@@ -38,6 +38,18 @@ test('retained guide example labels follow locale changes after mounting',async(
  expect(guide?.querySelector('#practiceGuidePlayBtn')).toHaveTextContent('Beispiel abspielen');
  act(()=>{exampleView?.dispose();pageView?.dispose();});
 });
+test('guide localization tolerates an example with optional controls omitted',()=>{
+ document.body.innerHTML=renderPageTemplates('{{app}}');
+ const host=document.getElementById('practiceGuideView');
+ host?.querySelector('#practiceGuidePlayBtn')?.remove();
+ host?.querySelector('#example-practiceElapsed')?.parentElement?.remove();
+ host?.querySelector('#example-sessionRun .session-timing-note')?.remove();
+ host?.querySelector('#example-sessionReview .session-timing-note')?.remove();
+ let page;
+ act(()=>{page=mountGuidePage(host,{onBack:()=>{},onAction:()=>{}});});
+ expect(host?.hasAttribute('data-react-guide')).toBe(true);
+ act(()=>page?.dispose());
+});
 test.each([
  ['de','Beispiel abspielen','Beispiel stoppen','Beispiel: Das Mikrofon hört zu.'],
  ['nl','Voorbeeld afspelen','Voorbeeld stoppen','Voorbeeld: de microfoon luistert.'],

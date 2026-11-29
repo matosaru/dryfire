@@ -1,5 +1,7 @@
 # Public SEO and routing
 
+For search discoverability findings and the staged improvement plan, see [the discoverability audit](discoverability-audit.md).
+
 CHG-061 corrects the homepage/URL contract after CHG-060. [History](../project/implementation-history.md) distinguishes approval, checks, push, merge and observed deployment. The owner reports `.app` → `.com` permanent redirects; public-origin HTTP access remains blocked by this workspace's proxy before origin.
 
 The [complete generated URL inventory](routes.md) lists every canonical/app path, redirect and static resource. `site/routes.js` owns 14 public route identities and generates 42 canonical pages (English, German and Dutch) at https://easydryfire.com; `src/appPaths.js` owns flat app/guide identities. Root `/` is the actual trainer; marketing remains reusable content inside About. Localized public content is prerendered with locale-matched metadata, canonicals, reciprocal `hreflang`, and sitemap entries. English retains its current app-root behavior; localized home URLs render the translated public landing content. Informational content is readable without JavaScript/profile/microphone; the trainer needs JavaScript. Static Help/directory/overview pages share app chrome.

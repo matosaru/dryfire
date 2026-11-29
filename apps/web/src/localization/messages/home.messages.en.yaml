@@ -22,3 +22,13 @@ stats:
   samples: Training samples
   events: Recent detections
   accuracy: Verified accuracy
+seo:
+  title: Browser dry-fire practice app
+  intro: Use Dry Fire With Ease as a free browser dry-fire practice app to learn
+    your trigger click, time repetitions, and review detected results. Explore
+    our
+  practiceModes: practice modes
+  sequenceGuide: sequence drill guide
+  calibrationGuide: trigger click calibration guide
+  end: Recognition depends on your device and environment.
+  linksMiddle: and

@@ -24,14 +24,22 @@ actions:
   deleteNamed: "{{name}} löschen"
   add: Waffe hinzufügen
   addTitle: Waffe hinzufügen
-  addSymbol: "+"
+  addSymbol: +
 storage:
   title: Auf diesem Gerät gespeichert
-  description: Beim Aktualisieren oder erneuten Öffnen dieser App-Adresse bleiben deine Daten erhalten. Exportiere eine Sicherung, bevor du den Browserspeicher löschst.
+  description: Beim Aktualisieren oder erneuten Öffnen dieser App-Adresse bleiben
+    deine Daten erhalten. Exportiere eine Sicherung, bevor du den
+    Browserspeicher löschst.
   backup: Sichern und wiederherstellen
 notice:
-  public: In dieser öffentlichen Version kannst du bis zu zwei Waffen anlegen. Vorhandene Profile bleiben erhalten.
+  public: In dieser öffentlichen Version kannst du bis zu zwei Waffen anlegen.
+    Vorhandene Profile bleiben erhalten.
 type:
   Handguns: Kurzwaffen
-  "Rifles and Carbines": Gewehre und Karabiner
+  Rifles and Carbines: Gewehre und Karabiner
   Shotguns: Flinten
+images:
+  handgunAlt: Illustration von Kurzwaffen
+  rifleAlt: Illustration von Gewehren und Karabinern
+  shotgunAlt: Illustration von Flinten
+  genericAlt: Illustration einer Waffe

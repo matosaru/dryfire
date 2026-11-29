@@ -17,7 +17,7 @@ import { normalizeMeasurementSystem } from '../measurementUnits.js';
 import { normalizeLocale } from '../locales.js';
 
 /** Recheck ownership inside the write so library replacement cannot race it. */
-function withOwnedTransaction(owner, storeName, action) {
+export function withOwnedTransaction(owner, storeName, action) {
   return withTransaction([GUNS, ...(Array.isArray(storeName) ? storeName : [storeName])], 'readwrite', (tx, context) => {
     const request = tx.objectStore(GUNS).get(owner);
     request.onsuccess = () => {
@@ -156,7 +156,7 @@ export async function setActiveGun(id) {
   });
 }
 
-async function resolveGunId(gunId, required = false) {
+export async function resolveGunId(gunId, required = false) {
   const id = gunId === undefined ? (await getActiveGun())?.id : gunId;
   if (id == null) {
     if (required) throw storageError('GUN_REQUIRED','Select or add a gun before saving its data.');

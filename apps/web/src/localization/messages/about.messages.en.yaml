@@ -10,7 +10,7 @@ safety:
   title: Practice responsibly
   description: Complete the safety check before recording or practice. Sound recognition is experimental. It cannot verify an unloaded firearm, aim or safe handling, and is not a calibrated measurement instrument.
 intro:
-  version: Sound trainer · Beta · v0.8.0
+  version: Sound trainer · Beta · v{{version}}
   headlineOne: Dry-fire practice,
   headlineTwo: made simple.
   description: Use your device's microphone to recognize your learned trigger click, time your repetitions and review your progress.

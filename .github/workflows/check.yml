@@ -2,7 +2,7 @@ name: Test and build
 run-name: ${{ github.event_name == 'workflow_dispatch' && inputs.candidate_patch != '' && format('Pre-merge candidate {0}', inputs.candidate_patch) || format('Test and build · {0}', github.ref_name) }}
 on:
   push:
-    branches: [main, b, dev]
+    branches: [main, b]
   pull_request:
   workflow_dispatch:
     inputs:
@@ -36,6 +36,8 @@ jobs:
         with:
           node-version: '22'
       - run: npm ci --no-audit --no-fund
+      - name: Run focused SEO and canonical route tests
+        run: npm run test:seo
       - run: npm run verify:profile
       - run: npm run typecheck
       - run: npm run lint:components
@@ -67,6 +69,7 @@ jobs:
         run: |
           npm run build:public
           npm run verify:dist -- --edition=public
+          node tools/verify-public-site.mjs
           npx --no-install wrangler deploy --config wrangler.public.jsonc --env "" --dry-run
           npx --no-install wrangler deploy --config wrangler.public.jsonc --env dev --dry-run
           npm run build:preview
@@ -120,6 +123,9 @@ jobs:
         if: always()
         run: node tools/report-browser-failures.mjs
       - name: Prove visible defects fail and produce difference images
+        # The reviewed page screenshot catalog is production-only; preview
+        # builds still run the complete functional browser suite above.
+        if: matrix.edition == 'public'
         run: npm run visual:probe
       - uses: actions/upload-artifact@v4
         if: always()
@@ -161,10 +167,10 @@ jobs:
         with:
           node-version: '22'
           cache: npm
-      - name: Choose the immutable matching application baseline
+      - name: Choose the accepted SEO remediation performance baseline
         id: baseline
         run: |
-          node --input-type=module -e "import { readBuildProfile, resolveBuildEdition } from './tools/build-profile.mjs'; resolveBuildEdition({ defaultEdition: readBuildProfile(), explicit: process.env.APP_EDITION }); console.log('source=12e12fd4c4084c77b7df87b16abc6e5ee0cd5b9b');" >> "$GITHUB_OUTPUT"
+          node --input-type=module -e "import { readBuildProfile, resolveBuildEdition } from './tools/build-profile.mjs'; resolveBuildEdition({ defaultEdition: readBuildProfile(), explicit: process.env.APP_EDITION }); console.log('source=799b8be7a43166fa276c2311edf2f55805c2cf9b');" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
         with:
           ref: ${{ steps.baseline.outputs.source }}

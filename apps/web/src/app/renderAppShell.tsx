@@ -18,7 +18,7 @@ export const labelsFor=(catalog:Catalog)=>{const text=(key:string,parameters:Rec
  footer:{privacy:text('footer.dataDisclosure'),copyright:text('footer.copyright',{year:new Date().getFullYear()})},
  safetyDialog:{title:text('shellSafety.dialogTitle'),description:text('shellSafety.dialogDescription'),limitation:text('shellSafety.dialogLimitation'),acknowledgement:text('shellSafety.acknowledgement'),confirm:text('shellSafety.confirm'),cancel:text('shellSafety.cancel')},
  safetyDisclosure:{summary:text('shellSafety.summary'),confirmed:text('shellSafety.confirmed'),required:text('shellSafety.required'),heading:text('shellSafety.heading'),instructions:text('shellSafety.instructions'),acknowledgement:text('shellSafety.disclosureAcknowledgement')},
- gunSwitcher:{switchSelected:text('shellGun.switchSelected'),choose:text('shellGun.choose'),typeUnset:text('shellGun.typeUnset'),active:text('shellGun.active'),switch:text('shellGun.switch')},
+ gunSwitcher:{switchSelected:text('shellGun.switchSelected'),choose:text('shellGun.choose'),typeUnset:text('shellGun.typeUnset'),active:text('shellGun.active'),switch:text('shellGun.switch'),imageAlt:catalog.common['shellGun.imageAlt'] as string},
  startup:text('shellStartup'),
 };};
 

@@ -10,7 +10,7 @@ safety:
   title: Sicher üben
   description: Führe vor Aufnahmen oder Übungen die Sicherheitsprüfung durch. Die Tonerkennung ist experimentell. Sie kann weder bestätigen, dass eine Waffe entladen ist, noch Zielen oder sicheren Umgang überprüfen und ist kein kalibriertes Messinstrument.
 intro:
-  version: Soundtrainer · Beta · v0.8.0
+  version: Soundtrainer · Beta · v{{version}}
   headlineOne: Trockentraining,
   headlineTwo: ganz einfach.
   description: Nutze das Mikrofon deines Geräts, um deinen erlernten Abzugsklick zu erkennen, Wiederholungen zeitlich zu messen und deinen Fortschritt anzusehen.

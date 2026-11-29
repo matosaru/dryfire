@@ -1,3 +1,4 @@
+import './DrillCard.css';
 export type DrillCardProps={drill:{id:string;title:string;steps:string[]};onChoose?:()=>void;onEdit?:()=>void;description:string;practiceMode?:string;disabled?:boolean;startLabel:string;editLabel?:string};
 /** Preset presentation only; choosing/editing stays with guarded feature actions. */
 export function DrillCard({drill,onChoose,onEdit,description,practiceMode,disabled=false,startLabel,editLabel}:DrillCardProps){return <article className="preset-card"><div className="preset-header"><span className="drill-target" aria-hidden="true">◎</span><div className="preset-copy"><h3>{drill.title}</h3><p className="drill-description">{description}</p></div></div><button className="button primary" type="button" data-practice-mode={practiceMode} disabled={disabled} onClick={onChoose}>{startLabel}</button>{onEdit&&editLabel?<button type="button" className="button secondary" onClick={onEdit}>{editLabel}</button>:null}</article>;}

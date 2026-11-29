@@ -1,3 +1,4 @@
+import './EvaluationPanel.css';
 export type Evaluation={verified:number;accuracy:string;falsePositive:string;actual:string[];predicted:string[];matrix:Record<string,Record<string,number>>};
 export type EvaluationMessages={title:string;verified:string;accuracy:string;falsePositive:string;caption:string;actualPredicted:string;verifyPrompt:string;disclosure:string};
 const english:EvaluationMessages={title:'Retained recognition checks · verified events only',verified:'Verified',accuracy:'Accuracy',falsePositive:'Other-sound false positives',caption:'Actual sound by predicted label (counts)',actualPredicted:'Actual ↓ / Predicted →',verifyPrompt:'Verify at least one event below to see the confusion matrix.',disclosure:'New unknown detections are not saved. These checks cover manually verified retained events only; they cannot measure missed sounds or an overall false-count rate.'};

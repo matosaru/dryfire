@@ -44,36 +44,68 @@ runtimeAudio:
   liveWorklet: Live-Hören (AudioWorklet)
   compatibility: Live-Hören (Kompatibilitätsmodus)
 runtimeMain:
-  navigationLocked: Beende die aktuelle Aktion oder speichere die Ergebnisse, bevor du diese Seite verlässt.
-  sequenceUnavailable: Diese Sequenz ist für die ausgewählte Waffe nicht verfügbar. Wähle eine Übung.
+  navigationLocked: Beende die aktuelle Aktion oder speichere die Ergebnisse,
+    bevor du diese Seite verlässt.
+  sequenceUnavailable: Diese Sequenz ist für die ausgewählte Waffe nicht
+    verfügbar. Wähle eine Übung.
   learnTriggerFirst: Nimm zuerst mindestens {{count}} Abzugsbeispiele auf.
-  removeCalibration: Kalibrierung „{{title}}“ für diese Waffe entfernen? Gelernte Aktionsgeräusche und der gesamte Verlauf bleiben erhalten.
+  removeCalibration: Kalibrierung „{{title}}“ für diese Waffe entfernen? Gelernte
+    Aktionsgeräusche und der gesamte Verlauf bleiben erhalten.
   calibrationSaved: Kalibrierung gespeichert
-  resetSoundProfile: Nur die gelernten Geräusche „{{sound}}“ zurücksetzen? Andere Geräusche und der Erkennungsverlauf bleiben erhalten.
+  resetSoundProfile: Nur die gelernten Geräusche „{{sound}}“ zurücksetzen? Andere
+    Geräusche und der Erkennungsverlauf bleiben erhalten.
   soundProfileReset: "{{sound}} zurückgesetzt"
-  soundExamplesRemoved: "Beispiele für {{sound}} für {{gun}} entfernt. Andere Geräusche, Waffen und der Verlauf bleiben erhalten."
+  soundExamplesRemoved: Beispiele für {{sound}} für {{gun}} entfernt. Andere
+    Geräusche, Waffen und der Verlauf bleiben erhalten.
   backupPrepared: Sicherung vorbereitet. Bewahre die heruntergeladene JSON-Datei geschützt auf.
-  backupLocked: Beende die Aufnahme oder stoppe das Zuhören, bevor du eine Sicherung importierst.
+  backupLocked: Beende die Aufnahme oder stoppe das Zuhören, bevor du eine
+    Sicherung importierst.
   backupTooLarge: Die Sicherung ist zu groß (maximal 10 MB).
-  replaceBackup: Die gesamte Waffenbibliothek, gelernte Geräusche, benutzerdefinierte Abläufe, Einstellungen, Erkennungsverlauf und gespeicherte Übungseinheiten durch diese Sicherung ersetzen? Ältere Sicherungen enthalten keine Einheiten und entfernen vorhandene gespeicherte Einheiten.
-  backupRestored: "{{guns}} Waffenprofile, {{examples}} Geräuschbeispiele, {{events}} Erkennungsergebnisse und {{sessions}} gespeicherte Übungseinheiten wiederhergestellt."
+  replaceBackup: Die gesamte Waffenbibliothek, gelernte Geräusche,
+    benutzerdefinierte Abläufe, Einstellungen, Erkennungsverlauf und
+    gespeicherte Übungseinheiten durch diese Sicherung ersetzen? Ältere
+    Sicherungen enthalten keine Einheiten und entfernen vorhandene gespeicherte
+    Einheiten.
+  backupRestored: "{{guns}} Waffenprofile, {{examples}} Geräuschbeispiele,
+    {{events}} Erkennungsergebnisse und {{sessions}} gespeicherte
+    Übungseinheiten wiederhergestellt."
   chooseActualSound: Wähle vor der Überprüfung aus, was tatsächlich passiert ist.
   verificationSaved: Überprüfung gespeichert. Die Genauigkeitsstatistik findest du im Verlauf.
-  confirmSoundReset: Alle gelernten Geräusche sowie die Kalibrierung für Rückstellung, Umgebungsgeräusche und Signalton für {{gun}} zurücksetzen? Waffenprofile, Abläufe, gespeicherte Einheiten, Erkennungsverlauf und andere Waffen bleiben erhalten.
+  confirmSoundReset: Alle gelernten Geräusche sowie die Kalibrierung für
+    Rückstellung, Umgebungsgeräusche und Signalton für {{gun}} zurücksetzen?
+    Waffenprofile, Abläufe, gespeicherte Einheiten, Erkennungsverlauf und andere
+    Waffen bleiben erhalten.
   soundsReset: Alle gelernten Geräusche zurückgesetzt
-  soundResetMessage: Alle gelernten Geräusche für {{gun}} wurden zurückgesetzt. Andere Waffen und der Erkennungsverlauf bleiben erhalten.
-  soundResetOutcome: Alle gelernten Geräusche und Kalibrierungen für {{gun}} wurden zurückgesetzt. Gespeicherte Waffen, Abläufe und der Verlauf bleiben erhalten.
-  confirmDeleteData: ALLE Waffen und App-Daten aus diesem Browser löschen? Dadurch werden alle Waffen, gelernten Geräusche, Kalibrierungen, Abläufe, Einstellungen, Erkennungsergebnisse und gespeicherten Übungseinheiten entfernt. Erstelle zuerst eine Sicherung. Ohne Sicherung kann diese Aktion nicht rückgängig gemacht werden.
-  confirmClearHistory: Erkennungsverlauf für {{gun}} löschen? Gespeicherte Übungseinheiten, Fortschrittsstatistiken, gelernte Geräusche und andere Waffen bleiben erhalten.
-  confirmClearSessions: ALLE gespeicherten Übungs- und Sequenzeinheiten für {{gun}} löschen? Ergebnisse und Fortschrittsstatistiken werden gelöscht. Gelernte Geräusche, eigene Übungen, Einstellungen, Erkennungsverlauf und andere Waffen bleiben erhalten. Erstelle zuerst eine Sicherung; ohne sie kann dies nicht rückgängig gemacht werden.
+  soundResetMessage: Alle gelernten Geräusche für {{gun}} wurden zurückgesetzt.
+    Andere Waffen und der Erkennungsverlauf bleiben erhalten.
+  soundResetOutcome: Alle gelernten Geräusche und Kalibrierungen für {{gun}}
+    wurden zurückgesetzt. Gespeicherte Waffen, Abläufe und der Verlauf bleiben
+    erhalten.
+  confirmDeleteData: ALLE Waffen und App-Daten aus diesem Browser löschen? Dadurch
+    werden alle Waffen, gelernten Geräusche, Kalibrierungen, Abläufe,
+    Einstellungen, Erkennungsergebnisse und gespeicherten Übungseinheiten
+    entfernt. Erstelle zuerst eine Sicherung. Ohne Sicherung kann diese Aktion
+    nicht rückgängig gemacht werden.
+  confirmClearHistory: Erkennungsverlauf für {{gun}} löschen? Gespeicherte
+    Übungseinheiten, Fortschrittsstatistiken, gelernte Geräusche und andere
+    Waffen bleiben erhalten.
+  confirmClearSessions: ALLE gespeicherten Übungs- und Sequenzeinheiten für
+    {{gun}} löschen? Ergebnisse und Fortschrittsstatistiken werden gelöscht.
+    Gelernte Geräusche, eigene Übungen, Einstellungen, Erkennungsverlauf und
+    andere Waffen bleiben erhalten. Erstelle zuerst eine Sicherung; ohne sie
+    kann dies nicht rückgängig gemacht werden.
   historyEventDeleted: Ein Erkennungsergebnis wurde gelöscht.
-  sessionDeleted: Eine gespeicherte Einheit wurde gelöscht. Die Fortschrittsstatistik wurde aktualisiert.
+  sessionDeleted: Eine gespeicherte Einheit wurde gelöscht. Die
+    Fortschrittsstatistik wurde aktualisiert.
   safetyConfirmed: Für diese Sitzung bestätigt
   safetyRequired: Vor der Aufnahme erforderlich
   historyCleared: Erkennungsverlauf gelöscht
-  historyClearedOutcome: "Der Erkennungsverlauf für {{gun}} wurde gelöscht. Gespeicherte Einheiten und gelernte Geräusche bleiben erhalten."
+  historyClearedOutcome: Der Erkennungsverlauf für {{gun}} wurde gelöscht.
+    Gespeicherte Einheiten und gelernte Geräusche bleiben erhalten.
   sessionsCleared: Gespeicherte Einheiten gelöscht
-  sessionsClearedOutcome: "Gespeicherte Einheiten und Fortschrittsstatistiken für {{gun}} wurden gelöscht. Gelernte Geräusche und der Erkennungsverlauf bleiben erhalten."
+  sessionsClearedOutcome: Gespeicherte Einheiten und Fortschrittsstatistiken für
+    {{gun}} wurden gelöscht. Gelernte Geräusche und der Erkennungsverlauf
+    bleiben erhalten.
   switchGunBlocked: Beende die Aufnahme oder stoppe das Zuhören, bevor du die Waffe wechselst.
   switchGun: Andere Waffe auswählen
   attention: Aufmerksamkeit erforderlich
@@ -82,7 +114,8 @@ runtimeMain:
   matchedSound: "Erkannt: {{sound}}"
   unknownSound: Unbekannt / unklar
   ready: Bereit
-  learnRequired: Lerne zuerst mindestens {{count}} Beispiele für den Abzug. Andere Geräusche sind optional.
+  learnRequired: Lerne zuerst mindestens {{count}} Beispiele für den Abzug. Andere
+    Geräusche sind optional.
   clickTarget: Klickziel
   repetitions: Wiederholungen
   secureConnection: Sichere Verbindung
@@ -90,7 +123,8 @@ runtimeMain:
   microphoneApiAvailable: Mikrofon-API verfügbar
   microphoneApiUnavailable: Mikrofon-API nicht verfügbar
   localStorageOnly: Nur lokaler Speicher
-  gunLimit: In dieser Version kann keine weitere Waffe angelegt werden. Vorhandene Waffen bleiben verfügbar.
+  gunLimit: In dieser Version kann keine weitere Waffe angelegt werden. Vorhandene
+    Waffen bleiben verfügbar.
   gunPlaceholder: Waffe
   triggerTrainingCount: "{{count}} / {{target}} Abzug"
   selectGun: Wähle eine Waffe
@@ -98,53 +132,92 @@ runtimeMain:
   gunTypeUnset: Typ nicht angegeben
   gunNameFallback: Deine Waffe
   gunDetailsPrompt: Profildetails hinzufügen
-  resetSamplesSummary: "{{samples}} gelernte Beispiele · {{calibration}} Kalibrierungsbeispiele für {{gun}}"
+  resetSamplesSummary: "{{samples}} gelernte Beispiele · {{calibration}}
+    Kalibrierungsbeispiele für {{gun}}"
   resetSamplesChooseGun: Wähle eine Waffe, bevor du ihre gelernten Geräusche zurücksetzt.
-  outdatedSamples: "{{count}} ältere Trainingsbeispiele verwenden ein inkompatibles Merkmalsformat und werden ignoriert. Setze die Geräusche dieser Waffe zurück und nimm für das aktualisierte Modell neue Beispiele auf."
+  outdatedSamples: "{{count}} ältere Trainingsbeispiele verwenden ein
+    inkompatibles Merkmalsformat und werden ignoriert. Setze die Geräusche
+    dieser Waffe zurück und nimm für das aktualisierte Modell neue Beispiele
+    auf."
   installStatusInstalled: "Installiert: Du verwendest die App vom Home-Bildschirm."
-  installStatusNotInstalled: Noch nicht installiert. Folge diesen Schritten, um die App zum Home-Bildschirm hinzuzufügen.
-  saveUnsentSession: Die Übungsergebnisse wurden nicht gespeichert. Wiederhole den Speichervorgang, bevor du Daten löschst.
-  deleteGun: "{{gun}} und ALLE zugehörigen Daten löschen? Dadurch werden gelernte Geräusche, Kalibrierungen, eigene Übungen, Einstellungen, der Erkennungsverlauf und gespeicherte Übungs- und Sequenzeinheiten entfernt. Andere Waffen bleiben erhalten. Erstelle zuerst eine Sicherung; ohne sie kann dies nicht rückgängig gemacht werden."
+  installStatusNotInstalled: Noch nicht installiert. Folge diesen Schritten, um
+    die App zum Home-Bildschirm hinzuzufügen.
+  saveUnsentSession: Die Übungsergebnisse wurden nicht gespeichert. Wiederhole den
+    Speichervorgang, bevor du Daten löschst.
+  deleteGun: "{{gun}} und ALLE zugehörigen Daten löschen? Dadurch werden gelernte
+    Geräusche, Kalibrierungen, eigene Übungen, Einstellungen, der
+    Erkennungsverlauf und gespeicherte Übungs- und Sequenzeinheiten entfernt.
+    Andere Waffen bleiben erhalten. Erstelle zuerst eine Sicherung; ohne sie
+    kann dies nicht rückgängig gemacht werden."
   gunDeleted: Waffe gelöscht
-  gunDeletedOther: "{{gun}} und alle zugehörigen Daten wurden gelöscht. Andere Waffen bleiben erhalten."
-  gunDeletedFinal: "{{gun}} und alle zugehörigen Daten wurden gelöscht. Füge eine neue Waffe hinzu, um fortzufahren."
+  gunDeletedOther: "{{gun}} und alle zugehörigen Daten wurden gelöscht. Andere
+    Waffen bleiben erhalten."
+  gunDeletedFinal: "{{gun}} und alle zugehörigen Daten wurden gelöscht. Füge eine
+    neue Waffe hinzu, um fortzufahren."
   enterGunName: Gib einen Waffennamen ein.
   gunSaved: Waffe gespeichert
-  replaceSamplesConfirm: "Nimm ein neues Beispiel für {{sound}} auf und ersetze anschließend alle vorhandenen Beispiele für {{sound}} für diese Waffe? Andere Geräusche und der Verlauf bleiben erhalten."
-  soundProfileReplaced: "Profil für {{sound}} ersetzt"
-  samplesReplaceSuccess: "Vorhandene Beispiele für {{sound}} wurden erst ersetzt, nachdem die neue Aufnahme erfolgreich war."
+  replaceSamplesConfirm: Nimm ein neues Beispiel für {{sound}} auf und ersetze
+    anschließend alle vorhandenen Beispiele für {{sound}} für diese Waffe?
+    Andere Geräusche und der Verlauf bleiben erhalten.
+  soundProfileReplaced: Profil für {{sound}} ersetzt
+  samplesReplaceSuccess: Vorhandene Beispiele für {{sound}} wurden erst ersetzt,
+    nachdem die neue Aufnahme erfolgreich war.
 runtimeErrors:
   audioTooShort: Die Aufnahme ist zu kurz für eine Analyse.
-  audioNoClearSound: Kein klares Geräusch erkannt. Gehe näher ans Mikrofon oder suche einen ruhigeren Raum.
-  audioDistorted: Der Ton war verzerrt. Vergrößere den Abstand zwischen Mikrofon und Geräuschquelle.
-  secureContext: Der Mikrofonzugriff erfordert HTTPS oder localhost und einen kompatiblen Browser.
+  audioNoClearSound: Kein klares Geräusch erkannt. Gehe näher ans Mikrofon oder
+    suche einen ruhigeren Raum.
+  audioDistorted: Der Ton war verzerrt. Vergrößere den Abstand zwischen Mikrofon
+    und Geräuschquelle.
+  secureContext: Der Mikrofonzugriff erfordert HTTPS oder localhost und einen
+    kompatiblen Browser.
   webAudioUnavailable: Web Audio ist auf diesem Gerät nicht verfügbar.
-  pcmUnavailable: Diese WebView unterstützt keine PCM-Aufnahme. Native Audioaufnahme ist erforderlich.
+  pcmUnavailable: Diese WebView unterstützt keine PCM-Aufnahme. Native
+    Audioaufnahme ist erforderlich.
   noMicrophoneAudio: Es ist kein Audio vom Mikrofon eingegangen.
-  microphoneDenied: Mikrofonberechtigung verweigert. Aktiviere sie in den Browser- oder App-Einstellungen.
+  microphoneDenied: Mikrofonberechtigung verweigert. Aktiviere sie in den Browser-
+    oder App-Einstellungen.
   microphoneSecureContext: Das Mikrofon benötigt HTTPS oder localhost sowie eine Berechtigung.
   noInput: Kein Audioeingang. Überprüfe die Mikrofonberechtigung und versuche es erneut.
   listeningStopped: Zuhören beendet.
   recorderUnavailable: Weder AudioWorklet noch der Kompatibilitätsrekorder sind verfügbar.
-  microphoneInterrupted: Die Mikrofonaufnahme wurde unterbrochen. Starte Sound Check oder die Übung neu.
+  microphoneInterrupted: Die Mikrofonaufnahme wurde unterbrochen. Starte Sound
+    Check oder die Übung neu.
   microphoneDisconnected: Das Mikrofon wurde getrennt. Starte Sound Check oder die Übung neu.
-  microphoneMuted: Der Mikrofoneingang wurde stummgeschaltet. Überprüfe den Mikrofonzugriff und starte neu.
+  microphoneMuted: Der Mikrofoneingang wurde stummgeschaltet. Überprüfe den
+    Mikrofonzugriff und starte neu.
   inputStopped: Es kommt kein Audio mehr an. Starte Sound Check oder die Übung neu.
-  guideUnavailable: Die Übungsanleitung konnte nicht geladen werden. Deine Einstellungen sind unverändert. Überprüfe die Verbindung und lade die Seite erneut.
-  invalidBackup: Diese Sicherung ist ungültig oder inkompatibel. Wähle eine mit Dry Fire With Ease exportierte Sicherung.
+  guideUnavailable: Die Übungsanleitung konnte nicht geladen werden. Deine
+    Einstellungen sind unverändert. Überprüfe die Verbindung und lade die Seite
+    erneut.
+  invalidBackup: Diese Sicherung ist ungültig oder inkompatibel. Wähle eine mit
+    Dry Fire With Ease exportierte Sicherung.
   gunRequired: Wähle eine Waffe aus oder füge eine hinzu, bevor du diese Daten speicherst.
-  gunMissing: Dieses Waffenprofil ist nicht mehr verfügbar. Aktualisiere die App und wähle ein gespeichertes Profil.
-  gunLimit: Diese Version hat die maximale Anzahl an Waffenprofilen erreicht. Wähle ein vorhandenes Profil aus.
-  sampleLimit: Das Limit für Beispiele dieses Tons ist erreicht. Vorhandene Beispiele bleiben erhalten.
-  calibrationLimit: Das Kalibrierungslimit für diese Kategorie ist erreicht. Vorhandene Beispiele bleiben erhalten.
-  recordMissing: Dieser Verlaufseintrag ist für die ausgewählte Waffe nicht mehr verfügbar. Aktualisiere den Verlauf und versuche es erneut.
-  trainingDataInvalid: Das gelernte Klangprofil ist nicht verfügbar oder ungültig. Überprüfe das Training unter Töne lernen, bevor du fortfährst.
-  sessionDataConflict: Die gespeicherten Übungsdaten haben sich unerwartet geändert. Vorhandene Ergebnisse bleiben erhalten. Aktualisiere den Verlauf und versuche es erneut.
-  databaseUnavailable: Der lokale Speicher ist in diesem Browser oder auf diesem Gerät nicht verfügbar. Aktiviere den Website-Speicher und lade die Seite neu.
-  databaseBlocked: Ein anderer App-Tab aktualisiert gerade den lokalen Speicher. Schließe andere Tabs und versuche es erneut.
-  databaseTransactionFailed: Eine lokale Datenänderung wurde nicht abgeschlossen. Gespeicherte Daten wurden nicht ersetzt. Lade die Seite neu und versuche es erneut.
+  gunMissing: Dieses Waffenprofil ist nicht mehr verfügbar. Aktualisiere die App
+    und wähle ein gespeichertes Profil.
+  gunLimit: Diese Version hat die maximale Anzahl an Waffenprofilen erreicht.
+    Wähle ein vorhandenes Profil aus.
+  sampleLimit: Das Limit für Beispiele dieses Tons ist erreicht. Vorhandene
+    Beispiele bleiben erhalten.
+  calibrationLimit: Das Kalibrierungslimit für diese Kategorie ist erreicht.
+    Vorhandene Beispiele bleiben erhalten.
+  recordMissing: Dieser Verlaufseintrag ist für die ausgewählte Waffe nicht mehr
+    verfügbar. Aktualisiere den Verlauf und versuche es erneut.
+  trainingDataInvalid: Das gelernte Klangprofil ist nicht verfügbar oder ungültig.
+    Überprüfe das Training unter Töne lernen, bevor du fortfährst.
+  sessionDataConflict: Die gespeicherten Übungsdaten haben sich unerwartet
+    geändert. Vorhandene Ergebnisse bleiben erhalten. Aktualisiere den Verlauf
+    und versuche es erneut.
+  databaseUnavailable: Der lokale Speicher ist in diesem Browser oder auf diesem
+    Gerät nicht verfügbar. Aktiviere den Website-Speicher und lade die Seite
+    neu.
+  databaseBlocked: Ein anderer App-Tab aktualisiert gerade den lokalen Speicher.
+    Schließe andere Tabs und versuche es erneut.
+  databaseTransactionFailed: Eine lokale Datenänderung wurde nicht abgeschlossen.
+    Gespeicherte Daten wurden nicht ersetzt. Lade die Seite neu und versuche es
+    erneut.
   unexpected: Ein Fehler ist aufgetreten. Bitte versuche es erneut.
-  progressChartsUnavailable: Die Fortschrittsdiagramme konnten nicht geladen werden. Dein gespeicherter Verlauf ist weiterhin verfügbar.
+  progressChartsUnavailable: Die Fortschrittsdiagramme konnten nicht geladen
+    werden. Dein gespeicherter Verlauf ist weiterhin verfügbar.
 runtime:
   practice:
     inputDetected: Mikrofoneingang erkannt.
@@ -153,22 +226,32 @@ runtime:
     inputWaiting: Warte auf Audioeingang…
     completeSettings: Vervollständige die sichtbaren Übungseinstellungen.
     learnExamples: Lerne 3 passende Beispiele für {{labels}}. Andere Geräusche sind optional.
-    learnCue: Lerne unter „Erkennung verbessern“ in „Lernen“ 3 Beispiele für externe Signaltöne.
+    learnCue: Lerne unter „Erkennung verbessern“ in „Lernen“ 3 Beispiele für externe
+      Signaltöne.
     soundsReadySafety: Geräusche bereit. „Starten“ öffnet die Sicherheitsbestätigung.
     soundsReady: Erforderliche Geräusche sind bereit. Starte, wenn du bereit bist.
-    cueExternal: Der akustische Timer startet, wenn dein kalibrierter Signalton erkannt wird. Die App spielt keinen zweiten Signalton.
-    cueBeep: Mikrofon vor dem Countdown bereit. {{earlyTrigger}} Stelle die Medienlautstärke deines Geräts für den Startton ein. Die ersten {{seconds}} s nach GO werden zum Herausfiltern des Tons ausgeschlossen.
+    cueExternal: Der akustische Timer startet, wenn dein kalibrierter Signalton
+      erkannt wird. Die App spielt keinen zweiten Signalton.
+    cueBeep: Mikrofon vor dem Countdown bereit. {{earlyTrigger}} Stelle die
+      Medienlautstärke deines Geräts für den Startton ein. Die ersten
+      {{seconds}} s nach GO werden zum Herausfiltern des Tons ausgeschlossen.
     earlyTrigger: Ein Abzugsgeräusch vor dem Signalton lässt den Versuch scheitern.
-    cueSilent: Mikrofon vor dem Countdown bereit. Der stille Start verwendet das Signal auf dem Bildschirm; ein Abzugsgeräusch davor lässt den Einzelversuch scheitern.
+    cueSilent: Mikrofon vor dem Countdown bereit. Der stille Start verwendet das
+      Signal auf dem Bildschirm; ein Abzugsgeräusch davor lässt den
+      Einzelversuch scheitern.
     saved: Übung gespeichert
-    beepUnavailable: Startsignal nicht verfügbar. STOP und die Mikrofonanzeige markieren den Start.
-    startSoundUnavailable: Startsignal nicht verfügbar. Überprüfe die Audioberechtigung des Browsers und die Medienlautstärke.
-    previewUnavailable: Startton nicht verfügbar. Überprüfe die Audioberechtigung des Browsers und die Medienlautstärke.
+    beepUnavailable: Startsignal nicht verfügbar. STOP und die Mikrofonanzeige
+      markieren den Start.
+    startSoundUnavailable: Startsignal nicht verfügbar. Überprüfe die
+      Audioberechtigung des Browsers und die Medienlautstärke.
+    previewUnavailable: Startton nicht verfügbar. Überprüfe die Audioberechtigung
+      des Browsers und die Medienlautstärke.
   session:
     enterConfig: Gib die Wiederholungszahl und gültige Startverzögerungen ein.
     trainExamples: Lerne für diese Waffe mindestens {{count}} Beispiele für {{labels}}.
     readySafety: Geräusche bereit. „Starten“ öffnet die Sicherheitsbestätigung.
-    ready: Geräusche sind gelernt und die Sicherheitsbestätigung liegt vor. Du kannst starten.
+    ready: Geräusche sind gelernt und die Sicherheitsbestätigung liegt vor. Du
+      kannst starten.
     presetOne: 1 Geräuschaktion · {{state}}
     presetOther: "{{count}} Geräuschaktionen · {{state}}"
     setup: Einheit einrichten
@@ -176,7 +259,8 @@ runtime:
     cancelled: Einheit vor dem Start abgebrochen
     noModel: Kein kompatibles gelerntes Geräuschmodell verfügbar.
     cueUnavailable: Startsignal nicht verfügbar. Das visuelle GO-Signal bleibt aktiv.
-    previewUnavailable: Startton nicht verfügbar. Überprüfe die Audioberechtigung des Browsers und die Medienlautstärke.
+    previewUnavailable: Startton nicht verfügbar. Überprüfe die Audioberechtigung
+      des Browsers und die Medienlautstärke.
 sessionUi:
   attempts: Versuche
   clicks: Klicks
@@ -209,13 +293,16 @@ sessionUi:
   latestRepetition: Letzte Wiederholung
   latestEmpty: Deine abgeschlossene Wiederholung erscheint hier.
   endSession: Sitzung beenden
-  pauseNote: Beim Pausieren wird das Mikrofon getrennt. Beim Fortsetzen beginnt die unvollständige Wiederholung mit einem neuen Countdown.
+  pauseNote: Beim Pausieren wird das Mikrofon getrennt. Beim Fortsetzen beginnt
+    die unvollständige Wiederholung mit einem neuen Countdown.
   sessionReview: Sitzungsübersicht
   savedDevice: Auf diesem Gerät gespeichert
   repetitionResults: Wiederholungsergebnisse
   noRepetition: Vor dem Ende der Sitzung wurde keine Wiederholung abgeschlossen.
   repeatSession: Sitzung wiederholen
-  sessionTimingNote: Die Zeiten zeigen die erkannten Geräusche, nicht überprüfte Handlungen. Die App kann weder körperliche Aktionen noch einen entladenen Zustand bestätigen.
+  sessionTimingNote: Die Zeiten zeigen die erkannten Geräusche, nicht überprüfte
+    Handlungen. Die App kann weder körperliche Aktionen noch einen entladenen
+    Zustand bestätigen.
   relativeInputLevel: "{{count}} relativer Eingangspegel"
   microphoneConnected: Mikrofon verbunden
   microphoneActive: Mikrofon aktiv
@@ -228,8 +315,8 @@ sessionUi:
   savingSessionResults: Ergebnisse werden auf diesem Gerät gespeichert …
   statusCompleted: abgeschlossen
   statusEnded: beendet
-  practiceTitle: "Übung {{status}}"
-  sessionTitle: "Sitzung {{status}}"
+  practiceTitle: Übung {{status}}
+  sessionTitle: Sitzung {{status}}
   sessionCompletedTitle: Sitzung abgeschlossen
   acceptedShots:
     one: "{{count}} akzeptierter Klick"
@@ -240,26 +327,32 @@ sessionUi:
   noGoSignal: Kein GO-Signal
   externalCueTiming: Zeitmessung ab externem Signal
   scheduledGoTiming: Zeitmessung ab geplantem GO-Signal
-  clickIntervals: "Klickintervalle · Mittel {{mean}} · min. {{min}} · max. {{max}} · Streuung {{spread}}"
-  parTiming: "Par-Zeit {{seconds}} s · ein Klick genau zum Ablauf zählt"
-  beepTimingNote: Im Signaltonmodus werden die ersten 0,08 s nach dem Start ausgeschlossen. Die Lautsprecherlatenz variiert je nach Gerät.
+  clickIntervals: Klickintervalle · Mittel {{mean}} · min. {{min}} · max. {{max}}
+    · Streuung {{spread}}
+  parTiming: Par-Zeit {{seconds}} s · ein Klick genau zum Ablauf zählt
+  beepTimingNote: Im Signaltonmodus werden die ersten 0,08 s nach dem Start
+    ausgeschlossen. Die Lautsprecherlatenz variiert je nach Gerät.
   practiceSaveError: Nicht gespeichert. Lass diese Seite geöffnet und versuche es erneut.
   sequenceCompletion: "{{completed}} abgeschlossen · {{left}} übrig"
   gunSessionDate: "{{gun}} · {{date}}"
-  practiceSaveRetry: Ergebnisse sind nicht gespeichert. Lass diese Seite geöffnet und versuche es erneut.
-  sequenceSaveError: Ergebnisse sind nicht gespeichert. Lass diese Seite geöffnet und versuche es erneut.
-  practiceConnecting: Mikrofon wird vorbereitet. Warte auf Audioeingang, bevor der Countdown beginnt …
-  practiceCountdown: "Nächstes Signal in {{seconds}} s. Mach dich bereit."
+  practiceSaveRetry: Ergebnisse sind nicht gespeichert. Lass diese Seite geöffnet
+    und versuche es erneut.
+  sequenceSaveError: Ergebnisse sind nicht gespeichert. Lass diese Seite geöffnet
+    und versuche es erneut.
+  practiceConnecting: Mikrofon wird vorbereitet. Warte auf Audioeingang, bevor der
+    Countdown beginnt …
+  practiceCountdown: Nächstes Signal in {{seconds}} s. Mach dich bereit.
   practiceActive: Übung gestartet. Suche nach Abzugsklicks.
   practiceAwaitCue: Warte auf deinen kalibrierten externen Signalton.
-  practiceEarlyResult: Vorzeitiger Abzug als Fehlversuch gespeichert. Das nächste Signal wird automatisch vorbereitet.
+  practiceEarlyResult: Vorzeitiger Abzug als Fehlversuch gespeichert. Das nächste
+    Signal wird automatisch vorbereitet.
   practiceClickResult: Klick gespeichert. Das nächste Signal wird automatisch vorbereitet.
   practiceNextResult: Setze zurück, wenn du bereit bist, und wähle „Nächste Wiederholung“.
   practicePaused: Mikrofon getrennt. Beim Fortsetzen startet ein neuer Countdown.
   practiceClosing: Zeitlimit erreicht. Aufnahmen bis zum Ablauf werden fertig verarbeitet.
   sequenceConnecting: Warte auf die Mikrofonberechtigung.
-  sequenceCountdown: "Mach dich bereit · {{count}} Sekunden."
-  sequenceActive: "GO · warte auf {{step}}."
+  sequenceCountdown: Mach dich bereit · {{count}} Sekunden.
+  sequenceActive: GO · warte auf {{step}}.
   sequencePaused: Pausiert. Beim Fortsetzen startet ein neuer Countdown.
   sequenceSaved: Wiederholung abgeschlossen und gespeichert.
   sequenceSaving: Wiederholung erkannt · Ergebnisse werden gespeichert.
@@ -268,10 +361,10 @@ sessionResult:
   earlyMiss: Fehlversuch · zu früher Abzug
   lateMiss: Fehlversuch · zu später Klick
   noClickMiss: Fehlversuch · kein Klick
-  partial: "Teilweise · {{reason}}"
+  partial: Teilweise · {{reason}}
   completed: Abgeschlossen
   practiceSummary: "{{ordinal}} · {{status}} · {{time}}"
-  sequenceSummary: "Wiederholung {{ordinal}} · {{outcome}} · {{time}}"
+  sequenceSummary: Wiederholung {{ordinal}} · {{outcome}} · {{time}}
   intervalSinceClick: "Abstand zum vorherigen Klick: {{time}}"
   practiceStepTiming: "{{label}} · {{time}} · Abstand {{split}}"
   sequenceCounts: "{{unknown}} unbekannt · {{incorrect}} nicht in Reihenfolge"
@@ -301,8 +394,11 @@ sessionResult:
     storage-or-capture-error: Speicher- oder Aufnahmefehler
 shellSafety:
   dialogTitle: Sicherheit vor dem Üben bestätigen
-  dialogDescription: Vergewissere dich, dass die Schusswaffe entladen ist, entferne scharfe Munition aus dem Übungsbereich und richte die Waffe in eine sichere Richtung auf einen geeigneten Kugelfang.
-  dialogLimitation: Das Mikrofon kann diese Sicherheitsprüfungen nicht bestätigen. Die Bestätigung gilt für diese App-Sitzung.
+  dialogDescription: Vergewissere dich, dass die Schusswaffe entladen ist,
+    entferne scharfe Munition aus dem Übungsbereich und richte die Waffe in eine
+    sichere Richtung auf einen geeigneten Kugelfang.
+  dialogLimitation: Das Mikrofon kann diese Sicherheitsprüfungen nicht bestätigen.
+    Die Bestätigung gilt für diese App-Sitzung.
   acknowledgement: Ich habe die Sicherheitsprüfung durchgeführt.
   confirm: Bestätigen und fortfahren
   cancel: Abbrechen
@@ -310,7 +406,9 @@ shellSafety:
   confirmed: Für diese Sitzung bestätigt
   required: Vor der Aufnahme erforderlich
   heading: Sicherheit zuerst
-  instructions: Vergewissere dich, dass die Waffe entladen ist; entferne scharfe Munition aus dem Bereich; richte die Waffe in eine sichere Richtung auf einen geeigneten Kugelfang.
+  instructions: Vergewissere dich, dass die Waffe entladen ist; entferne scharfe
+    Munition aus dem Bereich; richte die Waffe in eine sichere Richtung auf
+    einen geeigneten Kugelfang.
   disclosureAcknowledgement: Ich bestätige die Sicherheitsprüfung.
 shellGun:
   switchSelected: "Waffe wechseln. Ausgewählt: {{name}}, {{type}}"
@@ -318,7 +416,14 @@ shellGun:
   typeUnset: Typ nicht festgelegt
   active: Aktive Waffe
   switch: Waffe wechseln
+  imageAlt: "Illustration: {{type}}"
 shellStartup: Öffne deine gespeicherten Waffenprofile…
 footer:
-  dataDisclosure: "Der Mikrofonzugriff endet, wenn du die Aufnahme stoppst oder pausierst, die Erkennung oder eine Übung verlässt oder die Seite ausgeblendet wird. Waffenprofile, numerische gelernte Merkmale, eigene Übungen, Erkennungsergebnisse, gespeicherte Einheiten und Einstellungen werden in der IndexedDB dieses Browsers gespeichert. Es werden keine Roh-Audiodaten gespeichert oder hochgeladen. Beim Löschen des Browserspeichers werden die lokalen Daten gelöscht."
-  copyright: "© {{year}} Dry Fire With Ease. Alle Rechte vorbehalten."
+  dataDisclosure: Der Mikrofonzugriff endet, wenn du die Aufnahme stoppst oder
+    pausierst, die Erkennung oder eine Übung verlässt oder die Seite
+    ausgeblendet wird. Waffenprofile, numerische gelernte Merkmale, eigene
+    Übungen, Erkennungsergebnisse, gespeicherte Einheiten und Einstellungen
+    werden in der IndexedDB dieses Browsers gespeichert. Es werden keine
+    Roh-Audiodaten gespeichert oder hochgeladen. Beim Löschen des
+    Browserspeichers werden die lokalen Daten gelöscht.
+  copyright: © {{year}} Dry Fire With Ease. Alle Rechte vorbehalten.

@@ -24,14 +24,21 @@ actions:
   deleteNamed: "{{name}} verwijderen"
   add: Wapen toevoegen
   addTitle: Wapen toevoegen
-  addSymbol: "+"
+  addSymbol: +
 storage:
   title: Op dit apparaat opgeslagen
-  description: Als je deze app op dit adres vernieuwt of opnieuw opent, blijven je gegevens behouden. Exporteer een back-up voordat je browseropslag wist.
+  description: Als je deze app op dit adres vernieuwt of opnieuw opent, blijven je
+    gegevens behouden. Exporteer een back-up voordat je browseropslag wist.
   backup: Back-up maken en herstellen
 notice:
-  public: In deze openbare versie kun je maximaal twee wapens toevoegen. Bestaande profielen blijven behouden.
+  public: In deze openbare versie kun je maximaal twee wapens toevoegen. Bestaande
+    profielen blijven behouden.
 type:
   Handguns: Handvuurwapens
-  "Rifles and Carbines": Geweren en karabijnen
+  Rifles and Carbines: Geweren en karabijnen
   Shotguns: Jachtgeweren
+images:
+  handgunAlt: Illustratie van handvuurwapens
+  rifleAlt: Illustratie van geweren en karabijnen
+  shotgunAlt: Illustratie van jachtgeweren
+  genericAlt: Illustratie van een wapen

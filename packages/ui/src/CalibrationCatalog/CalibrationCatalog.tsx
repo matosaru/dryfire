@@ -1,3 +1,4 @@
+import './CalibrationCatalog.css';
 export type CalibrationKind = 'reset' | 'noise' | 'cue';
 export type CalibrationCatalogMessages = {
   categories: Record<CalibrationKind,{title:string;description:string}>;

@@ -5,7 +5,7 @@ import {appPathFor} from '../../../../src/appPaths.js';
 import {localizedShellCopy,localizeAppShell} from './localizedShell.ts';
 
 function shell(){
- document.body.innerHTML=`<header><a id="brandHome"></a><nav class="header-links"><a id="aboutBtn"><span class="header-tooltip"></span></a><a id="contactBtn"><span class="header-tooltip"></span></a><button id="settingsShortcut"><span class="header-tooltip"></span></button></nav></header>
+ document.body.innerHTML=`<header><a id="brandHome"></a><nav class="header-links"><a id="aboutBtn" title="About"><span class="header-tooltip"></span></a><a id="contactBtn"><span class="header-tooltip"></span></a><button id="settingsShortcut"><span class="header-tooltip"></span></button></nav></header>
  <nav class="tabs"><button class="tab" data-view="home"><span class="nav-glyph"></span>Home</button><button class="tab" data-view="learn"><span class="nav-glyph"></span>Learn</button><button class="tab" data-view="drills"><span class="nav-glyph"></span>Drills</button><button class="tab" data-view="history"><span class="nav-glyph"></span>History</button></nav>
  <footer>English disclosure<p class="copyright">English copyright</p><p id="previewModeBadge">Private preview · Free mode</p></footer>
  <dialog class="safety-modal"><h2 id="safetyModalTitle">English modal title</h2><p id="safetyModalDescription">English modal description</p><p class="muted small">English limitation</p><label class="checkbox-row"><input type="checkbox"> English modal acknowledgement</label><button id="safetyConfirmBtn">English confirm</button><button id="safetyCancelBtn">English cancel</button></dialog>
@@ -26,6 +26,7 @@ test('locale changes update fallback shell labels, canonical in-app links, foote
   expect(document.getElementById('brandHome')).toHaveAttribute('href','/de/');
   expect(document.getElementById('aboutBtn')).toHaveAttribute('href','/de/about/');
   expect(document.getElementById('contactBtn')).toHaveAttribute('aria-label','Kontakt');
+  expect(document.getElementById('aboutBtn')).not.toHaveAttribute('title');
   expect(document.getElementById('settingsShortcut')?.querySelector('.header-tooltip')).toHaveTextContent('Einstellungen');
   expect(document.querySelector('footer')?.firstChild).toHaveProperty('textContent',expect.stringContaining('Mikrofonzugriff endet'));
   expect(document.querySelector('.copyright')).toHaveTextContent('Alle Rechte vorbehalten');

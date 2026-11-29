@@ -1,3 +1,4 @@
+import './ProgressContent.css';
 import {Fragment} from 'react';
 export type ProgressModel={empty?:string;timing?:string;cards?:{label:string;value:string}[];trend?:string;metric?:string;tableSummary?:string;tableHeaders?:string[];chart?:{label:string;grid:{y:number;label:string}[];line:string;dots:{x:number;y:number;title:string}[];dates:{x:number;anchor:'start'|'end';text:string}[];note:string;rows:string[][]}};
 /** Stateless chart, accessible table and summary; no grouping, storage or feature entitlement. */
