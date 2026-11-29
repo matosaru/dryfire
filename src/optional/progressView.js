@@ -1,7 +1,6 @@
 import { textElement } from '../textElement.js';
 import {progressPresentation} from '../../apps/web/src/features/history/progressPresentation.ts';
 import { progressGroups, progressSummary } from '../practiceProgress.js';
-import progressStyles from '../../packages/ui/src/ProgressContent/ProgressContent.css?inline';
 import {translate} from '../../apps/web/src/localization/runtime.ts';
 const element = (doc, tag, text, className = '') => textElement(tag, text, className, doc);
 const builtInSequenceTitles={'trigger-only':'sound.trigger','rack-trigger':'cards.builtInTitles.rack','mag-trigger':'cards.builtInTitles.magazine','draw-mag-trigger':'cards.builtInTitles.drawMagazine'};
@@ -12,7 +11,6 @@ function groupTitle(group){
 }
 export function createProgressView(doc, { enabled = () => true, onError = () => {}, message, locale = () => 'en' } = {}) {
   if(typeof message!=='function')throw new TypeError('A History message resolver is required to render progress.');
-  if(!doc.querySelector('style[data-progress-styles]')){const style=doc.createElement('style');style.dataset.progressStyles='';style.textContent=progressStyles;doc.head.append(style);}
   const $ = id => doc.getElementById(id), select = $('progressGroup'), range = $('progressRange'), host = $('progressContent');
   let groups = [], owner = null, view, module, pending;
   function selectedModel(){if(!enabled())return{};const group=groups.find(row=>row.key===select.value),data=group?progressSummary(group,{days:Number(range.value)}):undefined;return progressPresentation(group,data,message,locale());}

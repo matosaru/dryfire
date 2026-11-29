@@ -31,7 +31,7 @@ if (files.some(path => path.endsWith('.map') || path.startsWith('src/') || path.
   throw new Error('Source maps or development sources unexpectedly exposed in the deployment.');
 }
 const cssAssets = await Promise.all(files.filter(path => path.endsWith('.css')).map(async path => ({ path, css: await readFile(join(distPath, path), 'utf8') })));
-const progressStyles = cssAssets.filter(({ css }) => css.includes('.progress-stats'));
+const progressStyles = cssAssets.filter(({ css }) => /(?:^|})\.progress-stats\s*\{/.test(css));
 if (expectedEdition === 'public' && progressStyles.length) throw new Error('Private progress styles leaked into the public build.');
 if (expectedEdition === 'preview' && (progressStyles.length !== 1 || !/assets[\\/](?:progressView|progressContent)-.*\.css$/.test(progressStyles[0].path))) throw new Error('Preview must emit one lazy progress stylesheet.');
 const historyDeleteStyles = cssAssets.filter(({ css }) => /(?:^|})\.history-delete-button\s*\{/.test(css));
@@ -56,7 +56,7 @@ for (const marker of ['.about-card', '.preset-card', '.class-card', '.history-li
 let progressStyleReferences = 0;
 for (const file of files.filter(path => path.endsWith('.js'))) {
   const js = await readFile(join(distPath, file), 'utf8');
-  if (js.includes('.progress-stats')) throw new Error('Private progress styles must not be duplicated in JavaScript.');
+  if (/(?:^|})\.progress-stats\s*\{/.test(js)) throw new Error('Private progress styles must not be duplicated in JavaScript.');
   if (progressStyles.length && js.includes(progressStyles[0].path.replaceAll('\\', '/'))) {
     progressStyleReferences++;
     if (!/assets[\\/]index-.*\.js$/.test(file) || !/progressView-.*\.js/.test(js)) throw new Error('Private progress stylesheet escaped its lazy dependency graph.');
