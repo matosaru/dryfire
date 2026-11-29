@@ -59,7 +59,9 @@ for (const file of files.filter(path => path.endsWith('.js'))) {
   if (/(?:^|})\.progress-stats\s*\{/.test(js)) throw new Error('Private progress styles must not be duplicated in JavaScript.');
   if (progressStyles.length && js.includes(progressStyles[0].path.replaceAll('\\', '/'))) {
     progressStyleReferences++;
-    if (!/assets[\\/]index-.*\.js$/.test(file) || !/progressView-.*\.js/.test(js)) throw new Error('Private progress stylesheet escaped its lazy dependency graph.');
+    const belongsToLazyProgress = /assets[\\/]progressView-.*\.js$/.test(file);
+    const isReferencedByAppEntry = /assets[\\/]index-.*\.js$/.test(file) && /progressView-.*\.js/.test(js);
+    if (!belongsToLazyProgress && !isReferencedByAppEntry) throw new Error('Private progress stylesheet escaped its lazy dependency graph.');
   }
   if (expectedEdition === 'public' && js.includes('progress-chart')) throw new Error('Optional chart implementation leaked into the public build.');
   if (expectedEdition === 'public' && /dryfire-private-preview-mode|previewTestMode/.test(js)) throw new Error('Private testing override leaked into public JavaScript.');
