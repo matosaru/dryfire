@@ -880,7 +880,7 @@
     "apps/web/src/app/renderCalibrationCatalog.tsx": "a1d2b6985c976fc6c425d92466f9daf3c6deda55b4e92ebd6e07a2453465fc80",
     "apps/web/src/app/renderNumberInput.tsx": "1037103fbd5a3aa4080c39d34865433df1cb3d9594ba507d449f9e43dbb03640",
     "packages/ui/src/AppShell/AppShell.css": "54bcc912cee34e862675a5d8bb7d6f73ab2a9ee073960a95c8f315713f2a24d7",
-    "packages/ui/src/AppShell/AppShell.tsx": "13727e480fcbd43a0a5028eae8bab6f2a99846805877d93f8b55cdaaed1927e8",
+    "packages/ui/src/AppShell/AppShell.tsx": "ec2ae55a3c82d3326711abb9680d39a132e831b33d3ee03cd4c6077608ac95d2",
     "packages/ui/src/AppShell/index.ts": "fd2a7ca0f5dc81821e1b940c03b6c2fa15f73d2997aacb7f23f0a16c4e1002c3",
     "packages/ui/src/BottomNavigation/BottomNavigation.css": "5708fbb98df65fe43f6ec0e2a4f2b1bfb8c973a9c5c95098e78b220975fd0ac4",
     "packages/ui/src/BottomNavigation/BottomNavigation.tsx": "c3735cfc355208806890a347047e50920254bac9eae060120e51990c7361098b",
