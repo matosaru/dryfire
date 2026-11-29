@@ -34,7 +34,7 @@ const cssAssets = await Promise.all(files.filter(path => path.endsWith('.css')).
 const progressStyles = cssAssets.filter(({ css }) => css.includes('.progress-stats'));
 if (expectedEdition === 'public' && progressStyles.length) throw new Error('Private progress styles leaked into the public build.');
 if (expectedEdition === 'preview' && (progressStyles.length !== 1 || !/assets[\\/]progressView-.*\.css$/.test(progressStyles[0].path))) throw new Error('Preview must emit one lazy progress stylesheet.');
-const historyDeleteStyles = cssAssets.filter(({ css }) => css.includes('.history-delete-button'));
+const historyDeleteStyles = cssAssets.filter(({ css }) => /(?:^|})\.history-delete-button\s*\{/.test(css));
 if (historyDeleteStyles.length !== 1 || !/assets[\\/](?:presentation|historyPage)-.*\.css$/.test(historyDeleteStyles[0]?.path ?? '')) {
   throw new Error('History deletion controls must emit one presentation-owned lazy stylesheet.');
 }
