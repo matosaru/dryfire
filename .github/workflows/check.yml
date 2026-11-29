@@ -170,7 +170,7 @@ jobs:
       - name: Choose the accepted localization release performance baseline
         id: baseline
         run: |
-          node --input-type=module -e "import { readBuildProfile, resolveBuildEdition } from './tools/build-profile.mjs'; resolveBuildEdition({ defaultEdition: readBuildProfile(), explicit: process.env.APP_EDITION }); console.log('source=7f1b148e0ac996e68a0b87e901d8812e0f0bfd04');" >> "$GITHUB_OUTPUT"
+          node --input-type=module -e "import { readBuildProfile, resolveBuildEdition } from './tools/build-profile.mjs'; resolveBuildEdition({ defaultEdition: readBuildProfile(), explicit: process.env.APP_EDITION }); console.log('source=fec36032c5fba0deb27bb93275421c84869d0ae3');" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
         with:
           ref: ${{ steps.baseline.outputs.source }}
