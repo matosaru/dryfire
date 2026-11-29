@@ -21,7 +21,7 @@ export type AppShellProps = {
  * control coherent; opaque content slots keep page/form ownership explicit. */
 export function AppShell({ view, status, navigationDisabled, onNavigate, footerNotice, safety, context, children, links,labels }: AppShellProps) {
   return <div className="app-shell">
-    <BrandHeader links={links} brandHeading={links?'p':'h1'} view={view} status={status} labels={labels?.header} onNavigate={onNavigate} />
+    <BrandHeader links={links} brandHeading="p" view={view} status={status} labels={labels?.header} onNavigate={onNavigate} />
     {safety}
     <main id="pageContent" className="page-content">{context}{children}</main>
     <InfoFooter notice={footerNotice} messages={labels?.footer} />
