@@ -33,7 +33,7 @@ if (files.some(path => path.endsWith('.map') || path.startsWith('src/') || path.
 const cssAssets = await Promise.all(files.filter(path => path.endsWith('.css')).map(async path => ({ path, css: await readFile(join(distPath, path), 'utf8') })));
 const progressStyles = cssAssets.filter(({ css }) => css.includes('.progress-stats'));
 if (expectedEdition === 'public' && progressStyles.length) throw new Error('Private progress styles leaked into the public build.');
-if (expectedEdition === 'preview' && (progressStyles.length !== 1 || !/assets[\\/]progressView-.*\.css$/.test(progressStyles[0].path))) throw new Error('Preview must emit one lazy progress stylesheet.');
+if (expectedEdition === 'preview' && (progressStyles.length !== 1 || !/assets[\\/](?:progressView|progressContent)-.*\.css$/.test(progressStyles[0].path))) throw new Error('Preview must emit one lazy progress stylesheet.');
 const historyDeleteStyles = cssAssets.filter(({ css }) => /(?:^|})\.history-delete-button\s*\{/.test(css));
 if (historyDeleteStyles.length !== 1 || !/assets[\\/](?:presentation|historyPage)-.*\.css$/.test(historyDeleteStyles[0]?.path ?? '')) {
   throw new Error('History deletion controls must emit one presentation-owned lazy stylesheet.');
