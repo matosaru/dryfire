@@ -201,6 +201,10 @@ test('only a contextual guide return restores raw practice setup drafts', async 
   $('practiceStartSound').checked = true;
   const guide = controller.guideContext();
   expect(guide.config.soundAtStart).toBe(false);
+  // A late native event during lazy mounting must not mutate the saved guide
+  // handoff snapshot.
+  $('practiceRepetitions').value = '10';
+  $('practiceRepetitions').dispatchEvent(new Event('input', { bubbles: true }));
   expect(controller.restoreSetupDraft()).toBe(true);
   expect($('practiceRepetitions').value).toBe('17');
   expect($('practiceMinDelay').value).toBe('');

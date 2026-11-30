@@ -644,6 +644,7 @@ function switchView(name) { return screenNavigation ? screenNavigation.navigate(
 function goBack(fallback = 'home') { return screenNavigation ? screenNavigation.back(routeFor(fallback)) : switchView(fallback); }
 function displayView(name) {
   if (busy || profileLoading || !PAGE_IDS.includes(name)) return;
+  if(name==='practice')practiceController?.restoreSetupDraft();
   if (name !== 'practice' && practiceController?.hasUnsavedResults()) {
     showError(Object.assign(new Error('Practice results are not saved. Keep this review open and retry.'), {code:'PRACTICE_RESULTS_UNSAVED'}));
     return;

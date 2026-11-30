@@ -30,6 +30,7 @@ export function createPracticeController({ getContext, titleFor, ensureSafe, onN
   let clock = () => 0, queue = Promise.resolve(), configQueue = Promise.resolve();
   let routeKey = null, view = null, page = null, runModel, reviewModel;
   let setupDraft = null;
+  let guideSetupDraft = null;
   let setupDraftRestorePending = false;
   let setupDraftMountRestorePending = false;
   const setupFields=['practiceRepetitions','practicePar','practiceDelayMode','practiceFixedDelay','practiceMinDelay','practiceMaxDelay','practiceStartSource','practiceStartSound'];
@@ -41,7 +42,7 @@ export function createPracticeController({ getContext, titleFor, ensureSafe, onN
     if(event&&!page)setupDraftMountRestorePending=true;
   }
   function applySetupDraft(){if(!setupDraft||!routeKey||state||review||locked())return false;for(const[id,value]of Object.entries(setupDraft)){const field=$(id);if(field.type==='checkbox')field.checked=value;else field.value=value;}configure();return true;}
-  function restoreSetupDraft(){if(!setupDraftRestorePending||!applySetupDraft())return false;setupDraftRestorePending=false;return true;}
+  function restoreSetupDraft(){if(!setupDraftRestorePending)return false;if(guideSetupDraft)setupDraft=structuredClone(guideSetupDraft);if(!applySetupDraft())return false;setupDraftRestorePending=false;guideSetupDraft=null;return true;}
   function restoreSetupDraftAfterMount(){if(!setupDraftMountRestorePending||!applySetupDraft())return false;setupDraftMountRestorePending=false;return true;}
   // Capture at each control as well as handling the form at its stable native
   // owner. A lazy React mount can move the retained form while an input event
@@ -355,10 +356,11 @@ export function createPracticeController({ getContext, titleFor, ensureSafe, onN
     // Input and change handlers keep this raw snapshot current. Avoid reading
     // the DOM here: a lazy retained-page mount can briefly repaint defaults
     // after an edit, before the guide link is activated.
+    if(!setupDraftRestorePending)guideSetupDraft=structuredClone(setupDraft);
     setupDraftRestorePending = true;
     return { type: 'practice', gunId: getContext().gun?.id, routeKey, mode,
-      config: { startSource: setupDraft?.practiceStartSource ?? $('practiceStartSource').value,
-        soundAtStart: setupDraft?.practiceStartSound ?? $('practiceStartSound').checked } };
+      config: { startSource: guideSetupDraft?.practiceStartSource ?? setupDraft?.practiceStartSource ?? $('practiceStartSource').value,
+        soundAtStart: guideSetupDraft?.practiceStartSound ?? setupDraft?.practiceStartSound ?? $('practiceStartSound').checked } };
   }
   function connectView(mount) {
     if(view||locked())return false;
