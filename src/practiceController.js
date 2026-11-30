@@ -51,7 +51,7 @@ export function createPracticeController({ getContext, titleFor, ensureSafe, onN
   // Capture at each control as well as handling the form at its stable native
   // owner. A lazy React mount can move the retained form while an input event
   // is bubbling, so the snapshot must not depend on that changing parent path.
-  for(const id of setupFields){const field=$(id);field.addEventListener('input',captureSetupDraft);field.addEventListener('change',captureSetupDraft);}
+  for(const id of setupFields){const field=$(id);field.addEventListener('input',captureSetupDraft);field.addEventListener('change',captureSetupDraft);field.addEventListener('blur',captureSetupDraft);}
   const actions = new Map();
   const tr=(key,parameters={})=>translate('common',`runtime.practice.${key}`,parameters);
   const bind = (id, handler) => { actions.set(id,handler); $(id).addEventListener('click',event=>{if(!event.target.closest?.('[data-react-session]'))handler(event);}); };

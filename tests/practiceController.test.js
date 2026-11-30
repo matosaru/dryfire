@@ -218,6 +218,22 @@ test('guide return restores the latest practice edits and ignores late events af
   expect(controller.restoreSetupDraft()).toBe(false);
 });
 
+test('a field blur commits edits made while the guide is loading', async () => {
+  await controller.open('single', config);
+  document.body.dataset.view = 'practice';
+  $('practiceRepetitions').value = '17';
+  $('practiceRepetitions').dispatchEvent(new Event('input', { bubbles: true }));
+  controller.guideContext();
+  $('practiceRepetitions').focus();
+  $('practiceRepetitions').value = '19';
+  $('practiceRepetitions').dispatchEvent(new Event('blur'));
+  document.body.dataset.view = 'practiceGuide';
+  $('practiceRepetitions').value = '10';
+  $('practiceRepetitions').dispatchEvent(new Event('input', { bubbles: true }));
+  expect(controller.restoreSetupDraft()).toBe(true);
+  expect($('practiceRepetitions').value).toBe('19');
+});
+
 test('a pending safety confirmation cannot acquire microphone input', async () => {
   callbacks.ensureSafe.mockReturnValue(false);
   await controller.open('single', config); submit();
