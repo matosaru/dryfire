@@ -29,6 +29,10 @@ export function createPracticeController({ getContext, titleFor, ensureSafe, onN
   let inputLevel = 0, inputSeen = false, inputAt = 0, inputStartedAt = 0, holdLevelUntil = 0, inputFeedback = '';
   let clock = () => 0, queue = Promise.resolve(), configQueue = Promise.resolve();
   let routeKey = null, view = null, page = null, runModel, reviewModel;
+  let setupDraft = null;
+  const setupFields=['practiceRepetitions','practicePar','practiceDelayMode','practiceFixedDelay','practiceMinDelay','practiceMaxDelay','practiceStartSource','practiceStartSound'];
+  function captureSetupDraft(){setupDraft=Object.fromEntries(setupFields.map(id=>{const field=$(id);return[id,field.type==='checkbox'?field.checked:field.value];}));}
+  function restoreSetupDraft(){if(!setupDraft||!routeKey||state||review||locked())return false;for(const[id,value]of Object.entries(setupDraft)){const field=$(id);if(field.type==='checkbox')field.checked=value;else field.value=value;}configure();return true;}
   const actions = new Map();
   const tr=(key,parameters={})=>translate('common',`runtime.practice.${key}`,parameters);
   const bind = (id, handler) => { actions.set(id,handler); $(id).addEventListener('click',event=>{if(!event.target.closest?.('[data-react-session]'))handler(event);}); };
@@ -288,6 +292,7 @@ export function createPracticeController({ getContext, titleFor, ensureSafe, onN
     if (token !== readToken || owner !== getContext().gun?.id || locked() || getContext().available === false) return;
     routeKey = crypto.randomUUID(); mode = id; state = null; review = null; saveError = null; savedRevision = null;
     try { fillConfig(config || saved[id] || {}); } catch { fillConfig({}); }
+    captureSetupDraft();
     changed(); await onNavigate('practice');await localizeSetup(); $('practice-title').setAttribute('tabindex', '-1'); $('practice-title').focus();
   }
   async function showRecord(record) {
@@ -296,7 +301,7 @@ export function createPracticeController({ getContext, titleFor, ensureSafe, onN
     try { await preparePresentation(); } catch (error) { if (token === readToken) onError(error); return; }
     if (token !== readToken || locked() || record.gunId !== getContext().gun?.id) return;
     routeKey = crypto.randomUUID(); mode = record.practiceMode; state = null; review = structuredClone(record); saveError = null; savedRevision = null;
-    fillConfig(record.config); changed(); onNavigate('practice');
+    fillConfig(record.config); captureSetupDraft(); changed(); onNavigate('practice');
   }
   function renderCatalog() {
     const disabled=locked() || getContext().available===false;
@@ -311,9 +316,9 @@ export function createPracticeController({ getContext, titleFor, ensureSafe, onN
     if (button && !button.disabled && !locked()) open(button.dataset.practiceMode).catch(onError);
   });
   $('practiceConfigForm').addEventListener('submit', event => { event.preventDefault(); start().catch(onError); });
-  $('practiceConfigForm').addEventListener('input', configure);
+  $('practiceConfigForm').addEventListener('input', () => {captureSetupDraft();configure();});
   $('practiceConfigForm').addEventListener('change', () => {
-    configure(); if (locked() || !getContext().gun) return;
+    captureSetupDraft();configure(); if (locked() || !getContext().gun) return;
     try {
       const config = readConfig(), owner = getContext().gun.id, id = mode;
       configQueue = configQueue.then(async () => { const previous = await getGunSetting('practiceConfig', {}, owner); await setGunSetting('practiceConfig', { ...previous, [id]: config }, owner); }).catch(onError);
@@ -333,6 +338,10 @@ export function createPracticeController({ getContext, titleFor, ensureSafe, onN
   $('safetyAck').addEventListener('change', () => { if (!state && !review) configure(); });
   function guideContext() {
     if (!routeKey || locked() || state || review) return null;
+    // Snapshot the raw form values before route history changes the active
+    // view. This also preserves incomplete numeric drafts that cannot yet be
+    // normalized into a saved practice config.
+    captureSetupDraft();
     return { type: 'practice', gunId: getContext().gun?.id, routeKey, mode,
       config: { startSource: $('practiceStartSource').value, soundAtStart: $('practiceStartSound').checked } };
   }
@@ -343,6 +352,6 @@ export function createPracticeController({ getContext, titleFor, ensureSafe, onN
   }
   function connectPage(mount,onGuide){if(page||locked())return false;page=mount($('practiceView'),{onBack,onGuide});render();return true;}
   function refresh(){render();return page?localizeSetup():Promise.resolve();}
-  return { practiceMode:()=>mode, connectPage,hasPage:()=>!!page,updateContext:props=>page?.update(props),connectView, open, showRecord, guideContext, interrupt, locked, routeKey: () => routeKey, hasUnsavedResults: () => !!saveError, renderCatalog, refresh, flush: () => Promise.all([configQueue, queue]),
+  return { practiceMode:()=>mode, connectPage,hasPage:()=>!!page,updateContext:props=>page?.update(props),connectView, open, showRecord, guideContext,restoreSetupDraft, interrupt, locked, routeKey: () => routeKey, hasUnsavedResults: () => !!saveError, renderCatalog, refresh, flush: () => Promise.all([configQueue, queue]),
     reset() { if (!locked()) { readToken++; routeKey = null; state = null; review = null; saveError = null; savedRevision = null; } } };
 }
