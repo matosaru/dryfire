@@ -166,17 +166,41 @@ test('invalid drafts stay visible and do not overwrite the saved gun configurati
   expect(set).not.toHaveBeenCalled();
 });
 
+test('a delayed first page mount keeps setup edits made before React owns the page', async () => {
+  await controller.open('single', config);
+  $('practiceRepetitions').value = '17';
+  $('practiceRepetitions').dispatchEvent(new Event('input', { bubbles: true }));
+  // A lazy React mount can repaint untouched retained controls before another
+  // field receives input. That edit must update only its own draft value.
+  $('practiceRepetitions').value = '10';
+  $('practiceMinDelay').value = '';
+  $('practiceMinDelay').dispatchEvent(new Event('input', { bubbles: true }));
+  if(react){controller.guideContext();expect(controller.restoreSetupDraft()).toBe(true);expect($('practiceRepetitions').value).toBe('17');expect($('practiceMinDelay').value).toBe('');return;}
+  controller.connectPage(() => {
+    $('practiceRepetitions').value = '10';
+    $('practiceMinDelay').value = '1.5';
+    return { update: jest.fn() };
+  }, jest.fn());
+  expect($('practiceRepetitions').value).toBe('17');
+  expect($('practiceMinDelay').value).toBe('');
+});
+
 test('only a contextual guide return restores raw practice setup drafts', async () => {
   await controller.open('single', config);
   $('practiceRepetitions').value = '17';
   $('practiceMinDelay').value = '';
-  $('practiceConfigForm').dispatchEvent(new Event('input', { bubbles: true }));
+  $('practiceRepetitions').dispatchEvent(new Event('input', { bubbles: true }));
+  $('practiceMinDelay').dispatchEvent(new Event('input', { bubbles: true }));
+  $('practiceStartSound').checked = false;
+  $('practiceStartSound').dispatchEvent(new Event('input', { bubbles: true }));
   expect(controller.restoreSetupDraft()).toBe(false);
   // A lazy retained-page mount can briefly repaint initial values before the
   // guide click; keep the more recent input snapshot as the restore source.
   $('practiceRepetitions').value = '10';
   $('practiceMinDelay').value = '1.5';
-  controller.guideContext();
+  $('practiceStartSound').checked = true;
+  const guide = controller.guideContext();
+  expect(guide.config.soundAtStart).toBe(false);
   expect(controller.restoreSetupDraft()).toBe(true);
   expect($('practiceRepetitions').value).toBe('17');
   expect($('practiceMinDelay').value).toBe('');

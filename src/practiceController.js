@@ -31,9 +31,22 @@ export function createPracticeController({ getContext, titleFor, ensureSafe, onN
   let routeKey = null, view = null, page = null, runModel, reviewModel;
   let setupDraft = null;
   let setupDraftRestorePending = false;
+  let setupDraftMountRestorePending = false;
   const setupFields=['practiceRepetitions','practicePar','practiceDelayMode','practiceFixedDelay','practiceMinDelay','practiceMaxDelay','practiceStartSource','practiceStartSound'];
-  function captureSetupDraft(){setupDraft=Object.fromEntries(setupFields.map(id=>{const field=$(id);return[id,field.type==='checkbox'?field.checked:field.value];}));}
-  function restoreSetupDraft(){if(!setupDraftRestorePending||!setupDraft||!routeKey||state||review||locked())return false;setupDraftRestorePending=false;for(const[id,value]of Object.entries(setupDraft)){const field=$(id);if(field.type==='checkbox')field.checked=value;else field.value=value;}configure();return true;}
+  function readSetupDraft(){setupDraft=Object.fromEntries(setupFields.map(id=>{const field=$(id);return[id,field.type==='checkbox'?field.checked:field.value];}));}
+  function captureSetupDraft(event){
+    const id=event?.target?.id;
+    if(setupDraft&&setupFields.includes(id)){const field=$(id);setupDraft[id]=field.type==='checkbox'?field.checked:field.value;}
+    else readSetupDraft();
+    if(event&&!page)setupDraftMountRestorePending=true;
+  }
+  function applySetupDraft(){if(!setupDraft||!routeKey||state||review||locked())return false;for(const[id,value]of Object.entries(setupDraft)){const field=$(id);if(field.type==='checkbox')field.checked=value;else field.value=value;}configure();return true;}
+  function restoreSetupDraft(){if(!setupDraftRestorePending||!applySetupDraft())return false;setupDraftRestorePending=false;return true;}
+  function restoreSetupDraftAfterMount(){if(!setupDraftMountRestorePending||!applySetupDraft())return false;setupDraftMountRestorePending=false;return true;}
+  // Capture at each control as well as handling the form at its stable native
+  // owner. A lazy React mount can move the retained form while an input event
+  // is bubbling, so the snapshot must not depend on that changing parent path.
+  for(const id of setupFields){const field=$(id);field.addEventListener('input',captureSetupDraft);field.addEventListener('change',captureSetupDraft);}
   const actions = new Map();
   const tr=(key,parameters={})=>translate('common',`runtime.practice.${key}`,parameters);
   const bind = (id, handler) => { actions.set(id,handler); $(id).addEventListener('click',event=>{if(!event.target.closest?.('[data-react-session]'))handler(event);}); };
@@ -317,9 +330,9 @@ export function createPracticeController({ getContext, titleFor, ensureSafe, onN
     if (button && !button.disabled && !locked()) open(button.dataset.practiceMode).catch(onError);
   });
   $('practiceConfigForm').addEventListener('submit', event => { event.preventDefault(); start().catch(onError); });
-  $('practiceConfigForm').addEventListener('input', () => {captureSetupDraft();configure();});
+  $('practiceConfigForm').addEventListener('input', () => {configure();});
   $('practiceConfigForm').addEventListener('change', () => {
-    captureSetupDraft();configure(); if (locked() || !getContext().gun) return;
+    configure(); if (locked() || !getContext().gun) return;
     try {
       const config = readConfig(), owner = getContext().gun.id, id = mode;
       configQueue = configQueue.then(async () => { const previous = await getGunSetting('practiceConfig', {}, owner); await setGunSetting('practiceConfig', { ...previous, [id]: config }, owner); }).catch(onError);
@@ -344,14 +357,15 @@ export function createPracticeController({ getContext, titleFor, ensureSafe, onN
     // after an edit, before the guide link is activated.
     setupDraftRestorePending = true;
     return { type: 'practice', gunId: getContext().gun?.id, routeKey, mode,
-      config: { startSource: $('practiceStartSource').value, soundAtStart: $('practiceStartSound').checked } };
+      config: { startSource: setupDraft?.practiceStartSource ?? $('practiceStartSource').value,
+        soundAtStart: setupDraft?.practiceStartSound ?? $('practiceStartSound').checked } };
   }
   function connectView(mount) {
     if(view||locked())return false;
     view=mount($('practiceRun'),$('practiceReview'),{runModel,reviewModel,titleFor,onAction:id=>actions.get(id)?.()});
     return true;
   }
-  function connectPage(mount,onGuide){if(page||locked())return false;page=mount($('practiceView'),{onBack,onGuide});render();return true;}
+  function connectPage(mount,onGuide){if(page||locked())return false;page=mount($('practiceView'),{onBack,onGuide,onSetupAttach:restoreSetupDraftAfterMount});render();restoreSetupDraftAfterMount();return true;}
   function refresh(){render();return page?localizeSetup():Promise.resolve();}
   return { practiceMode:()=>mode, connectPage,hasPage:()=>!!page,updateContext:props=>page?.update(props),connectView, open, showRecord, guideContext,restoreSetupDraft, interrupt, locked, routeKey: () => routeKey, hasUnsavedResults: () => !!saveError, renderCatalog, refresh, flush: () => Promise.all([configQueue, queue]),
     reset() { if (!locked()) { readToken++; routeKey = null; state = null; review = null; saveError = null; savedRevision = null; } } };

@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "b1f4593b0e8795113c717a3bad4d3a4eb0de7e2e",
+  "sourceCommit": "57386d3922f8124875df7201b7f9097aedd8daf4",
   "renderer": "mcr.microsoft.com/playwright:v1.58.2-noble@sha256:65cefd09a5e943921ecd3a6e5414c603db2eb161e9eb48f2e2ccc63486dc7dc0",
   "sources": {
     "src/styles.css": "8ffd2be91b0372419a98dd631ee465b6c02368d4c6f4febff01ad78f9713ffbc",
@@ -88,7 +88,7 @@
     "apps/web/src/localization/react.ts": "c77a2998f44dc010c5a1ad540cc32ef78c2f755c4d6d261c210428c198dd9717",
     "src/practiceGuideController.js": "bef867a49594c0899b753d0d8401e322b0b7808272512bb813d163fb5271b394",
     "src/practiceGuideBridge.js": "fab654eeb76d78e37913f9fa00abf93fddda621be4c201f537ec511acf9c04f4",
-    "src/main.js": "b3f7ece003d930256f2ad411047015255dd344399faa92bdd3aa643d566779b4",
+    "src/main.js": "950f4df418501f92dab753f10da61bdb5e8c95957afe52f83ca0d9c557170929",
     "src/afterPaint.js": "403723edaf8ea01aafaccf81a4ee7948b6f72256d1df3ef3a96ed638f905b8b1",
     "src/practiceGuideRendering.js": "c0cf205b639df03e4cc592a25ac1d3b1318a184e1828608d5710f507da80d0f0",
     "src/practiceGuideExamples.js": "f2b21b862d222a2d12aff8799e7bcc1ee9dbc0638f8512d3e82dbc7660eb5962",
@@ -115,7 +115,7 @@
     "apps/web/src/app/practiceContents.tsx": "b2ebc00e6385080155f27b7fac16d964c8f914100b742f0ecdcdce33f2e3cee6",
     "apps/web/src/app/sequenceContents.tsx": "47229b751bc654749387ead6278e542de272ba5e4c75552120982733b554e512",
     "apps/web/src/app/guideContents.tsx": "52da80bafebfe6213fb93dd34f75792998ed70d1bccadbc9331b3190eabb9209",
-    "apps/web/src/app/practicePage.tsx": "1bbedc3b2d37bde01c3b94fd03b19f4cb57cd6d007c0e3bac11c5920b12317aa",
+    "apps/web/src/app/practicePage.tsx": "553acaec9747c05bd73fa1bc912a4fd4baa168a847ac6eaa07dd047397f56f62",
     "apps/web/src/app/sequencePage.tsx": "fc869cd2c44d9d647dac8f5e5c64933914cf2a8a84702bb860a463ef1fc511b7",
     "apps/web/src/app/guidePage.tsx": "6fb135e3dc575c656243ccefc33f88d92f55625e0a77aa8d4fed49bca027f811",
     "apps/web/src/app/retainedPage.tsx": "016947d1bcec20b153ef45e2a459af98274c2e736204caeae9f995aed59a1f35",

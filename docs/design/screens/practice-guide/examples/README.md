@@ -26,3 +26,5 @@ The subsequent [shared result-model review](../../../baselines/p6-result-present
 CHG-055: current exports cover four trigger practices, early Single and five unchanged sequence examples. Removed modes have no current media. The retained animation frame signatures remain checked against their pre-removal characterization; catalog/header copy is outside these animation frames.
 
 The build now passes a 128-bit prefix of the full source digest to the retry-only guide recovery path, reducing startup JavaScript while the recovery module still validates the manifest's complete 256-bit digest. The guide rendering and styles are unchanged, so the reviewed GIF bytes remain identical; the manifest source fingerprints were refreshed for the two affected build/recovery files.
+
+The practice setup draft handoff now restores native controls when React takes ownership of the retained setup form. This fixes a delayed-mount behavior and does not change the guide animations or visual design. The source fingerprints are refreshed while the reviewed GIF bytes remain unchanged.
