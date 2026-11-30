@@ -339,10 +339,9 @@ export function createPracticeController({ getContext, titleFor, ensureSafe, onN
   $('safetyAck').addEventListener('change', () => { if (!state && !review) configure(); });
   function guideContext() {
     if (!routeKey || locked() || state || review) return null;
-    // Snapshot the raw form values before route history changes the active
-    // view. This also preserves incomplete numeric drafts that cannot yet be
-    // normalized into a saved practice config.
-    captureSetupDraft();
+    // Input and change handlers keep this raw snapshot current. Avoid reading
+    // the DOM here: a lazy retained-page mount can briefly repaint defaults
+    // after an edit, before the guide link is activated.
     setupDraftRestorePending = true;
     return { type: 'practice', gunId: getContext().gun?.id, routeKey, mode,
       config: { startSource: $('practiceStartSource').value, soundAtStart: $('practiceStartSound').checked } };

@@ -675,10 +675,9 @@ function displayView(name) {
     preparePageWhenActive('session',()=>import('../apps/web/src/app/sequenceContents.tsx'),module=>{try{sessionController.connectView(module.mountSequenceContents);sessionController.connectPage(module.mountSequencePage,guideHandlers.get('sessionGuideLink'));}catch(error){showError(error);}});
   }
   if(name==='practice'){
-    // The controller restores only when a contextual guide handoff is pending.
-    // This remains safe when lazy navigation changes the apparent prior view.
-    practiceController.restoreSetupDraft();
-    preparePageWhenActive('practice',()=>import('../apps/web/src/app/practiceContents.tsx'),module=>{try{practiceController.connectView(module.mountPracticeContents);practiceController.connectPage(module.mountPracticePage,guideHandlers.get('practiceGuideLink'));}catch(error){showError(error);}});
+    // Mount/update the retained page before restoring the draft. A delayed
+    // first mount can otherwise paint its initial setup after the restore.
+    preparePageWhenActive('practice',()=>import('../apps/web/src/app/practiceContents.tsx'),module=>{try{practiceController.connectView(module.mountPracticeContents);practiceController.connectPage(module.mountPracticePage,guideHandlers.get('practiceGuideLink'));practiceController.restoreSetupDraft();}catch(error){showError(error);}});
   }
   if(name==='drills'){
     $('#practiceCatalog').firstElementChild.tagName==='TEMPLATE'&&practiceController.renderCatalog();

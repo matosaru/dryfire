@@ -172,9 +172,11 @@ test('only a contextual guide return restores raw practice setup drafts', async 
   $('practiceMinDelay').value = '';
   $('practiceConfigForm').dispatchEvent(new Event('input', { bubbles: true }));
   expect(controller.restoreSetupDraft()).toBe(false);
-  controller.guideContext();
+  // A lazy retained-page mount can briefly repaint initial values before the
+  // guide click; keep the more recent input snapshot as the restore source.
   $('practiceRepetitions').value = '10';
   $('practiceMinDelay').value = '1.5';
+  controller.guideContext();
   expect(controller.restoreSetupDraft()).toBe(true);
   expect($('practiceRepetitions').value).toBe('17');
   expect($('practiceMinDelay').value).toBe('');
