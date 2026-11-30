@@ -31,7 +31,7 @@ export function createPracticeController({ getContext, titleFor, ensureSafe, onN
   let routeKey = null, view = null, page = null, runModel, reviewModel;
   const actions = new Map();
   const tr=(key,parameters={})=>translate('common',`runtime.practice.${key}`,parameters);
-  const bind = (id, handler) => { actions.set(id,handler); $(id).addEventListener('click',handler); };
+  const bind = (id, handler) => { actions.set(id,handler); $(id).addEventListener('click',event=>{if(!event.target.closest?.('[data-react-session]'))handler(event);}); };
   const presentRun = model => { runModel=model; if(!view)return false; view.setRun(model); return true; };
   const presentReview = model => { reviewModel=model; if(!view)return false; view.setReview(model); return true; };
   const locked = () => pending || saving || closing || !!interruption || !!saveError || !!state && state.phase !== 'review';
@@ -324,7 +324,7 @@ export function createPracticeController({ getContext, titleFor, ensureSafe, onN
   bind('practiceNextBtn', () => next().catch(onError));
   bind('practiceEndBtn', () => interrupt().catch(onError));
   bind('practiceStopBtn', () => interrupt().catch(onError));
-  $('practiceBackBtn').addEventListener('click', () => onBack());
+  $('practiceBackBtn').addEventListener('click', () => {if(!$('practiceView').hasAttribute('data-react-practice'))onBack();});
   bind('practiceDoneBtn', () => { if (!locked()) onNavigate('drills'); });
   $('practiceLearnBtn').addEventListener('click', () => onNavigate('learn'));
   bind('practiceTestStartSound', async () => { if (!await presentation.playStartCuePreview()) onError(new Error(tr('previewUnavailable'))); });

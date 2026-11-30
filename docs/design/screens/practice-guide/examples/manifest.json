@@ -1,6 +1,6 @@
 {
-  "sourceCommit": "120a632850b2458428494cd10f47264113c5f76c",
-  "renderer": "mcr.microsoft.com/playwright:v1.58.2-noble@sha256:65cefd09a5e943921ecd3a6e5414c603db2eb161e9eb48f2e2ccc63486dc7dc0",
+  "sourceCommit": "70acbb112722b4d941ce31f6e24815dd962f924a",
+  "renderer": "local Chromium 145.0.7632.6",
   "sources": {
     "src/styles.css": "8ffd2be91b0372419a98dd631ee465b6c02368d4c6f4febff01ad78f9713ffbc",
     "apps/web/src/styles/legacy-before-guide-page.css": "e83f3be0127e92b11d8f6aaccfdad8299caa97e5b0f2507b8b9a8ed1ee0645ab",
@@ -86,9 +86,9 @@
     "apps/web/src/features/sessions/resultPresentation.ts": "269f2dfe5342bcc32f02fb830cc23cf0aa83acc5927d43ef4c27f4929999b4cd",
     "apps/web/src/features/sessions/phasePresentation.ts": "3f2de23f086b509cdcb2a9567e6b75cfa066bfd49fd965ba5f341baa0c08ea51",
     "apps/web/src/localization/react.ts": "c77a2998f44dc010c5a1ad540cc32ef78c2f755c4d6d261c210428c198dd9717",
-    "src/practiceGuideController.js": "302df6b59cfcc62371ac425b25bf01aa8509ddab6c1e484fc56db87114cb452b",
+    "src/practiceGuideController.js": "bef867a49594c0899b753d0d8401e322b0b7808272512bb813d163fb5271b394",
     "src/practiceGuideBridge.js": "fab654eeb76d78e37913f9fa00abf93fddda621be4c201f537ec511acf9c04f4",
-    "src/main.js": "406688cb60b83969aab365b8393b1696763dd3e5625a001166bb78399f991288",
+    "src/main.js": "fd628cc25bdf25a3301919d20a2b18b830d48c5f022e28e897c486ac9e8875bb",
     "src/afterPaint.js": "403723edaf8ea01aafaccf81a4ee7948b6f72256d1df3ef3a96ed638f905b8b1",
     "src/practiceGuideRendering.js": "c0cf205b639df03e4cc592a25ac1d3b1318a184e1828608d5710f507da80d0f0",
     "src/practiceGuideExamples.js": "f2b21b862d222a2d12aff8799e7bcc1ee9dbc0638f8512d3e82dbc7660eb5962",
@@ -137,7 +137,7 @@
       "frames": 47,
       "frameMs": 200,
       "file": "single.gif",
-      "sha256": "7204a8cacfe85fa454c60a9957ffbc9a5f10a9d4fd40b6ce56ef2cbd7fb5f11a",
+      "sha256": "477c3a80c9c69ec9e5af066b2373decdbb2df3587ed34873686445d25a843605",
       "width": 358,
       "height": 1004
     },
@@ -146,7 +146,7 @@
       "frames": 42,
       "frameMs": 200,
       "file": "single-early.gif",
-      "sha256": "e24360c031d67662ad6b408b2a700a2b333691392ee54581cc51c15e855b5334",
+      "sha256": "ef2b9025ebaa5adeb2c1873567cdcd499b6f00f2093871f2cb12d7de5a369264",
       "width": 358,
       "height": 1004
     },
@@ -164,7 +164,7 @@
       "frames": 68,
       "frameMs": 200,
       "file": "par.gif",
-      "sha256": "fecb6838950d979cb03bea99fb7a2de26b5f249e29f1cad5758dc028ae35d1bd",
+      "sha256": "82bad487b874fc33efe8768f2fb9750cb0abe4b96aeb3f2b0093508f05ec029c",
       "width": 358,
       "height": 1004
     },
@@ -182,7 +182,7 @@
       "frames": 56,
       "frameMs": 200,
       "file": "sequence-trigger-only.gif",
-      "sha256": "4c5cc369b7c79abc7c01605c858875d615837d9ee57f60aa601a5f35b07039dd",
+      "sha256": "21a12b682254c10c9e99274b652315eaf7b745a8b1fe9e91b9bf71e430c77734",
       "width": 358,
       "height": 750
     },
@@ -191,7 +191,7 @@
       "frames": 64,
       "frameMs": 200,
       "file": "sequence-rack-trigger.gif",
-      "sha256": "44c059f5c3ef27eb6ca49c3b7dd96e3c97199253319b04b480f2cc2e27d1e16d",
+      "sha256": "0fd086eeaaf33522f0eaa2379160a908bd74a8eb559f937d7d2073aba2d5ece9",
       "width": 358,
       "height": 750
     },
@@ -200,7 +200,7 @@
       "frames": 64,
       "frameMs": 200,
       "file": "sequence-mag-trigger.gif",
-      "sha256": "a019979e95e8dafb17beae6578e50a113ebc2e4c61e7c975cad1ca0e83559018",
+      "sha256": "392386cf41f356a33f220484426b616c3539e142daa84515418f04acbd91d878",
       "width": 358,
       "height": 750
     },
@@ -209,7 +209,7 @@
       "frames": 72,
       "frameMs": 200,
       "file": "sequence-draw-mag-trigger.gif",
-      "sha256": "888a08fd4d12818796be4b01799d6abdb9c1d3263c4faeb4c17ff5ac9bad58f9",
+      "sha256": "b0e1ff47def70a56df20ab4686c55d572237cb371f5665cf56c263c91d27eda3",
       "width": 358,
       "height": 750
     },
@@ -218,7 +218,7 @@
       "frames": 72,
       "frameMs": 200,
       "file": "sequence-custom.gif",
-      "sha256": "f0591e646856d9b10d451065e43b9b51f3a24a32db269daaf4a55ef3939b16ef",
+      "sha256": "542931615e799b323767115a38eb37b6b7134ffa3199cb8cd4ca44520f1232c4",
       "width": 358,
       "height": 750
     }

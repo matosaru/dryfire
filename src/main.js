@@ -93,6 +93,10 @@ async function openPublicGuide(guideId){
 function navigateAppLink(event){
   const link=event.target?.closest?.('a[data-app-route]');
   if(!link||!appStarted||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||link.target&&link.target!=='_self')return;
+  // React owns the contextual guide click for live setup pages. Let that
+  // handler preserve the current practice/session rather than opening the
+  // public, context-free guide URL.
+  if(link.matches('#practiceGuideLink, #sessionGuideLink')&&link.closest('#practiceView[data-react-practice], #sessionView[data-react-session-page]'))return;
   const url=new URL(link.href,location.href),entry=url.origin===location.origin?parseAppPath(url.pathname):null;
   if(!entry)return;
   event.preventDefault();
@@ -140,12 +144,17 @@ let livePage,livePageModule,livePagePending;
 let drillsPage,drillsPagePromise,legacyDrillsPending,customDrillCollectionSelected=false;
 let historyPage, historyPagePending, historyOwner, historyRows=[], historySessions=[];
 const preparePageModule=createModulePreparation(showError);
+function preparePageWhenActive(name,load,mount){
+  const prepared=preparePageModule(name,load);
+  if(prepared){mount(prepared);return;}
+  void load().then(module=>{if(activeView===name&&!profileLocked()&&!$('#safetyModal').open)mount(module);}).catch(showError);
+}
 let profileQuality;
 const guideHandlers=new Map();
 const historyHandlers=new Map();
 function historyDisabled(id,disabled){if(historyPage)historyPage.update({disabled:{[id]:disabled}});else setNodeDisabled($('#'+id),disabled);}
 function historyText(id,text){if(historyPage)historyPage.update({texts:{[id]:text}});else setNodeText($('#'+id),text);}
-function bindHistory(id,handler){historyHandlers.set(id,handler);$('#'+id).addEventListener('click',handler);}
+function bindHistory(id,handler){historyHandlers.set(id,handler);$('#'+id).addEventListener('click',event=>{if(!$('#historyView').hasAttribute('data-react-history'))handler(event);});}
 function mountHistoryPage(module){
   if(historyPage||activeView!=='history'||historyOwner!==activeGun?.id||profileLocked()||$('#safetyModal').open)return;
   try{historyPage=module.mountHistoryPage($('#historyView'),{rows:historyRows,sessions:historySessions,stats:evaluateEvents(historyRows),gunId:historyOwner},{onBack:()=>goBack(),onAction:id=>historyHandlers.get(id)?.(),onOpen:record=>sessionController.openSavedRecord(record),onVerify:async(id,value,gunId)=>{try{await verifyEvent(id,value||null,gunId);await renderHistory();}catch(error){showError(error);}},onDeleteEvent:async(row,gunId)=>{try{await deleteEvent(row.id,gunId);await renderHistory();historyText('historyClearOutcome',translate('common','runtimeMain.historyEventDeleted'));}catch(error){showError(error);}},onDeleteSession:async(record,gunId)=>{try{await deleteSession(record.id,gunId);await renderHistory();historyText('sessionsClearOutcome',translate('common','runtimeMain.sessionDeleted'));}catch(error){showError(error);}},titleFor,drillTitleFor:id=>currentDrill(id)?.title,labels,actual:ACTUAL_CLASSES,predicted:PREDICTED_CLASSES});}
@@ -165,8 +174,8 @@ function renderLiveOptions(selected=''){
  if(livePage){livePage.update({options,selects:{drillSelect:selected}});return;}
  const select=$('#drillSelect');select.replaceChildren(...options.map(option=>new Option(option.title,option.value)));select.value=selected;
 }
-function bindLive(id,type,handler){liveHandlers.set(id,handler);$('#'+id).addEventListener(type,handler);}
-function bindSettings(id,type,handler){settingsHandlers.set(id,handler);$('#'+id).addEventListener(type,handler);}
+function bindLive(id,type,handler){liveHandlers.set(id,handler);$('#'+id).addEventListener(type,event=>{if(!$('#recognizeView').hasAttribute('data-react-live-listen'))handler(event);});}
+function bindSettings(id,type,handler){settingsHandlers.set(id,handler);$('#'+id).addEventListener(type,event=>{if(!$('#settingsView').hasAttribute('data-react-settings'))handler(event);});}
 function settingsText(id,text){if(settingsPage)settingsPage.update({texts:{[id]:text}});else setNodeText($('#'+id),text);}
 function settingsDisabled(id,disabled){if(settingsPage)settingsPage.update({disabled:{[id]:disabled}});else setNodeDisabled($('#'+id),disabled);}
 
@@ -660,22 +669,13 @@ function displayView(name) {
   document.getElementById(name+'View').classList.toggle('hidden',false);
   setMessage();
   if(name==='practiceGuide'){
-    const guideModule=preparePageModule('practiceGuide',()=>import('../apps/web/src/app/guideContents.tsx'));
-    if(guideModule && !profileLocked() && !$('#safetyModal').open){
-      try{practiceGuideController.connectView(guideModule.mountGuideContents);practiceGuideController.connectPage(guideModule.mountGuidePage);}catch(error){showError(error);}
-    }
+    preparePageWhenActive('practiceGuide',()=>import('../apps/web/src/app/guideContents.tsx'),module=>{try{practiceGuideController.connectView(module.mountGuideContents);practiceGuideController.connectPage(module.mountGuidePage);}catch(error){showError(error);}});
   }
   if(name==='session'){
-    const sequenceModule=preparePageModule('session',()=>import('../apps/web/src/app/sequenceContents.tsx'));
-    if(sequenceModule && !profileLocked() && !$('#safetyModal').open){
-      try{sessionController.connectView(sequenceModule.mountSequenceContents);sessionController.connectPage(sequenceModule.mountSequencePage,guideHandlers.get('sessionGuideLink'));}catch(error){showError(error);}
-    }
+    preparePageWhenActive('session',()=>import('../apps/web/src/app/sequenceContents.tsx'),module=>{try{sessionController.connectView(module.mountSequenceContents);sessionController.connectPage(module.mountSequencePage,guideHandlers.get('sessionGuideLink'));}catch(error){showError(error);}});
   }
   if(name==='practice'){
-    const practiceModule=preparePageModule('practice',()=>import('../apps/web/src/app/practiceContents.tsx'));
-    if(practiceModule && !profileLocked() && !$('#safetyModal').open){
-      try{practiceController.connectView(practiceModule.mountPracticeContents);practiceController.connectPage(practiceModule.mountPracticePage,guideHandlers.get('practiceGuideLink'));}catch(error){showError(error);}
-    }
+    preparePageWhenActive('practice',()=>import('../apps/web/src/app/practiceContents.tsx'),module=>{try{practiceController.connectView(module.mountPracticeContents);practiceController.connectPage(module.mountPracticePage,guideHandlers.get('practiceGuideLink'));}catch(error){showError(error);}});
   }
   if(name==='drills'){
     $('#practiceCatalog').firstElementChild.tagName==='TEMPLATE'&&practiceController.renderCatalog();
@@ -979,7 +979,7 @@ async function renderHistory() {
       if(isCurrent()&&activeView==='history'&&historyOwner===activeGun?.id&&!profileLocked()&&!$('#safetyModal').open)mountHistoryPage(module);
     }).catch(error=>{if(historyPagePending===pending)historyPagePending=null;showError(error);});
   }
-  if(!historyPage&&activeView==='history'){const module=legacyHistoryRenderer||=await import('./optional/renderLegacyHistory.js');module.renderEvaluation(document,rows);module.renderHistoryList(document,rows,{labels,titleFor,drillTitleFor:id=>currentDrill(id)?.title,onVerify:async(id,value)=>{await verifyEvent(id,value||null,gunId);await renderHistory();},onDelete:async row=>{await deleteEvent(row.id,gunId);await renderHistory();historyText('historyClearOutcome',translate('common','runtimeMain.historyEventDeleted'));},onError:showError});}
+  if(!historyPage&&activeView==='history'&&isCurrent()){const module=legacyHistoryRenderer||=await import('./optional/renderLegacyHistory.js');if(!historyPage&&activeView==='history'&&isCurrent()){module.renderEvaluation(document,rows);module.renderHistoryList(document,rows,{labels,titleFor,drillTitleFor:id=>currentDrill(id)?.title,onVerify:async(id,value)=>{await verifyEvent(id,value||null,gunId);await renderHistory();},onDelete:async row=>{await deleteEvent(row.id,gunId);await renderHistory();historyText('historyClearOutcome',translate('common','runtimeMain.historyEventDeleted'));},onError:showError});}}
   if(homePage)homePage.update({events:rows.length}); else $('#homeEvents').textContent = String(rows.length);
   if(historyPage){historyPage.setResults({rows,sessions:historySessions,stats:evaluateEvents(rows),gunId});return;}
 }
@@ -1013,7 +1013,10 @@ async function init() {
         const context = (parent === 'practice' ? practiceController : sessionController).guideContext();
         return context?.gunId === activeGun?.id ? context : null;
       });
-    };guideHandlers.set(id,handler);$('#'+id).addEventListener('click',handler);
+    };guideHandlers.set(id,handler);$('#'+id).addEventListener('click',event=>{
+      const ownerView=parent==='practice'?'practiceView':'sessionView';
+      if(!$('#'+ownerView).hasAttribute(parent==='practice'?'data-react-practice':'data-react-session-page'))handler(event);
+    });
   }
   darkPreference?.addEventListener?.('change', () => { if (preferenceState.theme === 'system') applyAppearance(); });
   bindSettings('appearance','change',preferenceActions.appearance);

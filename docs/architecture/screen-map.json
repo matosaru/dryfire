@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "reviewedOn": "2026-11-29",
+  "reviewedOn": "2026-11-30",
   "sourceBaseline": "98e4bbd594d0961692ceff28a9d72cceab20eb3c",
   "publicOrigin": "https://easydryfire.com",
   "publicPaths": [
@@ -831,12 +831,12 @@
   ],
   "reviewedSources": {
     "index.html": "db6d69a7b602ec83519dc35c5dca208ccc5061c45155f3046110c114a46191d5",
-    "src/main.js": "406688cb60b83969aab365b8393b1696763dd3e5625a001166bb78399f991288",
+    "src/main.js": "fd628cc25bdf25a3301919d20a2b18b830d48c5f022e28e897c486ac9e8875bb",
     "src/styles.css": "8ffd2be91b0372419a98dd631ee465b6c02368d4c6f4febff01ad78f9713ffbc",
     "src/screenNavigation.js": "e4404aacd5ea30cdba05ddd2593e00c18ab78b994f9942bc6410b99b68132a74",
     "src/practiceSession.js": "e7d955a7e05db50e7a7d3bc2da38d7488fada897bf6b8c0b7319063e7c0f37f5",
-    "src/practiceController.js": "d562527ac1a9cf7b63434d41731949b82386c2f11a09b1e42b9dadb31970df0d",
-    "src/sessionController.js": "d115f8bd81d7a78de2e93f910107b9b050a412e23b637748da044b6d9c157c0f",
+    "src/practiceController.js": "a2307c59d9931174eea59484582e48efc0652164820a119092d85c6a6d65b1c4",
+    "src/sessionController.js": "ca420248d61ebcb667ace10167ebdaae8be93fafca5d6d6407e7451ae0bebe40",
     "src/safetyGate.js": "71b6805d8981265b18118a764ea78379db1996bec4194b8fff61d01dda4edbbb",
     "src/inputLimits.js": "1aeeb5369f15b50b0510b6463537b92beb6a5d0d1763a140a0915f9b9126fbc6",
     "src/optional/progressView.js": "285e6f5b33522e9f3b14abddb177876e188634dd3019819cfdce54cea427385b",
@@ -850,7 +850,7 @@
     "tools/page-templates.mjs": "8870d51e628b133b3f65a5a626aa3d2f0b4b08a3059105ca5d1f7d7cef5e71e8",
     "src/templates/view.html": "2396898da4681700ef4242a67cf1a86b62801457d814b42d88661e0b7749bcc4",
     "src/practiceGuides.js": "f89e6c9c708037425939a59cd739cc789c03d01f37afefd7e3f3938f993261f7",
-    "src/practiceGuideController.js": "302df6b59cfcc62371ac425b25bf01aa8509ddab6c1e484fc56db87114cb452b",
+    "src/practiceGuideController.js": "bef867a49594c0899b753d0d8401e322b0b7808272512bb813d163fb5271b394",
     "src/practiceGuideExamples.js": "f2b21b862d222a2d12aff8799e7bcc1ee9dbc0638f8512d3e82dbc7660eb5962",
     "src/practiceGuideManuals.js": "eef44fb2ad661bfb003aecac281767156de679634d174ec36c8a6bf9a3679c9a",
     "src/practiceGuideRendering.js": "c0cf205b639df03e4cc592a25ac1d3b1318a184e1828608d5710f507da80d0f0",

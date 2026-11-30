@@ -49,7 +49,7 @@ export function createSessionController({ getContext, titleFor, ensureSafe, onNa
   const actions = new Map();
   const tr=(key,parameters={})=>translate('common',`runtime.session.${key}`,parameters);
   const soundLabel=label=>translate('common',`sound.${label}`);
-  const bind = (id, handler) => { actions.set(id,handler); $('#'+id).addEventListener('click',handler); };
+  const bind = (id, handler) => { actions.set(id,handler); $('#'+id).addEventListener('click',event=>{if(!event.target.closest?.('[data-react-session]'))handler(event);}); };
   const presentRun = model => { runModel=model; if(!view)return false; view.setRun(model); return true; };
   const presentReview = model => { reviewModel=model; if(!view)return false; view.setReview(model); return true; };
 
@@ -406,7 +406,7 @@ export function createSessionController({ getContext, titleFor, ensureSafe, onNa
   bind('pauseSessionBtn', () => pause().catch(onError));
   bind('resumeSessionBtn', () => start(true).catch(onError));
   bind('endSessionBtn', () => interrupt().catch(onError));
-  $('#sessionBackBtn').addEventListener('click', () => onBack());
+  $('#sessionBackBtn').addEventListener('click', () => {if(!$('#sessionView').hasAttribute('data-react-session-page'))onBack();});
   bind('backToDrillsBtn', () => onNavigate('drills'));
   $('#sessionLearnBtn').addEventListener('click', () => onNavigate('learn'));
   bind('sessionTestStartSound', async () => { if (!await presentation.playStartCuePreview()) onError(new Error(tr('previewUnavailable'))); });

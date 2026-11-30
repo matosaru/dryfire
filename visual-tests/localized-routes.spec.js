@@ -12,7 +12,7 @@ for(const data of [
  await expect(page.locator('#settingsView')).toBeVisible();
  await expect(page.locator('#settings-title')).toHaveText(data.settings);
  await expect(page.locator('#language')).toHaveValue(data.locale);
- await expect(page.locator('#settingsView .settings-group h3').first()).toHaveText(data.learnedSounds);
+ await expect(page.locator('#settingsView .settings-group:not(#previewTestingSection) h3').first()).toHaveText(data.learnedSounds);
  await expect(page.locator('label[for="appearance"]')).toContainText(data.appearance);
  await expect(page.locator('label[for="noiseFilter"] strong')).toHaveText(data.noiseFilter);
  await expect(page.locator('#settingsView')).not.toContainText('Measurement units');

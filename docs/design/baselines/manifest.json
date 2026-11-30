@@ -56,7 +56,7 @@
       "height": 1425
     },
     "chromium/public/practice-guide/single.dark.390.png": {
-      "sha256": "35a7a747b75b1b87a884d9431b134a3c8d97cdb5dcafdbb51aa055c81bc36cdb",
+      "sha256": "85717dbf598a9bc98ab0264a3127f59c56c8e167802785abdf3e4e0b0738bdc5",
       "width": 390,
       "height": 2371
     },
@@ -76,7 +76,7 @@
       "height": 2198
     },
     "chromium/public/about/overview.dark.390.png": {
-      "sha256": "d9925519b9c030976c369f3e2934d1cc867b4841c4f0fe662e1b420e8def00ce",
+      "sha256": "18b0b63c21e0d737f3f06e4118012e655a86f17de867d7ed3fadaebc895a8fb7",
       "width": 390,
       "height": 2200
     },
@@ -96,37 +96,37 @@
       "height": 1330
     },
     "chromium/public/public-site/single.dark.390.png": {
-      "sha256": "26d11feb8e8bc262495fd2ca9f7281a11c623925ad779d1a1cede064cedef04a",
+      "sha256": "bd184c4cb32bc53a181dfd8fc58175242abbe5d44aba2f34d6e2ce8bd42a09be",
       "width": 390,
       "height": 2371
     },
     "chromium/public/public-site/repeated.dark.390.png": {
-      "sha256": "b3b75cfbf401869974620e8d6c83554856ad2d9ad815cb8c1a2981c320207973",
+      "sha256": "683037391727c0bb5c0b5089627a8a4055b147702918a92bf7aa2c40a0be321b",
       "width": 390,
       "height": 2117
     },
     "chromium/public/public-site/par.dark.390.png": {
-      "sha256": "adef87d8e2ba2540ab1d472bccb7be0f2fd4dfde859ed4c11a4d43da1a1fc2fb",
+      "sha256": "05b028983cf1fd23375c9ef028783cb7de1ac86c99dde3ec16791e41fd474cc5",
       "width": 390,
       "height": 2099
     },
     "chromium/public/public-site/control.dark.390.png": {
-      "sha256": "f17116f5a126ce74d35c588603ec2380026a25b1157a7a38f77567975bdb1fd4",
+      "sha256": "5397ec7e495a3f8fd28157243d664e43bb6d1fd98248e0631af075eba308b82e",
       "width": 390,
       "height": 2117
     },
     "chromium/public/public-site/sequence-rack-trigger.dark.390.png": {
-      "sha256": "4d242452e19572804da58b2e24f926dd9e82d174e1f66361127f5c2c24b1ec2d",
+      "sha256": "030f9a63ff8a88aeddca40c1edb99c778d4671ee843850407d8344dfa795d9fb",
       "width": 390,
       "height": 2118
     },
     "chromium/public/public-site/sequence-mag-trigger.dark.390.png": {
-      "sha256": "6163643560f935c742cbf75b2b49bd505609097b18b66de01e6d3992cdfd22a1",
+      "sha256": "bc0f3b0ecda2b58d9fbd11c7c78ab9c75fbeca1eb2dc243ff191272a0ac508ed",
       "width": 390,
       "height": 2118
     },
     "chromium/public/public-site/sequence-draw-mag-trigger.dark.390.png": {
-      "sha256": "f4086638c7acd3d2da88973de6ebc4ba01281eaad00d9f9d744603c02de0a669",
+      "sha256": "2fe094f448ad049654f2a69835d2b61488c66e4e3521347beec71783900acb5d",
       "width": 390,
       "height": 2149
     },

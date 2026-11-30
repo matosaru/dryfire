@@ -10,7 +10,10 @@ export function createPracticeGuideController({ onBack, document: doc = document
   const renderExample = createGuideExampleRenderer(doc);
   let page=null;
   const parentActions=new Map();
-  const bindParent=(id,handler)=>{parentActions.set(id,handler);$(id).addEventListener('click',handler);};
+  // Retained controls already have native listeners. Once React owns the page,
+  // its callback is the single action path; dispatching both would navigate
+  // Back twice (WebKit can consume both history entries).
+  const bindParent=(id,handler)=>{parentActions.set(id,handler);$(id).addEventListener('click',()=>{if(!$('practiceGuideView').hasAttribute('data-react-guide'))handler();});};
   const actions=new Map();
   const bind=(id,handler)=>{actions.set(id,handler);$('example-'+id).addEventListener('click',handler);};
   // Demo statuses are read on demand; repeated animation frames must not flood
@@ -92,6 +95,6 @@ export function createPracticeGuideController({ onBack, document: doc = document
   bindParent('practiceGuideEarlyBtn', () => { if (guide?.id === 'single') selectExample(true); });
   for (const id of ['practiceGuideBackBtn', 'practiceGuideReturnBtn']) bindParent(id, () => { pause(); onBack(guide?.parent ?? 'drills'); });
   doc.addEventListener('visibilitychange', () => { if (doc.hidden) pause(); });
-  function connectPage(mount){if(page||playing||!guide)return false;page=mount($('practiceGuideView'),{onBack:()=>parentActions.get('practiceGuideBackBtn')?.(),onAction:id=>parentActions.get(id)?.()});return true;}
+  function connectPage(mount){if(page||playing||!guide)return false;page=mount($('practiceGuideView'),{onBack:()=>{pause();onBack(guide?.parent??'drills');},onAction:id=>{if(id==='practiceGuideNormalBtn')selectExample(false);else if(id==='practiceGuideEarlyBtn')selectExample(true);else if(id==='practiceGuidePlayBtn')togglePlay();else if(id==='practiceGuideReturnBtn'){pause();onBack(guide?.parent??'drills');}}});return true;}
   return { connectPage,open, pause,refreshLocale,current: () => guide,connectView(mount){if(playing||!guide)return false;return renderExample.connectView(mount,id=>actions.get(id)?.());} };
 }
