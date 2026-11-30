@@ -166,6 +166,21 @@ test('invalid drafts stay visible and do not overwrite the saved gun configurati
   expect(set).not.toHaveBeenCalled();
 });
 
+test('only a contextual guide return restores raw practice setup drafts', async () => {
+  await controller.open('single', config);
+  $('practiceRepetitions').value = '17';
+  $('practiceMinDelay').value = '';
+  $('practiceConfigForm').dispatchEvent(new Event('input', { bubbles: true }));
+  expect(controller.restoreSetupDraft()).toBe(false);
+  controller.guideContext();
+  $('practiceRepetitions').value = '10';
+  $('practiceMinDelay').value = '1.5';
+  expect(controller.restoreSetupDraft()).toBe(true);
+  expect($('practiceRepetitions').value).toBe('17');
+  expect($('practiceMinDelay').value).toBe('');
+  expect(controller.restoreSetupDraft()).toBe(false);
+});
+
 test('a pending safety confirmation cannot acquire microphone input', async () => {
   callbacks.ensureSafe.mockReturnValue(false);
   await controller.open('single', config); submit();

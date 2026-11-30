@@ -1,6 +1,6 @@
 {
-  "sourceCommit": "70acbb112722b4d941ce31f6e24815dd962f924a",
-  "renderer": "local Chromium 145.0.7632.6",
+  "sourceCommit": "b1f4593b0e8795113c717a3bad4d3a4eb0de7e2e",
+  "renderer": "mcr.microsoft.com/playwright:v1.58.2-noble@sha256:65cefd09a5e943921ecd3a6e5414c603db2eb161e9eb48f2e2ccc63486dc7dc0",
   "sources": {
     "src/styles.css": "8ffd2be91b0372419a98dd631ee465b6c02368d4c6f4febff01ad78f9713ffbc",
     "apps/web/src/styles/legacy-before-guide-page.css": "e83f3be0127e92b11d8f6aaccfdad8299caa97e5b0f2507b8b9a8ed1ee0645ab",
@@ -88,7 +88,7 @@
     "apps/web/src/localization/react.ts": "c77a2998f44dc010c5a1ad540cc32ef78c2f755c4d6d261c210428c198dd9717",
     "src/practiceGuideController.js": "bef867a49594c0899b753d0d8401e322b0b7808272512bb813d163fb5271b394",
     "src/practiceGuideBridge.js": "fab654eeb76d78e37913f9fa00abf93fddda621be4c201f537ec511acf9c04f4",
-    "src/main.js": "fd628cc25bdf25a3301919d20a2b18b830d48c5f022e28e897c486ac9e8875bb",
+    "src/main.js": "b3f7ece003d930256f2ad411047015255dd344399faa92bdd3aa643d566779b4",
     "src/afterPaint.js": "403723edaf8ea01aafaccf81a4ee7948b6f72256d1df3ef3a96ed638f905b8b1",
     "src/practiceGuideRendering.js": "c0cf205b639df03e4cc592a25ac1d3b1318a184e1828608d5710f507da80d0f0",
     "src/practiceGuideExamples.js": "f2b21b862d222a2d12aff8799e7bcc1ee9dbc0638f8512d3e82dbc7660eb5962",
@@ -146,7 +146,7 @@
       "frames": 42,
       "frameMs": 200,
       "file": "single-early.gif",
-      "sha256": "ef2b9025ebaa5adeb2c1873567cdcd499b6f00f2093871f2cb12d7de5a369264",
+      "sha256": "cdca9f1ed0553d7cce6e2b6fdaf819dd180a520d422ac545b9c49f7318caba67",
       "width": 358,
       "height": 1004
     },
@@ -164,7 +164,7 @@
       "frames": 68,
       "frameMs": 200,
       "file": "par.gif",
-      "sha256": "82bad487b874fc33efe8768f2fb9750cb0abe4b96aeb3f2b0093508f05ec029c",
+      "sha256": "1f829a0aab33753e34bf04c8e7a00b40f1d27211fd583ef3252d15ef6f4d42f9",
       "width": 358,
       "height": 1004
     },
@@ -173,7 +173,7 @@
       "frames": 36,
       "frameMs": 200,
       "file": "control.gif",
-      "sha256": "cee339e49eac7130ad7d9c6af1d87a799796383837b92f3ab7c9e42a8b6835c9",
+      "sha256": "44de6e339ced9d0f84eb156b4020428457d59465698685d54921a1a3faeb268e",
       "width": 358,
       "height": 949
     },
@@ -182,7 +182,7 @@
       "frames": 56,
       "frameMs": 200,
       "file": "sequence-trigger-only.gif",
-      "sha256": "21a12b682254c10c9e99274b652315eaf7b745a8b1fe9e91b9bf71e430c77734",
+      "sha256": "f67d091e9664336222250a838f6bb5d7b8ef429298201d27abd686ed0e5bd4bf",
       "width": 358,
       "height": 750
     },
@@ -191,7 +191,7 @@
       "frames": 64,
       "frameMs": 200,
       "file": "sequence-rack-trigger.gif",
-      "sha256": "0fd086eeaaf33522f0eaa2379160a908bd74a8eb559f937d7d2073aba2d5ece9",
+      "sha256": "edf3a62dadd4026d1a1064864ace4754cf47d9c28f0f2580791568412a3fcef9",
       "width": 358,
       "height": 750
     },
@@ -200,7 +200,7 @@
       "frames": 64,
       "frameMs": 200,
       "file": "sequence-mag-trigger.gif",
-      "sha256": "392386cf41f356a33f220484426b616c3539e142daa84515418f04acbd91d878",
+      "sha256": "5e33c4c3ac39e4b59966aa3ae16e92074b52e1baa4e354573ba72da88ac7e034",
       "width": 358,
       "height": 750
     },
@@ -209,7 +209,7 @@
       "frames": 72,
       "frameMs": 200,
       "file": "sequence-draw-mag-trigger.gif",
-      "sha256": "b0e1ff47def70a56df20ab4686c55d572237cb371f5665cf56c263c91d27eda3",
+      "sha256": "9aea1e0e73736f32aa16e7d2cd1f53fb30f9b9521f369863d1f48cd07a1f7b86",
       "width": 358,
       "height": 750
     },
@@ -218,7 +218,7 @@
       "frames": 72,
       "frameMs": 200,
       "file": "sequence-custom.gif",
-      "sha256": "542931615e799b323767115a38eb37b6b7134ffa3199cb8cd4ca44520f1232c4",
+      "sha256": "be25a3321aa46b79b8f60bef7291698c49200e4fc9024c3b4dc8733caf6df26f",
       "width": 358,
       "height": 750
     }

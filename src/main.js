@@ -675,8 +675,8 @@ function displayView(name) {
     preparePageWhenActive('session',()=>import('../apps/web/src/app/sequenceContents.tsx'),module=>{try{sessionController.connectView(module.mountSequenceContents);sessionController.connectPage(module.mountSequencePage,guideHandlers.get('sessionGuideLink'));}catch(error){showError(error);}});
   }
   if(name==='practice'){
-    // A lazy guide handoff can race page mounting. Keep the setup form's last
-    // edited values authoritative when returning from that guide.
+    // The controller restores only when a contextual guide handoff is pending.
+    // This remains safe when lazy navigation changes the apparent prior view.
     practiceController.restoreSetupDraft();
     preparePageWhenActive('practice',()=>import('../apps/web/src/app/practiceContents.tsx'),module=>{try{practiceController.connectView(module.mountPracticeContents);practiceController.connectPage(module.mountPracticePage,guideHandlers.get('practiceGuideLink'));}catch(error){showError(error);}});
   }

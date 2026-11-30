@@ -1,8 +1,8 @@
 {
   "version": 1,
   "measuredOn": "2026-11-30",
-  "applicationRevision": "fec36032c5fba0deb27bb93275421c84869d0ae3",
-  "note": "Accepted startup payload budget for localization release 0.8.13, updated after the route ownership, async render and practice-draft preservation fixes in 817885651c77a8a7ca45ed24ac963f85ffcf9efc and the follow-up draft restoration fix. The caps include about 1% headroom over current optimized startup bundles. Browser runtime timing gates still compare against immutable feature release fec36032c5fba0deb27bb93275421c84869d0ae3 and remain unchanged.",
+  "applicationRevision": "b1f4593b0e8795113c717a3bad4d3a4eb0de7e2e",
+  "note": "Accepted performance reference for localization release 0.8.13. Runtime timing is measured against the complete localized release b1f4593b0e8795113c717a3bad4d3a4eb0de7e2e; future changes retain the existing slowdown criteria. Artifact payload caps continue to use source revision fec36032c5fba0deb27bb93275421c84869d0ae3 with about 1% headroom. The separate measured startup-JavaScript caps retain about 0.5% headroom over the accepted localized release.",
   "editions": {
     "public": {
       "version": 1,
@@ -32,6 +32,10 @@
             "index.html"
           ]
         }
+      },
+      "startupJs": {
+        "raw": 259777,
+        "gzip": 78415
       },
       "total": {
         "js": {
@@ -184,6 +188,10 @@
             "index.html"
           ]
         }
+      },
+      "startupJs": {
+        "raw": 263115,
+        "gzip": 79718
       },
       "total": {
         "js": {

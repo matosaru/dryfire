@@ -30,9 +30,10 @@ export function createPracticeController({ getContext, titleFor, ensureSafe, onN
   let clock = () => 0, queue = Promise.resolve(), configQueue = Promise.resolve();
   let routeKey = null, view = null, page = null, runModel, reviewModel;
   let setupDraft = null;
+  let setupDraftRestorePending = false;
   const setupFields=['practiceRepetitions','practicePar','practiceDelayMode','practiceFixedDelay','practiceMinDelay','practiceMaxDelay','practiceStartSource','practiceStartSound'];
   function captureSetupDraft(){setupDraft=Object.fromEntries(setupFields.map(id=>{const field=$(id);return[id,field.type==='checkbox'?field.checked:field.value];}));}
-  function restoreSetupDraft(){if(!setupDraft||!routeKey||state||review||locked())return false;for(const[id,value]of Object.entries(setupDraft)){const field=$(id);if(field.type==='checkbox')field.checked=value;else field.value=value;}configure();return true;}
+  function restoreSetupDraft(){if(!setupDraftRestorePending||!setupDraft||!routeKey||state||review||locked())return false;setupDraftRestorePending=false;for(const[id,value]of Object.entries(setupDraft)){const field=$(id);if(field.type==='checkbox')field.checked=value;else field.value=value;}configure();return true;}
   const actions = new Map();
   const tr=(key,parameters={})=>translate('common',`runtime.practice.${key}`,parameters);
   const bind = (id, handler) => { actions.set(id,handler); $(id).addEventListener('click',event=>{if(!event.target.closest?.('[data-react-session]'))handler(event);}); };
@@ -342,6 +343,7 @@ export function createPracticeController({ getContext, titleFor, ensureSafe, onN
     // view. This also preserves incomplete numeric drafts that cannot yet be
     // normalized into a saved practice config.
     captureSetupDraft();
+    setupDraftRestorePending = true;
     return { type: 'practice', gunId: getContext().gun?.id, routeKey, mode,
       config: { startSource: $('practiceStartSource').value, soundAtStart: $('practiceStartSound').checked } };
   }
