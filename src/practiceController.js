@@ -39,6 +39,10 @@ export function createPracticeController({ getContext, titleFor, ensureSafe, onN
     const id=event?.target?.id;
     if(setupDraft&&setupFields.includes(id)){const field=$(id);setupDraft[id]=field.type==='checkbox'?field.checked:field.value;}
     else readSetupDraft();
+    // The guide chunk can be pending while practice remains on screen, so
+    // edits made during that wait belong to the handoff. Once navigation
+    // leaves practice, ignore late events from the retained form.
+    if(setupDraftRestorePending&&document.body.dataset.view==='practice')guideSetupDraft=structuredClone(setupDraft);
     if(event&&!page)setupDraftMountRestorePending=true;
   }
   function applySetupDraft(){if(!setupDraft||!routeKey||state||review||locked())return false;for(const[id,value]of Object.entries(setupDraft)){const field=$(id);if(field.type==='checkbox')field.checked=value;else field.value=value;}configure();return true;}

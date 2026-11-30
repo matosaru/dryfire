@@ -185,7 +185,7 @@ test('a delayed first page mount keeps setup edits made before React owns the pa
   expect($('practiceMinDelay').value).toBe('');
 });
 
-test('only a contextual guide return restores raw practice setup drafts', async () => {
+test('guide return restores the latest practice edits and ignores late events after leaving', async () => {
   await controller.open('single', config);
   $('practiceRepetitions').value = '17';
   $('practiceMinDelay').value = '';
@@ -199,15 +199,22 @@ test('only a contextual guide return restores raw practice setup drafts', async 
   $('practiceRepetitions').value = '10';
   $('practiceMinDelay').value = '1.5';
   $('practiceStartSound').checked = true;
+  document.body.dataset.view = 'practice';
   const guide = controller.guideContext();
   expect(guide.config.soundAtStart).toBe(false);
+  // Practice remains visible while the lazy guide module loads. Edits during
+  // that wait are part of the draft that must return with the user.
+  $('practicePar').value = '2.5';
+  $('practicePar').dispatchEvent(new Event('input', { bubbles: true }));
   // A late native event during lazy mounting must not mutate the saved guide
   // handoff snapshot.
+  document.body.dataset.view = 'practiceGuide';
   $('practiceRepetitions').value = '10';
   $('practiceRepetitions').dispatchEvent(new Event('input', { bubbles: true }));
   expect(controller.restoreSetupDraft()).toBe(true);
   expect($('practiceRepetitions').value).toBe('17');
   expect($('practiceMinDelay').value).toBe('');
+  expect($('practicePar').value).toBe('2.5');
   expect(controller.restoreSetupDraft()).toBe(false);
 });
 

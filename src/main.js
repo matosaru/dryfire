@@ -1005,7 +1005,7 @@ async function init() {
   safetyGate = createSafetyGate({ dialog: $('#safetyModal'), checkbox: $('#safetyModalAck'), confirmButton: $('#safetyConfirmBtn'), cancelButton: $('#safetyCancelBtn'),
     isConfirmed: () => $('#safetyAck').checked, confirmState: () => { $('#safetyAck').checked = true; $('#safetyAck').dispatchEvent(new Event('change')); },
     identity: () => `${activeGun?.id}|${activeView}`, onError: showError });
-  practiceGuideController = createPracticeGuideBridge({ onBack: parent => {const guide=practiceGuideController.current();if(guide?.publicEntry){const target=setupForGuide(guide.id);if(target)openAppEntry(target).catch(showError);}else goBack(parent);}, onNavigate: () => switchView('practiceGuide'), onError: showError });
+  practiceGuideController = createPracticeGuideBridge({ onBack: parent => {const guide=practiceGuideController.current();if(guide?.publicEntry){const target=setupForGuide(guide.id);if(target)openAppEntry(target).catch(showError);}else{if(parent==='practice')practiceController?.restoreSetupDraft();goBack(parent);}}, onNavigate: () => switchView('practiceGuide'), onError: showError });
   document.addEventListener('click',navigateAppLink);
   for (const [id, parent] of [['practiceGuideLink', 'practice'], ['sessionGuideLink', 'session']]) {
     const handler=event => {

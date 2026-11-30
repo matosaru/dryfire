@@ -831,11 +831,11 @@
   ],
   "reviewedSources": {
     "index.html": "db6d69a7b602ec83519dc35c5dca208ccc5061c45155f3046110c114a46191d5",
-    "src/main.js": "7ddf0094371e66ae48503b6f14db0956c80165cb24ab7b9854ed033e6eb55354",
+    "src/main.js": "5d6e73ba9dc4b605ad3333a694ef441a59405913be1a8354dad0aec16c7d4889",
     "src/styles.css": "8ffd2be91b0372419a98dd631ee465b6c02368d4c6f4febff01ad78f9713ffbc",
     "src/screenNavigation.js": "e4404aacd5ea30cdba05ddd2593e00c18ab78b994f9942bc6410b99b68132a74",
     "src/practiceSession.js": "e7d955a7e05db50e7a7d3bc2da38d7488fada897bf6b8c0b7319063e7c0f37f5",
-    "src/practiceController.js": "d287898750ab7a9bedfd05d8dafff6543e7f47248ad0a4913b3758a9d77daa70",
+    "src/practiceController.js": "1186e137a621d97b5f3a86b4db60e0006c811020a92167490e5187349ae19239",
     "src/sessionController.js": "ca420248d61ebcb667ace10167ebdaae8be93fafca5d6d6407e7451ae0bebe40",
     "src/safetyGate.js": "71b6805d8981265b18118a764ea78379db1996bec4194b8fff61d01dda4edbbb",
     "src/inputLimits.js": "1aeeb5369f15b50b0510b6463537b92beb6a5d0d1763a140a0915f9b9126fbc6",
