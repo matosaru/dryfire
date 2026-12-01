@@ -259,6 +259,34 @@ test('a delayed stale change cannot replace a captured numeric edit', async () =
   expect($('practiceRepetitions').value).toBe('17');
 });
 
+test('lazy page attachment restores edits made before React takes ownership', async () => {
+  if(react)return;
+  await controller.open('single', config);
+  document.body.dataset.view = 'practice';
+  $('practiceRepetitions').value = '17';
+  $('practiceMinDelay').value = '';
+  expect(controller.connectPage((host, callbacks) => {
+    $('practiceRepetitions').value = '10';
+    $('practiceMinDelay').value = '2';
+    callbacks.onSetupAttach();
+    return { update: jest.fn(), dispose: jest.fn() };
+  })).toBe(true);
+  expect($('practiceRepetitions').value).toBe('17');
+  expect($('practiceMinDelay').value).toBe('');
+});
+
+test('the guide handoff snapshot protects a value before its input event is delivered', async () => {
+  await controller.open('single', config);
+  document.body.dataset.view = 'practice';
+  $('practiceRepetitions').value = '17';
+  controller.guideContext();
+  $('practiceRepetitions').value = '10';
+  $('practiceRepetitions').dispatchEvent(new Event('change', { bubbles: true }));
+  document.body.dataset.view = 'practiceGuide';
+  expect(controller.restoreSetupDraft()).toBe(true);
+  expect($('practiceRepetitions').value).toBe('17');
+});
+
 test('focusout commits retained-form values when input delivery lags', async () => {
   await controller.open('single', config);
   document.body.dataset.view = 'practice';

@@ -58,6 +58,10 @@ export function createPracticeController({ getContext, titleFor, ensureSafe, onN
   function applySetupDraft(){if(!setupDraft||!routeKey||state||review||locked())return false;for(const[id,value]of Object.entries(setupDraft)){const field=$(id);if(field.type==='checkbox')field.checked=value;else field.value=value;}configure();return true;}
   function restoreSetupDraft(){if(!setupDraftRestorePending)return false;if(guideSetupDraft)setupDraft=structuredClone(guideSetupDraft);if(!applySetupDraft())return false;setupDraftRestorePending=false;guideSetupDraft=null;return true;}
   function restoreSetupDraftAfterMount(){if(!setupDraftMountRestorePending||!applySetupDraft())return false;setupDraftMountRestorePending=false;return true;}
+  function snapshotSetupDraftBeforeMount(){
+    if(!setupDraft||!routeKey||state||review)return;
+    for(const id of setupFields){if(setupEditedFields.has(id))continue;const field=$(id),value=field.type==='checkbox'?field.checked:field.value;if(value!==setupDraft[id]){setupDraft[id]=value;setupEditedFields.add(id);setupDraftMountRestorePending=true;}}
+  }
   // Capture at each control as well as handling the form at its stable native
   // owner. A lazy React mount can move the retained form while an input event
   // is bubbling, so the snapshot must not depend on that changing parent path.
@@ -376,7 +380,7 @@ export function createPracticeController({ getContext, titleFor, ensureSafe, onN
       // left by a React attach. For untouched controls, the live retained form
       // is the source of truth at the handoff boundary.
       const current=Object.fromEntries(setupFields.filter(id=>!setupEditedFields.has(id)).map(id=>{const field=$(id);return[id,field.type==='checkbox'?field.checked:field.value];}));
-      setupDraft={...setupDraft,...current};
+      for(const[id,value]of Object.entries(current)){if(value!==setupDraft[id])setupEditedFields.add(id);setupDraft[id]=value;}
       guideSetupDraft=structuredClone(setupDraft);
     }
     setupDraftRestorePending = true;
@@ -389,7 +393,7 @@ export function createPracticeController({ getContext, titleFor, ensureSafe, onN
     view=mount($('practiceRun'),$('practiceReview'),{runModel,reviewModel,titleFor,onAction:id=>actions.get(id)?.()});
     return true;
   }
-  function connectPage(mount,onGuide){if(page||locked())return false;page=mount($('practiceView'),{onBack,onGuide,onSetupAttach:restoreSetupDraftAfterMount});render();restoreSetupDraftAfterMount();return true;}
+  function connectPage(mount,onGuide){if(page||locked())return false;snapshotSetupDraftBeforeMount();page=mount($('practiceView'),{onBack,onGuide,onSetupAttach:restoreSetupDraftAfterMount});render();restoreSetupDraftAfterMount();return true;}
   function refresh(){render();return page?localizeSetup():Promise.resolve();}
   return { practiceMode:()=>mode, connectPage,hasPage:()=>!!page,updateContext:props=>page?.update(props),connectView, open, showRecord, guideContext,restoreSetupDraft, interrupt, locked, routeKey: () => routeKey, hasUnsavedResults: () => !!saveError, renderCatalog, refresh, flush: () => Promise.all([configQueue, queue]),
     reset() { if (!locked()) { readToken++; routeKey = null; state = null; review = null; saveError = null; savedRevision = null; } } };
