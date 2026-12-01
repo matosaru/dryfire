@@ -221,8 +221,6 @@ test('guide return restores the latest practice edits and ignores late events af
 test('a field blur commits edits made while the guide is loading', async () => {
   await controller.open('single', config);
   document.body.dataset.view = 'practice';
-  $('practiceRepetitions').value = '17';
-  $('practiceRepetitions').dispatchEvent(new Event('input', { bubbles: true }));
   controller.guideContext();
   $('practiceRepetitions').focus();
   $('practiceRepetitions').value = '19';
@@ -232,6 +230,20 @@ test('a field blur commits edits made while the guide is loading', async () => {
   $('practiceRepetitions').dispatchEvent(new Event('input', { bubbles: true }));
   expect(controller.restoreSetupDraft()).toBe(true);
   expect($('practiceRepetitions').value).toBe('19');
+});
+
+test('a stale focusout cannot replace a captured edit before guide navigation', async () => {
+  await controller.open('single', config);
+  document.body.dataset.view = 'practice';
+  $('practiceRepetitions').value = '17';
+  $('practiceRepetitions').dispatchEvent(new Event('input', { bubbles: true }));
+  // React may repaint a retained control before its blur event is delivered.
+  $('practiceRepetitions').value = '10';
+  $('practiceRepetitions').dispatchEvent(new Event('focusout', { bubbles: true }));
+  controller.guideContext();
+  document.body.dataset.view = 'practiceGuide';
+  expect(controller.restoreSetupDraft()).toBe(true);
+  expect($('practiceRepetitions').value).toBe('17');
 });
 
 test('focusout commits retained-form values when input delivery lags', async () => {
