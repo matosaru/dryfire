@@ -33,12 +33,13 @@ export function createPracticeController({ getContext, titleFor, ensureSafe, onN
   let guideSetupDraft = null;
   let setupDraftRestorePending = false;
   let setupDraftMountRestorePending = false;
+  const setupEditedFields = new Set();
   const setupFields=['practiceRepetitions','practicePar','practiceDelayMode','practiceFixedDelay','practiceMinDelay','practiceMaxDelay','practiceStartSource','practiceStartSound'];
   function readSetupDraft(){setupDraft=Object.fromEntries(setupFields.map(id=>{const field=$(id);return[id,field.type==='checkbox'?field.checked:field.value];}));}
   function captureSetupDraft(event){
     const id=event?.target?.id;
     if(event&&!setupFields.includes(id))return;
-    if(setupDraft&&setupFields.includes(id)){const field=$(id);setupDraft[id]=field.type==='checkbox'?field.checked:field.value;}
+    if(setupDraft&&setupFields.includes(id)){const field=$(id);setupDraft[id]=field.type==='checkbox'?field.checked:field.value;setupEditedFields.add(id);}
     else readSetupDraft();
     // The guide chunk can be pending while practice remains on screen, so
     // edits made during that wait belong to the handoff. Once navigation
@@ -312,6 +313,7 @@ export function createPracticeController({ getContext, titleFor, ensureSafe, onN
     await configQueue; const [saved] = await Promise.all([getGunSetting('practiceConfig', {}, owner), preparePresentation(),prepareAudioStatus()]);
     if (token !== readToken || owner !== getContext().gun?.id || locked() || getContext().available === false) return;
     routeKey = crypto.randomUUID(); mode = id; state = null; review = null; saveError = null; savedRevision = null;
+    setupEditedFields.clear();
     try { fillConfig(config || saved[id] || {}); } catch { fillConfig({}); }
     captureSetupDraft();
     changed(); await onNavigate('practice');await localizeSetup(); $('practice-title').setAttribute('tabindex', '-1'); $('practice-title').focus();
@@ -322,7 +324,7 @@ export function createPracticeController({ getContext, titleFor, ensureSafe, onN
     try { await preparePresentation(); } catch (error) { if (token === readToken) onError(error); return; }
     if (token !== readToken || locked() || record.gunId !== getContext().gun?.id) return;
     routeKey = crypto.randomUUID(); mode = record.practiceMode; state = null; review = structuredClone(record); saveError = null; savedRevision = null;
-    fillConfig(record.config); captureSetupDraft(); changed(); onNavigate('practice');
+    setupEditedFields.clear(); fillConfig(record.config); captureSetupDraft(); changed(); onNavigate('practice');
   }
   function renderCatalog() {
     const disabled=locked() || getContext().available===false;
@@ -359,10 +361,16 @@ export function createPracticeController({ getContext, titleFor, ensureSafe, onN
   $('safetyAck').addEventListener('change', () => { if (!state && !review) configure(); });
   function guideContext() {
     if (!routeKey || locked() || state || review) return null;
-    // Input and change handlers keep this raw snapshot current. Avoid reading
-    // the DOM here: a lazy retained-page mount can briefly repaint defaults
-    // after an edit, before the guide link is activated.
-    if(!setupDraftRestorePending)guideSetupDraft=structuredClone(setupDraft);
+    // Captured user edits outrank a transient stale DOM value; untouched
+    // controls synchronize from the retained form at this handoff boundary.
+    if(!setupDraftRestorePending){
+      // User edits captured from native input events outrank any stale value
+      // left by a React attach. For untouched controls, the live retained form
+      // is the source of truth at the handoff boundary.
+      const current=Object.fromEntries(setupFields.filter(id=>!setupEditedFields.has(id)).map(id=>{const field=$(id);return[id,field.type==='checkbox'?field.checked:field.value];}));
+      setupDraft={...setupDraft,...current};
+      guideSetupDraft=structuredClone(setupDraft);
+    }
     setupDraftRestorePending = true;
     return { type: 'practice', gunId: getContext().gun?.id, routeKey, mode,
       config: { startSource: guideSetupDraft?.practiceStartSource ?? setupDraft?.practiceStartSource ?? $('practiceStartSource').value,

@@ -248,6 +248,23 @@ test('focusout commits retained-form values when input delivery lags', async () 
   expect($('practiceMinDelay').value).toBe('');
 });
 
+test('guide handoff protects edited fields and syncs untouched retained controls', async () => {
+  await controller.open('single', config);
+  document.body.dataset.view = 'practice';
+  $('practiceRepetitions').value = '17';
+  $('practiceRepetitions').dispatchEvent(new Event('input', { bubbles: true }));
+  // A control without a delivered edit event still needs to be read from the
+  // native form at handoff time.
+  $('practiceMinDelay').value = '2.3';
+  controller.guideContext();
+  document.body.dataset.view = 'practiceGuide';
+  $('practiceRepetitions').value = '10';
+  $('practiceMinDelay').value = '1.5';
+  expect(controller.restoreSetupDraft()).toBe(true);
+  expect($('practiceRepetitions').value).toBe('17');
+  expect($('practiceMinDelay').value).toBe('2.3');
+});
+
 test('a pending safety confirmation cannot acquire microphone input', async () => {
   callbacks.ensureSafe.mockReturnValue(false);
   await controller.open('single', config); submit();
