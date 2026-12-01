@@ -246,6 +246,19 @@ test('a stale focusout cannot replace a captured edit before guide navigation', 
   expect($('practiceRepetitions').value).toBe('17');
 });
 
+test('a delayed stale change cannot replace a captured numeric edit', async () => {
+  await controller.open('single', config);
+  document.body.dataset.view = 'practice';
+  $('practiceRepetitions').value = '17';
+  $('practiceRepetitions').dispatchEvent(new Event('input', { bubbles: true }));
+  $('practiceRepetitions').value = '10';
+  $('practiceRepetitions').dispatchEvent(new Event('change', { bubbles: true }));
+  controller.guideContext();
+  document.body.dataset.view = 'practiceGuide';
+  expect(controller.restoreSetupDraft()).toBe(true);
+  expect($('practiceRepetitions').value).toBe('17');
+});
+
 test('focusout commits retained-form values when input delivery lags', async () => {
   await controller.open('single', config);
   document.body.dataset.view = 'practice';

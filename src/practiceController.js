@@ -35,19 +35,20 @@ export function createPracticeController({ getContext, titleFor, ensureSafe, onN
   let setupDraftMountRestorePending = false;
   const setupEditedFields = new Set();
   const setupFields=['practiceRepetitions','practicePar','practiceDelayMode','practiceFixedDelay','practiceMinDelay','practiceMaxDelay','practiceStartSource','practiceStartSound'];
+  const isExplicitSetupEdit=(event,field)=>event?.type==='input'||event?.type==='change'&&(field.tagName==='SELECT'||field.type==='checkbox');
   function readSetupDraft(){setupDraft=Object.fromEntries(setupFields.map(id=>{const field=$(id);return[id,field.type==='checkbox'?field.checked:field.value];}));}
   function captureSetupDraft(event){
     const id=event?.target?.id;
     if(event&&!setupFields.includes(id))return;
     if(setupDraft&&setupFields.includes(id)){
       const field=$(id),value=field.type==='checkbox'?field.checked:field.value;
-      const explicitEdit=event?.type==='input'||event?.type==='change';
+      const explicitEdit=isExplicitSetupEdit(event,field);
       if(explicitEdit||!setupEditedFields.has(id)){
         const changed=value!==setupDraft[id];setupDraft[id]=value;
         if(explicitEdit||changed)setupEditedFields.add(id);
       }
     }
-    else{readSetupDraft();if(event&&(event.type==='input'||event.type==='change'))setupEditedFields.add(id);}
+    else{const field=setupFields.includes(id)?$(id):null;readSetupDraft();if(field&&isExplicitSetupEdit(event,field))setupEditedFields.add(id);}
     // The guide chunk can be pending while practice remains on screen, so
     // edits made during that wait belong to the handoff. Once navigation
     // leaves practice, ignore late events from the retained form.
