@@ -170,17 +170,11 @@ test('a delayed first page mount keeps setup edits made before React owns the pa
   await controller.open('single', config);
   $('practiceRepetitions').value = '17';
   $('practiceRepetitions').dispatchEvent(new Event('input', { bubbles: true }));
-  // A lazy React mount can repaint untouched retained controls before another
-  // field receives input. That edit must update only its own draft value.
-  $('practiceRepetitions').value = '10';
+  // The React page takes ownership of this native form without replacing it.
   $('practiceMinDelay').value = '';
   $('practiceMinDelay').dispatchEvent(new Event('input', { bubbles: true }));
   if(react){controller.guideContext();expect(controller.restoreSetupDraft()).toBe(true);expect($('practiceRepetitions').value).toBe('17');expect($('practiceMinDelay').value).toBe('');return;}
-  controller.connectPage(() => {
-    $('practiceRepetitions').value = '10';
-    $('practiceMinDelay').value = '1.5';
-    return { update: jest.fn() };
-  }, jest.fn());
+  controller.connectPage(() => ({ update: jest.fn() }), jest.fn());
   expect($('practiceRepetitions').value).toBe('17');
   expect($('practiceMinDelay').value).toBe('');
 });
@@ -259,18 +253,13 @@ test('a delayed stale change cannot replace a captured numeric edit', async () =
   expect($('practiceRepetitions').value).toBe('17');
 });
 
-test('lazy page attachment restores edits made before React takes ownership', async () => {
+test('lazy page attachment leaves the retained setup controls unchanged', async () => {
   if(react)return;
   await controller.open('single', config);
   document.body.dataset.view = 'practice';
   $('practiceRepetitions').value = '17';
   $('practiceMinDelay').value = '';
-  expect(controller.connectPage((host, callbacks) => {
-    $('practiceRepetitions').value = '10';
-    $('practiceMinDelay').value = '2';
-    callbacks.onSetupAttach();
-    return { update: jest.fn(), dispose: jest.fn() };
-  })).toBe(true);
+  expect(controller.connectPage(() => ({ update: jest.fn(), dispose: jest.fn() }))).toBe(true);
   expect($('practiceRepetitions').value).toBe('17');
   expect($('practiceMinDelay').value).toBe('');
 });

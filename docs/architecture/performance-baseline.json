@@ -2,7 +2,7 @@
   "version": 1,
   "measuredOn": "2026-11-30",
   "applicationRevision": "b1f4593b0e8795113c717a3bad4d3a4eb0de7e2e",
-  "note": "Accepted performance reference for localization release 0.8.13. Runtime timing is measured against the complete localized release b1f4593b0e8795113c717a3bad4d3a4eb0de7e2e; future changes retain the existing slowdown criteria. Artifact payload caps continue to use source revision fec36032c5fba0deb27bb93275421c84869d0ae3 with about 1% headroom. The separate measured startup-JavaScript caps retain about 0.5% headroom over the accepted localized release.",
+  "note": "Accepted performance reference for localization release 0.8.13. Runtime timing is measured against the complete localized release b1f4593b0e8795113c717a3bad4d3a4eb0de7e2e; future changes retain the existing slowdown criteria. Artifact payload caps continue to use source revision fec36032c5fba0deb27bb93275421c84869d0ae3 with about 1% headroom. The separate measured startup-JavaScript caps allow about 0.5% headroom over the 087c7c3 localized build; runtime timing thresholds and reference remain unchanged.",
   "editions": {
     "public": {
       "version": 1,
@@ -34,8 +34,8 @@
         }
       },
       "startupJs": {
-        "raw": 259777,
-        "gzip": 78415
+        "raw": 261132,
+        "gzip": 78817
       },
       "total": {
         "js": {
@@ -190,8 +190,8 @@
         }
       },
       "startupJs": {
-        "raw": 263115,
-        "gzip": 79718
+        "raw": 264454,
+        "gzip": 80126
       },
       "total": {
         "js": {

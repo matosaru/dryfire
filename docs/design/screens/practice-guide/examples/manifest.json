@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "57386d3922f8124875df7201b7f9097aedd8daf4",
+  "sourceCommit": "087c7c36f7cb1757a40a4faf564a40e52c011668",
   "renderer": "mcr.microsoft.com/playwright:v1.58.2-noble@sha256:65cefd09a5e943921ecd3a6e5414c603db2eb161e9eb48f2e2ccc63486dc7dc0",
   "sources": {
     "src/styles.css": "8ffd2be91b0372419a98dd631ee465b6c02368d4c6f4febff01ad78f9713ffbc",
@@ -88,7 +88,7 @@
     "apps/web/src/localization/react.ts": "c77a2998f44dc010c5a1ad540cc32ef78c2f755c4d6d261c210428c198dd9717",
     "src/practiceGuideController.js": "bef867a49594c0899b753d0d8401e322b0b7808272512bb813d163fb5271b394",
     "src/practiceGuideBridge.js": "fab654eeb76d78e37913f9fa00abf93fddda621be4c201f537ec511acf9c04f4",
-    "src/main.js": "5d6e73ba9dc4b605ad3333a694ef441a59405913be1a8354dad0aec16c7d4889",
+    "src/main.js": "9ef56832a8772f74426a7bc05c0cba5656c632b4cb6c61b589c01e30d5fb56f9",
     "src/afterPaint.js": "403723edaf8ea01aafaccf81a4ee7948b6f72256d1df3ef3a96ed638f905b8b1",
     "src/practiceGuideRendering.js": "c0cf205b639df03e4cc592a25ac1d3b1318a184e1828608d5710f507da80d0f0",
     "src/practiceGuideExamples.js": "f2b21b862d222a2d12aff8799e7bcc1ee9dbc0638f8512d3e82dbc7660eb5962",
@@ -115,7 +115,7 @@
     "apps/web/src/app/practiceContents.tsx": "b2ebc00e6385080155f27b7fac16d964c8f914100b742f0ecdcdce33f2e3cee6",
     "apps/web/src/app/sequenceContents.tsx": "47229b751bc654749387ead6278e542de272ba5e4c75552120982733b554e512",
     "apps/web/src/app/guideContents.tsx": "52da80bafebfe6213fb93dd34f75792998ed70d1bccadbc9331b3190eabb9209",
-    "apps/web/src/app/practicePage.tsx": "553acaec9747c05bd73fa1bc912a4fd4baa168a847ac6eaa07dd047397f56f62",
+    "apps/web/src/app/practicePage.tsx": "1bbedc3b2d37bde01c3b94fd03b19f4cb57cd6d007c0e3bac11c5920b12317aa",
     "apps/web/src/app/sequencePage.tsx": "fc869cd2c44d9d647dac8f5e5c64933914cf2a8a84702bb860a463ef1fc511b7",
     "apps/web/src/app/guidePage.tsx": "6fb135e3dc575c656243ccefc33f88d92f55625e0a77aa8d4fed49bca027f811",
     "apps/web/src/app/retainedPage.tsx": "016947d1bcec20b153ef45e2a459af98274c2e736204caeae9f995aed59a1f35",
@@ -137,7 +137,7 @@
       "frames": 47,
       "frameMs": 200,
       "file": "single.gif",
-      "sha256": "477c3a80c9c69ec9e5af066b2373decdbb2df3587ed34873686445d25a843605",
+      "sha256": "a8532b6b48633c57a6e7f8c5d4c057184459f51b826001e3b56fda053b13d419",
       "width": 358,
       "height": 1004
     },
@@ -146,7 +146,7 @@
       "frames": 42,
       "frameMs": 200,
       "file": "single-early.gif",
-      "sha256": "cdca9f1ed0553d7cce6e2b6fdaf819dd180a520d422ac545b9c49f7318caba67",
+      "sha256": "28785e3ec850ff10b145f88600cc595dad4e68f6e598346946b77437555c2e71",
       "width": 358,
       "height": 1004
     },
@@ -164,7 +164,7 @@
       "frames": 68,
       "frameMs": 200,
       "file": "par.gif",
-      "sha256": "1f829a0aab33753e34bf04c8e7a00b40f1d27211fd583ef3252d15ef6f4d42f9",
+      "sha256": "3c7a37e1c8e7548e949a4161824d077ba1aac2935f27439385cd2ac65c7734f8",
       "width": 358,
       "height": 1004
     },
@@ -173,7 +173,7 @@
       "frames": 36,
       "frameMs": 200,
       "file": "control.gif",
-      "sha256": "44de6e339ced9d0f84eb156b4020428457d59465698685d54921a1a3faeb268e",
+      "sha256": "cee339e49eac7130ad7d9c6af1d87a799796383837b92f3ab7c9e42a8b6835c9",
       "width": 358,
       "height": 949
     },
@@ -182,7 +182,7 @@
       "frames": 56,
       "frameMs": 200,
       "file": "sequence-trigger-only.gif",
-      "sha256": "f67d091e9664336222250a838f6bb5d7b8ef429298201d27abd686ed0e5bd4bf",
+      "sha256": "4aaef87e22a53223b9052ad5c594c3023f715264a78da08d1591463743804d6a",
       "width": 358,
       "height": 750
     },
@@ -191,7 +191,7 @@
       "frames": 64,
       "frameMs": 200,
       "file": "sequence-rack-trigger.gif",
-      "sha256": "edf3a62dadd4026d1a1064864ace4754cf47d9c28f0f2580791568412a3fcef9",
+      "sha256": "34733136ff523430cf7a3874e05d0e7f4d5378b82de72e7685709c537e6ef81e",
       "width": 358,
       "height": 750
     },
@@ -200,7 +200,7 @@
       "frames": 64,
       "frameMs": 200,
       "file": "sequence-mag-trigger.gif",
-      "sha256": "5e33c4c3ac39e4b59966aa3ae16e92074b52e1baa4e354573ba72da88ac7e034",
+      "sha256": "9bd3113e67ce1a9f5e1dd842cdae8cb7da00e3a620bb1c16b64db9e2d564462a",
       "width": 358,
       "height": 750
     },
@@ -209,7 +209,7 @@
       "frames": 72,
       "frameMs": 200,
       "file": "sequence-draw-mag-trigger.gif",
-      "sha256": "9aea1e0e73736f32aa16e7d2cd1f53fb30f9b9521f369863d1f48cd07a1f7b86",
+      "sha256": "3c59b736e442ec80536fb965321ddcd32415841f5cbcb0371ae5c5dd56b2234d",
       "width": 358,
       "height": 750
     },
@@ -218,7 +218,7 @@
       "frames": 72,
       "frameMs": 200,
       "file": "sequence-custom.gif",
-      "sha256": "be25a3321aa46b79b8f60bef7291698c49200e4fc9024c3b4dc8733caf6df26f",
+      "sha256": "9627cf2f90739ad242d155c8ea4d13383c2322ebf982f35a2a418345707322ae",
       "width": 358,
       "height": 750
     }

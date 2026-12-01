@@ -145,9 +145,24 @@ let drillsPage,drillsPagePromise,legacyDrillsPending,customDrillCollectionSelect
 let historyPage, historyPagePending, historyOwner, historyRows=[], historySessions=[];
 const preparePageModule=createModulePreparation(showError);
 function preparePageWhenActive(name,load,mount){
+  const mountWhenSafe=module=>{
+    const form=name==='practice'?$('#practiceConfigForm'):null;
+    const canMount=()=>activeView===name&&!profileLocked()&&!$('#safetyModal').open;
+    if(!canMount())return;
+    if(form?.contains(document.activeElement)){
+      const afterSetupEdit=()=>{
+        if(form.contains(document.activeElement))return;
+        form.removeEventListener('focusout',afterSetupEdit);
+        if(canMount())mount(module);
+      };
+      form.addEventListener('focusout',afterSetupEdit);
+      return;
+    }
+    mount(module);
+  };
   const prepared=preparePageModule(name,load);
-  if(prepared){mount(prepared);return;}
-  void load().then(module=>{if(activeView===name&&!profileLocked()&&!$('#safetyModal').open)mount(module);}).catch(showError);
+  if(prepared){mountWhenSafe(prepared);return;}
+  void load().then(mountWhenSafe).catch(showError);
 }
 let profileQuality;
 const guideHandlers=new Map();

@@ -32,7 +32,6 @@ export function createPracticeController({ getContext, titleFor, ensureSafe, onN
   let setupDraft = null;
   let guideSetupDraft = null;
   let setupDraftRestorePending = false;
-  let setupDraftMountRestorePending = false;
   const setupEditedFields = new Set();
   const setupFields=['practiceRepetitions','practicePar','practiceDelayMode','practiceFixedDelay','practiceMinDelay','practiceMaxDelay','practiceStartSource','practiceStartSound'];
   const isExplicitSetupEdit=(event,field)=>event?.type==='input'||event?.type==='change'&&(field.tagName==='SELECT'||field.type==='checkbox');
@@ -41,7 +40,7 @@ export function createPracticeController({ getContext, titleFor, ensureSafe, onN
     const id=event?.target?.id;
     if(event&&!setupFields.includes(id))return;
     if(setupDraft&&setupFields.includes(id)){
-      const field=$(id),value=field.type==='checkbox'?field.checked:field.value;
+      const field=event?.target?.id===id?event.target:$(id),value=field.type==='checkbox'?field.checked:field.value;
       const explicitEdit=isExplicitSetupEdit(event,field);
       if(explicitEdit||!setupEditedFields.has(id)){
         const changed=value!==setupDraft[id];setupDraft[id]=value;
@@ -53,14 +52,12 @@ export function createPracticeController({ getContext, titleFor, ensureSafe, onN
     // edits made during that wait belong to the handoff. Once navigation
     // leaves practice, ignore late events from the retained form.
     if(setupDraftRestorePending&&document.body.dataset.view==='practice')guideSetupDraft=structuredClone(setupDraft);
-    if(event&&!page)setupDraftMountRestorePending=true;
   }
   function applySetupDraft(){if(!setupDraft||!routeKey||state||review||locked())return false;for(const[id,value]of Object.entries(setupDraft)){const field=$(id);if(field.type==='checkbox')field.checked=value;else field.value=value;}configure();return true;}
   function restoreSetupDraft(){if(!setupDraftRestorePending)return false;if(guideSetupDraft)setupDraft=structuredClone(guideSetupDraft);if(!applySetupDraft())return false;setupDraftRestorePending=false;guideSetupDraft=null;return true;}
-  function restoreSetupDraftAfterMount(){if(!setupDraftMountRestorePending||!applySetupDraft())return false;setupDraftMountRestorePending=false;return true;}
   function snapshotSetupDraftBeforeMount(){
     if(!setupDraft||!routeKey||state||review)return;
-    for(const id of setupFields){if(setupEditedFields.has(id))continue;const field=$(id),value=field.type==='checkbox'?field.checked:field.value;if(value!==setupDraft[id]){setupDraft[id]=value;setupEditedFields.add(id);setupDraftMountRestorePending=true;}}
+    for(const id of setupFields){if(setupEditedFields.has(id))continue;const field=$(id),value=field.type==='checkbox'?field.checked:field.value;if(value!==setupDraft[id]){setupDraft[id]=value;setupEditedFields.add(id);}}
   }
   // Capture at each control as well as handling the form at its stable native
   // owner. A lazy React mount can move the retained form while an input event
@@ -393,7 +390,7 @@ export function createPracticeController({ getContext, titleFor, ensureSafe, onN
     view=mount($('practiceRun'),$('practiceReview'),{runModel,reviewModel,titleFor,onAction:id=>actions.get(id)?.()});
     return true;
   }
-  function connectPage(mount,onGuide){if(page||locked())return false;snapshotSetupDraftBeforeMount();page=mount($('practiceView'),{onBack,onGuide,onSetupAttach:restoreSetupDraftAfterMount});render();restoreSetupDraftAfterMount();return true;}
+  function connectPage(mount,onGuide){if(page||locked())return false;snapshotSetupDraftBeforeMount();page=mount($('practiceView'),{onBack,onGuide});render();return true;}
   function refresh(){render();return page?localizeSetup():Promise.resolve();}
   return { practiceMode:()=>mode, connectPage,hasPage:()=>!!page,updateContext:props=>page?.update(props),connectView, open, showRecord, guideContext,restoreSetupDraft, interrupt, locked, routeKey: () => routeKey, hasUnsavedResults: () => !!saveError, renderCatalog, refresh, flush: () => Promise.all([configQueue, queue]),
     reset() { if (!locked()) { readToken++; routeKey = null; state = null; review = null; saveError = null; savedRevision = null; } } };
