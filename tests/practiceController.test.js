@@ -234,6 +234,20 @@ test('a field blur commits edits made while the guide is loading', async () => {
   expect($('practiceRepetitions').value).toBe('19');
 });
 
+test('focusout commits retained-form values when input delivery lags', async () => {
+  await controller.open('single', config);
+  document.body.dataset.view = 'practice';
+  $('practiceRepetitions').value = '17';
+  $('practiceMinDelay').value = '';
+  $('practiceRepetitions').dispatchEvent(new Event('focusout', { bubbles: true }));
+  $('practiceMinDelay').dispatchEvent(new Event('focusout', { bubbles: true }));
+  controller.guideContext();
+  document.body.dataset.view = 'practiceGuide';
+  expect(controller.restoreSetupDraft()).toBe(true);
+  expect($('practiceRepetitions').value).toBe('17');
+  expect($('practiceMinDelay').value).toBe('');
+});
+
 test('a pending safety confirmation cannot acquire microphone input', async () => {
   callbacks.ensureSafe.mockReturnValue(false);
   await controller.open('single', config); submit();

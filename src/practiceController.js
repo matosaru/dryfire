@@ -37,6 +37,7 @@ export function createPracticeController({ getContext, titleFor, ensureSafe, onN
   function readSetupDraft(){setupDraft=Object.fromEntries(setupFields.map(id=>{const field=$(id);return[id,field.type==='checkbox'?field.checked:field.value];}));}
   function captureSetupDraft(event){
     const id=event?.target?.id;
+    if(event&&!setupFields.includes(id))return;
     if(setupDraft&&setupFields.includes(id)){const field=$(id);setupDraft[id]=field.type==='checkbox'?field.checked:field.value;}
     else readSetupDraft();
     // The guide chunk can be pending while practice remains on screen, so
@@ -52,6 +53,7 @@ export function createPracticeController({ getContext, titleFor, ensureSafe, onN
   // owner. A lazy React mount can move the retained form while an input event
   // is bubbling, so the snapshot must not depend on that changing parent path.
   for(const id of setupFields){const field=$(id);field.addEventListener('input',captureSetupDraft);field.addEventListener('change',captureSetupDraft);field.addEventListener('blur',captureSetupDraft);}
+  for(const type of ['input','change','focusout'])document.addEventListener(type,captureSetupDraft,true);
   const actions = new Map();
   const tr=(key,parameters={})=>translate('common',`runtime.practice.${key}`,parameters);
   const bind = (id, handler) => { actions.set(id,handler); $(id).addEventListener('click',event=>{if(!event.target.closest?.('[data-react-session]'))handler(event);}); };
