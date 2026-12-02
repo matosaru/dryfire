@@ -1,28 +1,7 @@
-import {DRILLS} from '../src/drills.js';
-import {GUIDE_MANUALS} from '../src/practiceGuideManuals.js';
-import {guidePathFor,appTitleFor} from '../src/appPaths.js';
 import {publicMessage} from './locales.js';
-
-export const CANONICAL_ORIGIN='https://easydryfire.com';
-export const PUBLIC_LOCALES=Object.freeze(['en','de','nl']);
+import {CANONICAL_ORIGIN,PUBLIC_LOCALES,sourceRoutes,publicAssetPath} from './routePaths.js';
+export {CANONICAL_ORIGIN,PUBLIC_LOCALES,publicAssetPath} from './routePaths.js';
 const prefixPath=(path,locale)=>locale==='en'?path:`/${locale}${path==='/'?'/':path}`;
-const manual=id=>{const guide=GUIDE_MANUALS.find(row=>row.id===id);return{id,path:guidePathFor(id),title:appTitleFor({view:'practiceGuide',guideId:id}),heading:DRILLS.find(drill=>id==='sequence-'+drill.id)?.title??guide.title,description:guide.purpose,guide,appView:'practiceGuide'};};
-const sourceRoutes=[
- {id:'home',path:'/',appView:'home'},
- {id:'practice',path:'/practice-modes/'},
- manual('single'),
- manual('repeated'),
- manual('par'),
- manual('control'),
- manual('sequence-rack-trigger'),
- manual('sequence-mag-trigger'),
- manual('sequence-draw-mag-trigger'),
- {id:'sequence',path:'/sequence-drills-guide/'},
- {id:'calibration',path:'/trigger-click-calibration-guide/'},
- {id:'help',path:'/help/'},
- {id:'about',path:'/about/',appView:'about'},
- {id:'contact',path:'/contact/',appView:'contact'},
-];
 
 function translatedRoute(route,locale){
  const key=`routes.${route.id}`;
@@ -53,7 +32,6 @@ function translatedRoute(route,locale){
 export const PUBLIC_ROUTES=sourceRoutes.map(route=>translatedRoute(route,'en'));
 export const ALL_PUBLIC_ROUTES=PUBLIC_LOCALES.flatMap(locale=>sourceRoutes.map(route=>translatedRoute(route,locale)));
 export const publicRoute=path=>ALL_PUBLIC_ROUTES.find(route=>route.path===path);
-export const publicAssetPath=path=>path==='/'?'/index.html':`/site${path}index.html`;
 export const sitemapXML=()=>{
  const alternates=sourceRoutes.map(route=>Object.fromEntries(PUBLIC_LOCALES.map(locale=>[locale,CANONICAL_ORIGIN+prefixPath(route.path,locale)])));
  const entries=sourceRoutes.flatMap((route,index)=>PUBLIC_LOCALES.map(locale=>{

@@ -1,6 +1,13 @@
 import site from '../workers/publicSite.js';
 import {PUBLIC_ROUTES,ALL_PUBLIC_ROUTES,CANONICAL_ORIGIN,publicAssetPath,sitemapXML} from '../site/routes.js';
+import {readFileSync} from 'node:fs';
 const env=()=>({ASSETS:{fetch:async request=>new Response(new URL(request.url).pathname,{headers:{'Content-Type':'text/html'}})}});
+test('the Worker imports runtime route paths without the filesystem-backed YAML page loader',()=>{
+ const worker=readFileSync(new URL('../workers/publicSite.js',import.meta.url),'utf8');
+ const routeManifest=readFileSync(new URL('../site/routePaths.js',import.meta.url),'utf8');
+ expect(worker).toContain("../site/routePaths.js");expect(worker).not.toContain("../site/routes.js");
+ expect(routeManifest).not.toMatch(/node:(?:fs|url)|fileURLToPath|locales\.js/);
+});
 test('the application is the homepage on production and preview; About retains the editorial entry',async()=>{
  for(const origin of ['https://easydryfire.com','https://dryfire.matosaru.workers.dev']){const response=await site.fetch(new Request(origin+'/'),env());expect(await response.text()).toBe('/index.html');expect(response.headers.get('X-Robots-Tag')?.includes('noindex')??false).toBe(origin.includes('workers.dev'));}
  const about=await site.fetch(new Request(CANONICAL_ORIGIN+'/about/'),env());expect(await about.text()).toBe(publicAssetPath('/about/'));expect(about.headers.get('X-Robots-Tag')).toBeNull();

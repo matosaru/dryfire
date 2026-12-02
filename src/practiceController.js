@@ -325,7 +325,13 @@ export function createPracticeController({ getContext, titleFor, ensureSafe, onN
     setupEditedFields.clear();
     try { fillConfig(config || saved[id] || {}); } catch { fillConfig({}); }
     captureSetupDraft();
-    changed(); await onNavigate('practice');await localizeSetup(); $('practice-title').setAttribute('tabindex', '-1'); $('practice-title').focus();
+    changed(); await onNavigate('practice');await localizeSetup();
+    // Keep focus on a setup control if the user started editing while the
+    // localized page enhancement was still loading. Focusing the heading here
+    // would blur the retained form and let the delayed React mount replace the
+    // in-progress value with its default.
+    const form=$('practiceConfigForm');
+    if(!form.contains(document.activeElement)){$('practice-title').setAttribute('tabindex', '-1'); $('practice-title').focus();}
   }
   async function showRecord(record) {
     if (locked() || record.gunId !== getContext().gun?.id || record.kind !== 'practice') return;

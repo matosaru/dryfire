@@ -1,4 +1,4 @@
-import {publicRoute,publicAssetPath,CANONICAL_ORIGIN} from '../site/routes.js';
+import {isPublicRoute,publicAssetPath,CANONICAL_ORIGIN} from '../site/routePaths.js';
 import {isAppPath,parseAppPath,appPathFor,appTitleFor,legacyPathRedirect} from '../src/appPaths.js';
 const noindex='noindex, nofollow, noarchive';
 const text=(body,status=404)=>new Response(body,{status,headers:{'Content-Type':'text/plain; charset=utf-8','X-Robots-Tag':noindex}});
@@ -8,10 +8,10 @@ export default {async fetch(request,env){
  if(!['GET','HEAD'].includes(request.method))return new Response(null,{status:405,headers:{Allow:'GET, HEAD','X-Robots-Tag':noindex}});
  if(url.pathname.startsWith('/site/'))return missing(request,env);
  const path=url.pathname,legacy=legacyPathRedirect(path);
- const canonical=legacy??(!path.endsWith('/')&&(publicRoute(path+'/')||isAppPath(path+'/'))?path+'/':path);
+ const canonical=legacy??(!path.endsWith('/')&&(isPublicRoute(path+'/')||isAppPath(path+'/'))?path+'/':path);
  if(url.hostname==='www.easydryfire.com'||production&&url.protocol!=='https:')return Response.redirect(CANONICAL_ORIGIN+canonical+url.search,308);
  if(canonical!==path)return Response.redirect(url.origin+canonical+url.search,308);
- const route=publicRoute(path),app=isAppPath(path);
+ const route=isPublicRoute(path),app=isAppPath(path);
  let asset=route?publicAssetPath(path):app?'/index.html':path,indexable=!!route&&production;
  if(!route&&!app){
   if(path==='/robots.txt'&&!production)return new Response(request.method==='HEAD'?null:'User-agent: *\nDisallow: /\n',{headers:{'Content-Type':'text/plain; charset=utf-8','X-Robots-Tag':noindex}});

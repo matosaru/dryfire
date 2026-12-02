@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "reviewedOn": "2026-12-01",
+  "reviewedOn": "2026-12-02",
   "sourceBaseline": "98e4bbd594d0961692ceff28a9d72cceab20eb3c",
   "publicOrigin": "https://easydryfire.com",
   "publicPaths": [
@@ -835,7 +835,7 @@
     "src/styles.css": "8ffd2be91b0372419a98dd631ee465b6c02368d4c6f4febff01ad78f9713ffbc",
     "src/screenNavigation.js": "e4404aacd5ea30cdba05ddd2593e00c18ab78b994f9942bc6410b99b68132a74",
     "src/practiceSession.js": "e7d955a7e05db50e7a7d3bc2da38d7488fada897bf6b8c0b7319063e7c0f37f5",
-    "src/practiceController.js": "98da9f7ccf04befa4c93cd27e3a250985d430afefcd7638a3c3929764f083625",
+    "src/practiceController.js": "40134d87380fc7c3718b53952a7f7452f4c51bb4d3cd9e360bc9abe2c7f14ce0",
     "src/sessionController.js": "ca420248d61ebcb667ace10167ebdaae8be93fafca5d6d6407e7451ae0bebe40",
     "src/safetyGate.js": "71b6805d8981265b18118a764ea78379db1996bec4194b8fff61d01dda4edbbb",
     "src/inputLimits.js": "1aeeb5369f15b50b0510b6463537b92beb6a5d0d1763a140a0915f9b9126fbc6",
@@ -1028,8 +1028,8 @@
     "packages/ui/src/DrillSetup/DrillSetup.css": "a035901b2493ae1cfc80ab53ed1aadf22c79d9b61e0d95a23a1d16ef203c982e",
     "src/domUpdates.js": "4dbdf7718a7f937246903689209d121d468233f6448febace11c64765382001b",
     "src/appPaths.js": "7aa33c946f65ca24cd6ffa6c6551879ae8f1ffc2baaba0f3dd17ab61052e9555",
-    "site/routes.js": "86ca2bcdd4624715b4567fd18dd6154c8372467302e4381a03346f146e24a813",
-    "workers/publicSite.js": "4fe8b8fdf1f739cf4726aee0ddadd1ce82657e4aa63c6fff722f880e4d795048",
+    "site/routes.js": "1d0daad7b62720d36e98248c58c287e5fd4627280145ab07ae325375ff077c42",
+    "workers/publicSite.js": "0290feb804acf7810ed448fe239e7b6b4565f285bea5227261a9643ebf78da45",
     "tools/public-pages.mjs": "2d5f96d75f9327a59e32913f3925cf1104e8e72f7ff0883ca63117a360686196",
     "apps/web/src/public-site/PublicPage/PublicPage.tsx": "07a9f7dcdc0869078f22f631de4ea334caba06d00cc8e97c854b537578d205d8",
     "apps/web/src/public-site/PublicPage/PublicPage.css": "720964429947d545f8af9c93f3a902438fa03c681bc0ff7844c0cb45237f95de",
