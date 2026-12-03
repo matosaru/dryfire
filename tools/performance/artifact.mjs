@@ -50,7 +50,7 @@ export function payloadViolations(actual, baseline) {
 /** Resolve the separately reviewed transfer cap for an artifact edition. */
 export function acceptedPayloadBudget(document, edition) {
   const budget = document?.editions?.[edition];
-  if (!budget || budget.edition !== edition || !budget.critical) {
+  if (!budget || budget.edition !== edition || !budget.critical || !Number.isFinite(budget.startupJs?.raw) || !Number.isFinite(budget.startupJs?.gzip)) {
     throw new Error(`Missing accepted ${edition} payload budget.`);
   }
   return budget;

@@ -49,7 +49,7 @@ test('new or empty legacy databases require a named first gun before writes', as
   expect(await getActiveGun()).toBeNull();
   expect(await getExamples()).toEqual([]);
   expect(await getEvents()).toEqual([]);
-  await expect(addExample('draw', features)).rejects.toThrow(/select|gun/i);
+  await expect(addExample('draw', features)).rejects.toMatchObject({code:'GUN_REQUIRED',message:expect.stringMatching(/select|gun/i)});
   await expect(addEvent({ label: 'draw', score: 55 })).rejects.toThrow(/select|gun/i);
   await removeDb();
   await seedLegacy({ settings: [{ key: 'maxResults', value: 25 }] });
@@ -109,7 +109,7 @@ test('samples, manual verification, resets, trimming and clearing belong only to
   await addExample('draw', features.map(v => v + 0.4), b.id);
   const aEvent = await addEvent({ label: 'draw', score: 60 }, a.id);
   const bEvent = await addEvent({ label: 'rack', score: 80 }, b.id);
-  await expect(verifyEvent(aEvent.id, 'reload', b.id)).rejects.toThrow(/not found|gun/i);
+  await expect(verifyEvent(aEvent.id, 'reload', b.id)).rejects.toMatchObject({code:'EVENT_MISSING',message:expect.stringMatching(/not found|gun/i)});
   expect((await getEvents(a.id))[0].actualLabel).toBeUndefined();
   await verifyEvent(aEvent.id, 'reload', a.id);
   await clearExamplesForLabel('draw', a.id);

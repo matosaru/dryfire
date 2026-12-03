@@ -1,0 +1,54 @@
+page:
+  title: Drills
+  eyebrow: 02 / PRACTICE PRESETS
+gunContext:
+  prefix: "Saved presets for "
+  suffix: .
+triggerGroup:
+  title: Trigger Press Group
+  description: Trigger-based modes need only your trigger samples. Choose a mode, configure it, then start.
+sequenceGroup:
+  title: Sequence drills
+  description: Choose a built-in or an existing saved preset. Each requires only the sounds in its sequence.
+  descriptionFull: These require only the sounds in their sequence. Create your own or choose a built-in preset.
+modes:
+  singleDescription: Reaction time for one click after each start signal.
+  repeatedDescription: Count distinct clicks and the intervals between them.
+  parDescription: Recognize a click within your chosen time limit.
+  controlDescription: Compare the consistency of your detected click intervals.
+cards:
+  start: "▶ Start Drill"
+  singleSound: Practice single-sound recognition.
+  sequence: "{{count}}-action sound sequence."
+  builtInTitles:
+    rack: Rack slide → Trigger pull
+    magazine: Magazine change → Trigger pull
+    drawMagazine: Draw from holster → Magazine change → Trigger pull
+collection:
+  label: Drill collection
+  builtIn: Built-in Drills
+  custom: Custom
+custom:
+  create: + Create Custom Drill
+  empty: No custom drills for this gun yet. Choose Create Custom Drill to add a sequence.
+  edit: Edit sequence
+editor:
+  create: Create a drill
+  edit: Edit drill
+  name: Drill name
+  namePlaceholder: Name your drill
+  sequence: Action sequence
+  actionOrder: Custom drill action order
+  removeAction: Remove action {{index}}
+  moveAction: Move {{direction}} action {{index}}
+  up: up
+  down: down
+  remove: remove
+  addSound: Add a sound
+  addAction: + Add Action
+  reorderHint: Use the arrow buttons to reorder. Sounds can repeat.
+  save: Save Drill
+  cancel: Cancel
+  unavailableEditable: New custom drills are unavailable in this public version. Saved presets remain usable and editable.
+  unavailable: New custom drills are unavailable in this public version.
+  saved: Custom drill saved for {{gun}}.

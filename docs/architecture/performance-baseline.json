@@ -1,111 +1,329 @@
 {
   "version": 1,
-  "measuredOn": "2026-10-17",
-  "applicationRevision": "6c38bff81662d30279d94d41ca5c949bdbbe1c6e",
-  "note": "Transfer budgets measured from the unchanged released application. Runtime timings are recorded separately by the pinned browser benchmark.",
+  "measuredOn": "2026-11-30",
+  "applicationRevision": "b1f4593b0e8795113c717a3bad4d3a4eb0de7e2e",
+  "note": "Accepted performance reference for localization release 0.8.13. Runtime timing is measured against the complete localized release b1f4593b0e8795113c717a3bad4d3a4eb0de7e2e; future changes retain the existing slowdown criteria. Artifact payload caps continue to use source revision fec36032c5fba0deb27bb93275421c84869d0ae3 with about 1% headroom. The separate measured startup-JavaScript caps allow about 0.5% headroom over the 087c7c3 localized build; runtime timing thresholds and reference remain unchanged.",
   "editions": {
     "public": {
       "version": 1,
       "edition": "public",
-      "sourceRevision": "54903d6e2f37916cf7aab445aadf77e40c8c8132",
+      "sourceRevision": "fec36032c5fba0deb27bb93275421c84869d0ae3",
       "critical": {
         "js": {
-          "raw": 170917,
-          "gzip": 50807,
+          "raw": 166648,
+          "gzip": 51882,
           "files": [
-            "/assets/index-DkxK-nx7.js"
+            "/assets/drills-BZ0odwIT.js",
+            "/assets/index-BfV7IjF0.js",
+            "/assets/preload-helper-BLdHbfdN.js"
           ]
         },
         "css": {
-          "raw": 61451,
-          "gzip": 13011,
+          "raw": 60093,
+          "gzip": 12716,
           "files": [
-            "/assets/index-DnLrZEQ0.css"
+            "/assets/index-q5u1Yfg5.css"
+          ]
+        },
+        "html": {
+          "raw": 56494,
+          "gzip": 13198,
+          "files": [
+            "index.html"
           ]
         }
       },
+      "startupJs": {
+        "raw": 261132,
+        "gzip": 78817
+      },
       "total": {
         "js": {
-          "raw": 397914,
-          "gzip": 122020,
+          "raw": 846079,
+          "gzip": 257740,
           "files": [
-            "/assets/eventDetector-DtBbU0H0.js",
-            "/assets/index-DkxK-nx7.js",
-            "/assets/informationPages-vUBqtYat.js",
+            "/assets/RepetitionResult-B8MlUbtd.js",
+            "/assets/RetainedNode-DDWAaCzq.js",
+            "/assets/audioReadiness-CFO-B7LK.js",
+            "/assets/catalog.de-B2mm5272.js",
+            "/assets/catalog.en-B2Ha7JjS.js",
+            "/assets/catalog.nl-DTdeiEkR.js",
+            "/assets/drills-BZ0odwIT.js",
+            "/assets/drillsPage-CUo9RxOC.js",
+            "/assets/eventDetector-Bs0UQfXZ.js",
+            "/assets/guideContents-BKLmScSe.js",
+            "/assets/gunLibraryView-DRTp7FJz.js",
+            "/assets/historyPage-CgSgfb8N.js",
+            "/assets/index-BfV7IjF0.js",
+            "/assets/informationPages-uILRei9V.js",
+            "/assets/learnPage-Zwv-eFif.js",
+            "/assets/liveListenPage-DzRaisEe.js",
+            "/assets/localizedAudioStatus-Daz-P7cA.js",
+            "/assets/localizedSettings-DNxGLKA7.js",
+            "/assets/localizedShell-Th5HtpEB.js",
+            "/assets/pageFields-jLjNbvnO.js",
+            "/assets/practiceContents-DGHrkMoc.js",
+            "/assets/practiceGuideController-D-_-0MJs.js",
+            "/assets/preload-helper-BLdHbfdN.js",
+            "/assets/presentation-DLA2i6lo.js",
+            "/assets/presentation-eTVY5OZT.js",
+            "/assets/profileCapture-WB9hSaV3.js",
+            "/assets/profilePages-CyMxvIIr.js",
+            "/assets/profileQuality-CHuiXnBm.js",
+            "/assets/react-CriyUJPL.js",
+            "/assets/renderLegacyCustomCatalog-DRhcASO4.js",
+            "/assets/renderLegacyDistances-BGLMUnBS.js",
+            "/assets/renderLegacyDrillCollection-CuX9GC1v.js",
+            "/assets/renderLegacyHistory-DVzJLm1X.js",
+            "/assets/renderLegacyLiveDrill-CXmyIBrV.js",
+            "/assets/restoreBackup-Bdu7S7Vg.js",
+            "/assets/resultPresentation-CLtoihlh.js",
+            "/assets/retainedSetup-C2sjbWIl.js",
+            "/assets/retryGuideModule-oMbNvIE0.js",
+            "/assets/sequenceContents-CDeVmkXw.js",
+            "/assets/sessionPresentation-Cfn17GA6.js",
+            "/assets/settingsPage-BoxKKBoJ.js",
+            "/assets/soundCheckController-NmqLULaj.js",
+            "/assets/soundCheckPage-BZhdsX5C.js",
+            "/assets/spectralFeatures-Blm6OBsc.js",
             "/pcm-capture.worklet.js",
             "/sw.js"
           ]
         },
         "css": {
-          "raw": 61451,
-          "gzip": 13011,
+          "raw": 62266,
+          "gzip": 13656,
           "files": [
-            "/assets/index-DnLrZEQ0.css"
+            "/assets/historyPage-D4CTA0UX.css",
+            "/assets/index-q5u1Yfg5.css",
+            "/assets/public-site-62e9bff7.css"
+          ]
+        },
+        "html": {
+          "raw": 56494,
+          "gzip": 13198,
+          "files": [
+            "index.html"
           ]
         }
       },
       "hashes": {
-        "/assets/eventDetector-DtBbU0H0.js": "160532cdf7652223598ee6a5d04cf2871e0d9576bbcc50b0dd8de35b50053cd6",
-        "/assets/index-DkxK-nx7.js": "153a33be9556e1880637e39281bd213b8d1142701b847c6bc6af5816cfd26eb0",
-        "/assets/index-DnLrZEQ0.css": "235ad2e132f412f60103792e215d91f6e0c8cfa9d23f6c78410182caebb28ec7",
-        "/assets/informationPages-vUBqtYat.js": "9772d72d664b8baa17d9b0a81fa98eb35cd2aaf7f4333a1045d6b37b217936f1",
+        "/assets/RepetitionResult-B8MlUbtd.js": "6e3a0319c1edb11d51a731a7a0a7d27a41d4f8d8d5d03e2886d35c770d16ce9d",
+        "/assets/RetainedNode-DDWAaCzq.js": "5f6a13a775182f2992600371994e4e45dd9a26c16329836f6dc6795e63c749bd",
+        "/assets/audioReadiness-CFO-B7LK.js": "bcf5a2316e6e8ec62158007f91ed224ce23c3966d761bfedbc76deb8ab5acc0a",
+        "/assets/catalog.de-B2mm5272.js": "76d3dd4abc3fb77ad097617129c3096d8ee607bb4cbfed6e2645da0cde45dc2a",
+        "/assets/catalog.en-B2Ha7JjS.js": "5abbca995fc9bea9b77d1be02ededa4c4e676fab89d863c47243bba89b0300b1",
+        "/assets/catalog.nl-DTdeiEkR.js": "1c9cf8fb24f8ce15358132ecc770b4978cd396376213aadc27ef9f9f44bdcc9d",
+        "/assets/drills-BZ0odwIT.js": "ce54542e63803183677301a45a5190a76e5b56c3e4e0ee77eccb9247e53a2eee",
+        "/assets/drillsPage-CUo9RxOC.js": "6ffaeed9cbde6a7569b74c443ad177cd22c37e67e8401498b1a1918e29ae2692",
+        "/assets/eventDetector-Bs0UQfXZ.js": "d16e7216b5327fc594c52b2f5c77e719acd95337b696a3f65a80f36e19215b95",
+        "/assets/guideContents-BKLmScSe.js": "e2f0a4c9cb0b6cbc99e8b3d6bc2ba6c02c2ec605a25f69ed14990015888b1c26",
+        "/assets/gunLibraryView-DRTp7FJz.js": "17c885ae4e78f3ecba642c4a18fecd3865ae3a836751069dd2739a42facb72a6",
+        "/assets/historyPage-CgSgfb8N.js": "91de0e012c6917224cf1fe9e9ce852cf793449f36ec92c75042dd511601562d9",
+        "/assets/historyPage-D4CTA0UX.css": "dd0a53d6700bbc63322e29b64ee3cc1530833c9782f186120fbb556d11770795",
+        "/assets/index-BfV7IjF0.js": "d84b8b0d77524702610b52449360114adfed5ca263f7f40d9347ca11c16c1fbc",
+        "/assets/index-q5u1Yfg5.css": "cf2635aefe3f862a092f92c83080d3ce756831bf548f61feef13aa57f1677fa1",
+        "/assets/informationPages-uILRei9V.js": "4c931180d1304d424e3c3566c140b5b2e6ca685ea3c6a7b377664c8ef6a8324a",
+        "/assets/learnPage-Zwv-eFif.js": "3cde977a581fd66f6516efcd6af68ae13d9657e3ec369af03f71fdfa18b80591",
+        "/assets/liveListenPage-DzRaisEe.js": "21d73cc1f79e82cf558c605b3527b2196a59b7ec8694d740da3286344eba0129",
+        "/assets/localizedAudioStatus-Daz-P7cA.js": "430aae61a844c718616dd724accbf75587bf9306916f934004ace4406dd32a22",
+        "/assets/localizedSettings-DNxGLKA7.js": "4162b5d2020adf5390e02abdb8c470771dbcf7bd7384288668d6a64cd49a342c",
+        "/assets/localizedShell-Th5HtpEB.js": "1eca86634655b266258b8d7ebf5587f5b83d7163fa3d0bf431dcbe178ab2abba",
+        "/assets/pageFields-jLjNbvnO.js": "96881f056ab2dab824adef238e2b03deb3d3e773565f7f6b54db08a89ba976c2",
+        "/assets/practiceContents-DGHrkMoc.js": "bb80c922852213c00b4320fd5f68a4e92b25609f39e6b5d2abbf345f187944bd",
+        "/assets/practiceGuideController-D-_-0MJs.js": "9e34962d5cd49430a070515e0b62c23af32b83971192f532e6bdd35cb0c39a4e",
+        "/assets/preload-helper-BLdHbfdN.js": "8aec9ff75ffa86a03d51268b63126abadb3754aa5a6b6c5bb16e4e2446a63dee",
+        "/assets/presentation-DLA2i6lo.js": "77d1c60f47cd5e3e55ca98fcaa112306b2cdbd207864a51f2fd1b4decdcc62f0",
+        "/assets/presentation-eTVY5OZT.js": "f7ffebdfb6238b2603696f71233d9fe235d7275774bae489dcfc88c46b5e465d",
+        "/assets/profileCapture-WB9hSaV3.js": "ad993f1fa3a8d19e37a94feae7882da182d04f6090368744c2ddff26ac13c09f",
+        "/assets/profilePages-CyMxvIIr.js": "743bcb9fd95b9d1768a00f07ece23a7cf38eab45d10863bc557f6ab1d83e9f77",
+        "/assets/profileQuality-CHuiXnBm.js": "9ee6de54639f9b7596d7ac976f6dac52ea10f9547c90249d11d4dcdadd8ed7da",
+        "/assets/public-site-62e9bff7.css": "62e9bff78e8b2761f22b01b9458a7394e3969f871b11355209775b9d2d90c325",
+        "/assets/react-CriyUJPL.js": "0c4a4f24d25c014abc990957067f4bbe9620a8c95284b14d6dcf3bf2791b477f",
+        "/assets/renderLegacyCustomCatalog-DRhcASO4.js": "453644eb1f61dc443ff47b1d6181ba2fa6e9fda533173182e0124e5d0b4deb8f",
+        "/assets/renderLegacyDistances-BGLMUnBS.js": "fa88cea75fabca4922c4c7587374658b9a27e3fd87bfeb9d1a3f72fd9523d640",
+        "/assets/renderLegacyDrillCollection-CuX9GC1v.js": "f32fdd01a9e02efdcbc73d39ba9ca4d7c976b1eb6b42546714d77afc7b707f74",
+        "/assets/renderLegacyHistory-DVzJLm1X.js": "ec1341bd66a5a1c694805d6c9a771ced2b978b6cbb99d1c6591d0eb54853d08d",
+        "/assets/renderLegacyLiveDrill-CXmyIBrV.js": "9d6319b58ece9f3b1df674d8bf0b899b8e43fb4c4b048813dfccd032dfdeb9a3",
+        "/assets/restoreBackup-Bdu7S7Vg.js": "793c61f127f8f6428f0af02b492dd02c2dca04598edf19b4f9641a862376abc0",
+        "/assets/resultPresentation-CLtoihlh.js": "967902120ed61844362483a2f2ccb0b7ccb0fe7ba35559b2b11041950b842d60",
+        "/assets/retainedSetup-C2sjbWIl.js": "1da16d61fa50c272ae3723fad51d0c8a479207ed2dcb7c212cf88e4b8ff0fb7c",
+        "/assets/retryGuideModule-oMbNvIE0.js": "4be85d7468256e337133d8cf33d7b86fc1b6a71c7168eb5755edbfa9a886593b",
+        "/assets/sequenceContents-CDeVmkXw.js": "e50f3cf021f1ad9c1fb9787e90cea941ad992a26d355c6b4ac3f2fb597931d33",
+        "/assets/sessionPresentation-Cfn17GA6.js": "63806baf27069408fdd3db46850f6cd642e73f7c62ecdceed83874ba37a3cedd",
+        "/assets/settingsPage-BoxKKBoJ.js": "3d604728b4bb646c17a3cfb9541349d5ddb33d344edbc868fa4c4ad6822b2d3f",
+        "/assets/soundCheckController-NmqLULaj.js": "96d590749b4e93ac6a7b09cc872b9cea8694f6d5c530822efff325cec9cb8f1f",
+        "/assets/soundCheckPage-BZhdsX5C.js": "c51948034bd444d2eb93d9e0c6e55d4dfecf04090aa21a54af9f10804d8e5380",
+        "/assets/spectralFeatures-Blm6OBsc.js": "61b7bf3bfb6a9ce73f54c02c752611be7a4e35a4064c3fa19f325e041808bffe",
         "/pcm-capture.worklet.js": "73b72d70b7e4d03468733d1be7ce3443076746427d82851427fa816f8f770f6f",
-        "/sw.js": "5719790e0e61e8eba27dfd8d86045dd8a8acbdfcbae3a5fc7731f70db2491ba5",
-        "index.html": "02cabdb501f6034ee3a7715377197468bf9beb6dee61d49eee09578ea48050bd"
+        "/sw.js": "c5a39924007e9eb7af7296cce1ec7b486eb75b56afcd847e007ee4fee430d8bf",
+        "index.html": "800b04956b1633bef3241754bb29281270c49b078a02c07e397945064490dcaf"
       }
     },
     "preview": {
       "version": 1,
       "edition": "preview",
-      "sourceRevision": "54903d6e2f37916cf7aab445aadf77e40c8c8132",
+      "sourceRevision": "fec36032c5fba0deb27bb93275421c84869d0ae3",
       "critical": {
         "js": {
-          "raw": 172083,
-          "gzip": 51146,
+          "raw": 167951,
+          "gzip": 52288,
           "files": [
-            "/assets/index-CDXvLH-X.js"
+            "/assets/drills-BZ0odwIT.js",
+            "/assets/index-BeCyXqNo.js",
+            "/assets/preload-helper-BLdHbfdN.js"
           ]
         },
         "css": {
-          "raw": 61451,
-          "gzip": 13011,
+          "raw": 60093,
+          "gzip": 12716,
           "files": [
-            "/assets/index-DnLrZEQ0.css"
+            "/assets/index-q5u1Yfg5.css"
+          ]
+        },
+        "html": {
+          "raw": 57011,
+          "gzip": 13319,
+          "files": [
+            "index.html"
           ]
         }
       },
+      "startupJs": {
+        "raw": 264454,
+        "gzip": 80126
+      },
       "total": {
         "js": {
-          "raw": 406206,
-          "gzip": 125615,
+          "raw": 855119,
+          "gzip": 262364,
           "files": [
-            "/assets/eventDetector-DtBbU0H0.js",
-            "/assets/index-CDXvLH-X.js",
-            "/assets/informationPages-B9wt4m61.js",
-            "/assets/previewTesting--ccOK4gM.js",
-            "/assets/progressView-BPyBgWbR.js",
+            "/assets/RepetitionResult-DcSUR5Ab.js",
+            "/assets/RetainedNode-BS5VLpiv.js",
+            "/assets/audioReadiness-CFO-B7LK.js",
+            "/assets/catalog.de-B2mm5272.js",
+            "/assets/catalog.en-B2Ha7JjS.js",
+            "/assets/catalog.nl-DTdeiEkR.js",
+            "/assets/drills-BZ0odwIT.js",
+            "/assets/drillsPage-CE6Zbq36.js",
+            "/assets/eventDetector-Bs0UQfXZ.js",
+            "/assets/guideContents-ed5N86JC.js",
+            "/assets/gunLibraryView-wi6qUXzL.js",
+            "/assets/historyPage-BHoRtNQv.js",
+            "/assets/index-BeCyXqNo.js",
+            "/assets/informationPages-DfaXaxG6.js",
+            "/assets/jsx-runtime-ue9LA4xG.js",
+            "/assets/learnPage-CSrcHKtz.js",
+            "/assets/liveListenPage-DnrPtyNA.js",
+            "/assets/localizedAudioStatus-D4-P6H_A.js",
+            "/assets/localizedSettings-DNxGLKA7.js",
+            "/assets/localizedShell-Th5HtpEB.js",
+            "/assets/pageFields-WHWCaOmE.js",
+            "/assets/practiceContents-BDMJO0SD.js",
+            "/assets/practiceGuideController-mO9TYstA.js",
+            "/assets/preload-helper-BLdHbfdN.js",
+            "/assets/presentation-DsPrLTtg.js",
+            "/assets/presentation-eTVY5OZT.js",
+            "/assets/previewTesting-BOTQgzh1.js",
+            "/assets/profileCapture-BUQP2ML0.js",
+            "/assets/profilePages-tptHdFjY.js",
+            "/assets/profileQuality-wwayZovC.js",
+            "/assets/progressContent-St7AYpMO.js",
+            "/assets/progressView-DM-wWLo9.js",
+            "/assets/react-DlBjfXT-.js",
+            "/assets/renderLegacyCustomCatalog-BX8kAQ5X.js",
+            "/assets/renderLegacyDistances-BGLMUnBS.js",
+            "/assets/renderLegacyDrillCollection-CuX9GC1v.js",
+            "/assets/renderLegacyHistory-DVsqhQum.js",
+            "/assets/renderLegacyLiveDrill-CXmyIBrV.js",
+            "/assets/restoreBackup-BkAAydYX.js",
+            "/assets/resultPresentation-CGjeHo91.js",
+            "/assets/retainedSetup-DERpJqtQ.js",
+            "/assets/retryGuideModule-oMbNvIE0.js",
+            "/assets/sequenceContents-DNaRy7Rw.js",
+            "/assets/sessionPresentation-CHqHRCg4.js",
+            "/assets/settingsPage-CkUaNhT_.js",
+            "/assets/soundCheckController-BqqdDKn7.js",
+            "/assets/soundCheckPage-D6JywfEF.js",
+            "/assets/spectralFeatures-DJYQhDdL.js",
             "/pcm-capture.worklet.js",
             "/sw.js"
           ]
         },
         "css": {
-          "raw": 61451,
-          "gzip": 13011,
+          "raw": 63277,
+          "gzip": 14085,
           "files": [
-            "/assets/index-DnLrZEQ0.css"
+            "/assets/historyPage-D4CTA0UX.css",
+            "/assets/index-q5u1Yfg5.css",
+            "/assets/progressContent-DkMDgAsM.css",
+            "/assets/public-site-62e9bff7.css"
+          ]
+        },
+        "html": {
+          "raw": 57011,
+          "gzip": 13319,
+          "files": [
+            "index.html"
           ]
         }
       },
       "hashes": {
-        "/assets/eventDetector-DtBbU0H0.js": "160532cdf7652223598ee6a5d04cf2871e0d9576bbcc50b0dd8de35b50053cd6",
-        "/assets/index-CDXvLH-X.js": "d99d6ab9e49e0d9d7a19d676d518dc43a4cceefac20e53b704f6ffdabac86c9e",
-        "/assets/index-DnLrZEQ0.css": "235ad2e132f412f60103792e215d91f6e0c8cfa9d23f6c78410182caebb28ec7",
-        "/assets/informationPages-B9wt4m61.js": "0c26c0c44f160cc5ef99d794a65dbff07e46c8448541397359fa02fa7be15a5f",
-        "/assets/previewTesting--ccOK4gM.js": "9f47356c3bb4599fef932c5ac51cd4bb0a64d6c4d688c75b455789281d5e0107",
-        "/assets/progressView-BPyBgWbR.js": "994735a79411d08e487638a8b3a217c5db9196b92bf3482f37346c64033b9516",
+        "/assets/RepetitionResult-DcSUR5Ab.js": "4d034f8667a54b8200ca20d90771ff7859507d37f8df9f3aa28c4812189396a8",
+        "/assets/RetainedNode-BS5VLpiv.js": "c4d15f2e49e36eb330fae5101d03467a8a6f7a5c4fc372411ddf05a83acba00f",
+        "/assets/audioReadiness-CFO-B7LK.js": "bcf5a2316e6e8ec62158007f91ed224ce23c3966d761bfedbc76deb8ab5acc0a",
+        "/assets/catalog.de-B2mm5272.js": "76d3dd4abc3fb77ad097617129c3096d8ee607bb4cbfed6e2645da0cde45dc2a",
+        "/assets/catalog.en-B2Ha7JjS.js": "5abbca995fc9bea9b77d1be02ededa4c4e676fab89d863c47243bba89b0300b1",
+        "/assets/catalog.nl-DTdeiEkR.js": "1c9cf8fb24f8ce15358132ecc770b4978cd396376213aadc27ef9f9f44bdcc9d",
+        "/assets/drills-BZ0odwIT.js": "ce54542e63803183677301a45a5190a76e5b56c3e4e0ee77eccb9247e53a2eee",
+        "/assets/drillsPage-CE6Zbq36.js": "1f095f1cba4e46fbacee0800e22648bc4e6eeddf790550a67272b3d33fb8285d",
+        "/assets/eventDetector-Bs0UQfXZ.js": "d16e7216b5327fc594c52b2f5c77e719acd95337b696a3f65a80f36e19215b95",
+        "/assets/guideContents-ed5N86JC.js": "7ac1ea3b8954c708a12cc8e3025dec7e814f6f5f87f2e6dcab16c07fd335fefb",
+        "/assets/gunLibraryView-wi6qUXzL.js": "a54478f0f76b1e2472b32887fef91e7b8ed1b6ef41b3c14dd54d1639e7dfeb27",
+        "/assets/historyPage-BHoRtNQv.js": "6f2a8a66500eb3fee262c29a1dadd8627445fe410dc5efbbaab6d323c3856610",
+        "/assets/historyPage-D4CTA0UX.css": "dd0a53d6700bbc63322e29b64ee3cc1530833c9782f186120fbb556d11770795",
+        "/assets/index-BeCyXqNo.js": "bfb17d50b79a5afc99c5fd89418906c6a8c5d5460c70691336a59a9b7bb014ee",
+        "/assets/index-q5u1Yfg5.css": "cf2635aefe3f862a092f92c83080d3ce756831bf548f61feef13aa57f1677fa1",
+        "/assets/informationPages-DfaXaxG6.js": "85c2c0d61a672fe84c62b0d7cb882c98f0841ed9d178b42c03f64d4229a4f2ef",
+        "/assets/jsx-runtime-ue9LA4xG.js": "4c87055437282a682e13a0bf039d1969e70c900029a0a35fb12c5be2fb3d6f9e",
+        "/assets/learnPage-CSrcHKtz.js": "88124434e829431bd7683932f278f4395744fc888895b19d0128f0a3f36e5ba1",
+        "/assets/liveListenPage-DnrPtyNA.js": "be0126ac5760daa406f0de28258b50da7c09f242f11c08d918811662f85dc779",
+        "/assets/localizedAudioStatus-D4-P6H_A.js": "1cf624ccc7fa08a1c1a0b7c01be2eae4d0e4ff3c3ce9b08ca3f36c4e1f86a001",
+        "/assets/localizedSettings-DNxGLKA7.js": "4162b5d2020adf5390e02abdb8c470771dbcf7bd7384288668d6a64cd49a342c",
+        "/assets/localizedShell-Th5HtpEB.js": "1eca86634655b266258b8d7ebf5587f5b83d7163fa3d0bf431dcbe178ab2abba",
+        "/assets/pageFields-WHWCaOmE.js": "2254c754c8252c4bc0b806aeb3d611d43b16d75a0ec791326b001045890e6304",
+        "/assets/practiceContents-BDMJO0SD.js": "6e8c07320245cacffa9f1e8cf762f9fcd3f19d3ad403d4d0dd8368664c60cf5c",
+        "/assets/practiceGuideController-mO9TYstA.js": "649c6805d3e1a562a74e78b73dfc6d6994862774e4a5c0aabcd3de3838dc0999",
+        "/assets/preload-helper-BLdHbfdN.js": "8aec9ff75ffa86a03d51268b63126abadb3754aa5a6b6c5bb16e4e2446a63dee",
+        "/assets/presentation-DsPrLTtg.js": "38a0b716e777ec90036c722a1dbebf9d797c55a03196cddb52411bad7e244a60",
+        "/assets/presentation-eTVY5OZT.js": "f7ffebdfb6238b2603696f71233d9fe235d7275774bae489dcfc88c46b5e465d",
+        "/assets/previewTesting-BOTQgzh1.js": "5fee7c4f2ca4f538e035c14905f486f66d4e88779d7cb2987a6496a66f901c62",
+        "/assets/profileCapture-BUQP2ML0.js": "9081e3c0b3a3fbc0daf584b701ed23973c930a95dbfc2c7797953819e8c73d7d",
+        "/assets/profilePages-tptHdFjY.js": "8db827055f805781354aae11b8288064bc25cb27cae0c2097ebebb5d6621de1a",
+        "/assets/profileQuality-wwayZovC.js": "5fe77e4525a5f5e1b623a587b0d5698bb337a6f310a6c9193e7626baeb34758c",
+        "/assets/progressContent-DkMDgAsM.css": "783985fc01d8af0e30cfda5e42228e7d06bf23a5f863019a14c5a46a646eaedd",
+        "/assets/progressContent-St7AYpMO.js": "4ef7062f231fc15295ca474a844307e5c9c2119b2e152f1b830842ca153fd855",
+        "/assets/progressView-DM-wWLo9.js": "13caa570daaa198f9e1bb28dca8203c74bde170f403b3d53ead758c8559b4321",
+        "/assets/public-site-62e9bff7.css": "62e9bff78e8b2761f22b01b9458a7394e3969f871b11355209775b9d2d90c325",
+        "/assets/react-DlBjfXT-.js": "29aa7f84ebc7224b9609c640a47704e61d5991657b6a24fb6bd5ba07e2ba1b61",
+        "/assets/renderLegacyCustomCatalog-BX8kAQ5X.js": "258c0fba424bbeaa198e6068c5d1b536e8c30d48d6ccd7f1454c66805e91e38f",
+        "/assets/renderLegacyDistances-BGLMUnBS.js": "fa88cea75fabca4922c4c7587374658b9a27e3fd87bfeb9d1a3f72fd9523d640",
+        "/assets/renderLegacyDrillCollection-CuX9GC1v.js": "f32fdd01a9e02efdcbc73d39ba9ca4d7c976b1eb6b42546714d77afc7b707f74",
+        "/assets/renderLegacyHistory-DVsqhQum.js": "5123372dc5f9bda8e2fb165550ebf3dad1e743f4161894d15527b3133d770b11",
+        "/assets/renderLegacyLiveDrill-CXmyIBrV.js": "9d6319b58ece9f3b1df674d8bf0b899b8e43fb4c4b048813dfccd032dfdeb9a3",
+        "/assets/restoreBackup-BkAAydYX.js": "afee2acfa4326299b9adfe53b079daaac7c8c0b4bfbaf3b989111ac9f3a88c29",
+        "/assets/resultPresentation-CGjeHo91.js": "9ad57f4cbd03d296a987834f47472c83beadae32ef1a13c3a450ea9ae0b25d00",
+        "/assets/retainedSetup-DERpJqtQ.js": "82565fe64ff257c055cd517cb94cfddda01ba4d881e9def880171f3c8f63723a",
+        "/assets/retryGuideModule-oMbNvIE0.js": "4be85d7468256e337133d8cf33d7b86fc1b6a71c7168eb5755edbfa9a886593b",
+        "/assets/sequenceContents-DNaRy7Rw.js": "598a9541b262530a3661b5e88997975e9b16772bbf4c1c9fc7e13d19537890cd",
+        "/assets/sessionPresentation-CHqHRCg4.js": "e0f77e655cb596d894908b6eb51888991c9586d48d58347be0601cc19b4f686d",
+        "/assets/settingsPage-CkUaNhT_.js": "00c5bf4659bbad26aa68c157741c0a8e0685d15ac93c11e2721f6a50dfa5fe85",
+        "/assets/soundCheckController-BqqdDKn7.js": "d2928dd682ab3a40eb4edc5495bfa62083970a8a805e1940acb97fbc168ab2b6",
+        "/assets/soundCheckPage-D6JywfEF.js": "34ab6453e4668a3b5b37dee9ebac4cb06eabd5fa763c5227256aa1220593adc5",
+        "/assets/spectralFeatures-DJYQhDdL.js": "658e603162c99c53eb652fe5a2c82d78b92bb0bf67d89b6a2d25cff714053adc",
         "/pcm-capture.worklet.js": "73b72d70b7e4d03468733d1be7ce3443076746427d82851427fa816f8f770f6f",
         "/sw.js": "c308fce36125c70efb8c71ccc3ff673114ff78a8290890b728b874bf7743104d",
-        "index.html": "eb5ea2a6f1b37d0dd962bda6136a72efa128e3e6540e461485ac48932ce0b234"
+        "index.html": "6d75b6853bb07820597ad61806a9e1c79eba3a20a3c413ed7fee364be9e2c52b"
       }
     }
   }

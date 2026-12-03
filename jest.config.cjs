@@ -14,6 +14,7 @@ module.exports = {
     'packages/ui/src/**/*.{ts,tsx}',
     '!**/*.d.ts',
     '!**/*.test.{js,ts,tsx}',
+    '!**/*.d.ts',
     '!**/index.ts',
   ],
   coverageDirectory: 'coverage',

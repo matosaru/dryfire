@@ -1,0 +1,34 @@
+welcome:
+  title: Trainiere nach Gehör.
+  lineOne: Entwickle schnellere und
+  lineTwo: konstantere Fähigkeiten.
+gunContext:
+  prefix: "Daten für "
+  suffix: " werden angezeigt."
+cards:
+  learn:
+    title: Töne lernen
+    lineOne: Lerne und erkenne
+    lineTwo: wichtige Aktionsgeräusche.
+  drills:
+    title: Übungen
+    lineOne: Kombiniere Geräusche zu
+    lineTwo: realistischen Abläufen.
+  history:
+    title: Verlauf
+    lineOne: Verfolge deinen Fortschritt
+    lineTwo: und deine Genauigkeit.
+stats:
+  samples: Trainingsbeispiele
+  events: Neue Erkennungen
+  accuracy: Bestätigte Genauigkeit
+seo:
+  title: Kostenlose Dry-Fire-Übungen im Browser
+  intro: Dry Fire With Ease ist eine kostenlose Dry-Fire-Übungs-App im Browser.
+    Lerne dein Abzugsgeräusch kennen, trainiere Zeitintervalle und prüfe
+    erkannte Ergebnisse. Entdecke unsere
+  practiceModes: Übungsarten
+  sequenceGuide: Anleitung für Sequenzübungen
+  calibrationGuide: Anleitung zur Kalibrierung des Abzugsgeräuschs
+  end: Die Erkennung hängt von deinem Gerät und deiner Umgebung ab.
+  linksMiddle: und

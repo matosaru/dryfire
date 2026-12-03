@@ -1,8 +1,9 @@
 /** @jest-environment jsdom */
 import '@dryfire/testing/setup';
-import {render,screen,fireEvent,cleanup} from '@testing-library/react';
+import {render,screen,fireEvent,cleanup,act} from '@testing-library/react';
 import {jest} from '@jest/globals';
 import {SettingsPage} from './SettingsPage.tsx';
+import {loadLocale} from '../../localization/runtime.ts';
 afterEach(cleanup);
 test('destructive scopes, backup warnings and browser controls retain distinct labels',()=>{
  render(<SettingsPage/>);expect(screen.getByRole('button',{name:/Reset all sounds for this gun/})).toBeVisible();expect(screen.getByRole('button',{name:'Delete all guns & app data'})).toBeVisible();
@@ -39,4 +40,15 @@ test('unavailable actions retain their identity and cannot dispatch during profi
  expect(onAction).not.toHaveBeenCalled();
  expect(document.querySelector('.gun-context')).toHaveClass('hidden');
  expect(document.getElementById('soundResetSummary')).toHaveTextContent('Choose a gun before resetting.');
+});
+
+test.each([
+ ['de','Einstellungen','Alle Waffen & App-Daten löschen','Sprache','Maßeinheiten'],
+ ['nl','Instellingen','Alle wapens en appgegevens verwijderen','Taal','Maateenheden'],
+])('Settings content and accessible names follow the %s locale',async(locale,title,deleteLabel,languageLabel,unitsLabel)=>{
+ await act(async()=>{await loadLocale(locale);});render(<SettingsPage/>);
+ expect(screen.getByRole('heading',{name:title})).toBeVisible();
+ expect(screen.getByRole('button',{name:deleteLabel})).toBeVisible();
+ expect(screen.getByLabelText(languageLabel)).toHaveValue(locale);expect(screen.getByLabelText(unitsLabel)).toBeVisible();
+ await act(async()=>{await loadLocale('en');});
 });

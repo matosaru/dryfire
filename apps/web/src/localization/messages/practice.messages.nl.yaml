@@ -1,0 +1,41 @@
+page:
+  title: Oefening
+back: Terug naar de vorige pagina
+gunContext:
+  prefix: "Oefening voor "
+  suffix: .
+steps:
+  label: Vereiste geluiden
+guideLink: Over deze oefening
+learnMissing: Ontbrekende geluiden leren
+timingNote: Tijden beschrijven herkende audio. De app kan fysieke handelingen, richten, beweging of een ongeladen toestand niet controleren.
+modes:
+  single: Enkele trekkerklik
+  repeated: Herhaalde trekkerklikken
+  par: Oefening met tijdslimiet
+  control: Trekkercontrole
+feedback:
+  unclear: Geluid gehoord, maar te zacht of onduidelijk om te herkennen. Controleer je voorbeelden in Leren.
+  cueRecognized: Startpieptoon herkend.
+  recognized: "{{sound}} herkend."
+  excluded: Geluid gehoord en uitgesloten door geleerde profielen. Controleer je trekker- en resetvoorbeelden in Leren.
+  noMatch: Geluid gehoord, maar geen betrouwbare overeenkomst. Voeg duidelijke voorbeelden toe in Leren.
+  early: Te vroeg overgehaald · poging mislukt. Wacht op het volgende signaal.
+setup:
+  legend: Oefening instellen
+  start: Oefening starten
+  repetitions: Herhalingen
+  parTime: Tijdslimiet (seconden)
+  startSignal: Startsigneel
+  appSignal: App-signaal
+  externalBeep: Gekalibreerde externe pieptoon
+  delayMode: Startvertraging
+  fixed: Vast
+  random: Willekeurig
+  delaySeconds: Vertraging in seconden
+  minimumSeconds: Minimumseconden
+  maximumSeconds: Maximumseconden
+  soundAtStart: Geluid bij start
+  practiceBeepDescription: Speel bij elke herhaling een pieptoon af.
+  testStartSound: Startgeluid testen
+  mediaVolumeHint: Gebruikt het mediavolume van je telefoon.

@@ -1,7 +1,7 @@
 {
   "name": "dryfire-sound-trainer",
   "private": true,
-  "version": "0.8.12",
+  "version": "0.8.13",
   "type": "module",
   "scripts": {
     "dev": "node --import tsx --import ./tools/register-css-loader.mjs ./node_modules/vite/bin/vite.js --configLoader native",
@@ -42,7 +42,31 @@
     "perf:compare": "node --experimental-vm-modules tools/performance/measure-browser.mjs",
     "perf:react-shell": "node tools/performance/probe-react-shell.mjs",
     "lint:components": "eslint apps packages",
-    "lint:runtime": "eslint src workers"
+    "lint:runtime": "eslint src workers",
+    "localization:compile": "node tools/localization/compile-catalogs.mjs",
+    "localization:check": "node tools/localization/compile-catalogs.mjs --check",
+    "localization:audit": "node tools/localization/audit-source.mjs",
+    "localization:complete": "node tools/localization/compile-catalogs.mjs --check --require-complete && node tools/localization/audit-source.mjs",
+    "predev": "npm run localization:compile",
+    "predev:preview": "npm run localization:compile",
+    "predev:public": "npm run localization:compile",
+    "prebuild": "npm run localization:compile",
+    "prebuild:preview": "npm run localization:compile",
+    "prebuild:public": "npm run localization:compile",
+    "pretest": "npm run localization:compile",
+    "pretest:smoke": "npm run localization:compile",
+    "pretest:coverage": "npm run localization:compile",
+    "pretest:watch": "npm run localization:compile",
+    "pretest:visual": "npm run localization:compile",
+    "pretest:visual:update": "npm run localization:compile",
+    "predocs:check": "npm run localization:compile",
+    "predocs:generate": "npm run localization:compile",
+    "predocs:review": "npm run localization:compile",
+    "pretypecheck": "npm run localization:compile",
+    "prelint:components": "npm run localization:compile",
+    "prelint:runtime": "npm run localization:compile",
+    "preverify:architecture": "npm run localization:compile",
+    "pretest:seo": "npm run localization:compile"
   },
   "dependencies": {
     "@capacitor/core": "^8.0.0",
@@ -78,7 +102,8 @@
     "typescript": "6.0.2",
     "typescript-eslint": "8.71.2",
     "vite": "^8.3.1",
-    "wrangler": "4.149.0"
+    "wrangler": "4.149.0",
+    "yaml": "^2.9.1"
   },
   "workspaces": [
     "apps/web",

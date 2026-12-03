@@ -5,19 +5,16 @@
 - **Direct instruction:** The owner reported recognition stopping after several trigger recordings, Sound Check startup failure that persisted through an app restart, and no trigger detections in practice. The owner later instructed: “Finish all changes, merge with main,” and directed that every main release report its app version.
 - **Approved scope:** Prevent overlapping/pending Sound Check capture sessions, cancel and release microphone resources on stop/restart/disposal, detect microphone interruption/disconnection/mute/input loss, preserve existing classifier and saved profiles, add regression coverage, release as one versioned `b` candidate, and promote via a checked PR to `main`.
 - **Limits:** No classifier promotion, accuracy claim, raw-audio persistence/upload, schema change, or unobserved Cloudflare deployment.
-- **Status:** Implementation, versioned acceptance, PR/merge and deployment evidence are recorded in [implementation history](implementation-history.md) after observation.
+- **Status:** The 0.8.12 release reached `main` in PR #54; current follow-on fixes and localization are included in the 0.8.13 `b` candidate. Promotion of that candidate is tracked in [implementation history](implementation-history.md).
 
-## CHG-072 — About page version display (2026-11-10)
+## CHG-070 — English, German and Dutch localization
 
-- **Direct instruction:** “How can I verify a correct version? Can you increase version number displayed in about page?”
-- **Approved scope:** increment app release from 0.8.0 to 0.8.1 and display the package version beside the Beta label on About, injected from build metadata so it cannot drift independently. Update the About requirement, design reference and deployment guide.
-- **Status:** implementation is complete locally on `b`; local acceptance is green. CI and production promotion follow the existing PR process.
-
-## CHG-070 — Codex project and design-system setup completion
-
-- **Direct instruction:** On 2026-11-09, after reviewing the missing parts of the Codex setup, the owner instructed: “Can you prepare missing parts?”
-- **Approved scope:** replace the historical root agent entry with a concise current project/folder/workflow/command/definition-of-done guide; add a canonical semantic token layer and design-system documentation for primitive ownership and usage. Preserve current visuals, behavior, data and dependencies.
-- **Status:** implementation prepared on `b`; acceptance and publication remain separate.
+- Date: 2026-11-17.
+- Scope: complete YAML-owned application copy, English default, German and Dutch language selection in Settings, parameterized messages, preservation of local data, localized public routes/SEO, automated functional/accessibility/SEO coverage, and English-only visual tests. LOC-01–LOC-09 and remaining active-hour estimates are in [localization-plan.md](localization-plan.md).
+- Evidence: owner specified the language and YAML organization, Settings control, SEO and test requirements, then approved the staged plan with **“Looks good, proceed”** and directed: **“Proceed with next tickets, do not stop.”**
+- State: **Approved** for complete implementation on `b` under current repository policy. No prior localization ticket is counted complete solely from plan/approval work.
+- Constraints: no external machine-translation service or browser-language auto-detection; keep app-only routes noindex; do not translate stored user content or migrate/delete local data; do not add German/Dutch screenshot baselines. Human linguistic review remains distinct from automated completeness tests.
+- Implementation/validation/release: pending; approval is not evidence of code, green tests, versioning, GitHub publication or deployment.
 
 Recorded: 2026-10-10. This initial ledger records available conversation evidence and deliberately separates feature requests, design approval and implementation.
 
@@ -745,7 +742,3 @@ Owner requests: **“additional possibility to clear history items one by one. C
 ## CHG-069 — One mobile Chromium visual per page type (2026-11-07)
 
 Owner requests decreasing visual tests to **“a count of different page types. One visual test per page. Mobile screen size, one browser.”** Queue an audited reduction to one canonical 390 px Chromium screenshot for each distinct navigable page type. Remove duplicate theme, edition, engine and transient-state approved PNGs only after mapping them to retained page owners. Preserve semantic unit/integration/browser checks for behavior, themes, editions, responsive states, accessibility and WebKit-specific behavior; screenshot reduction is not permission to reduce functional coverage or accept unreviewed visual changes.
-
-## CHG-071 — Component library and component-owned CSS refactor (2026-11-09)
-
-Owner confirms the staged refactor plan and specifically requires every component to own/import its linked styles and theme rules where needed. Scope is the existing `@dryfire/ui` and feature/page component layers; preserve UI design, behavior, DOM/data contracts, startup performance, offline behavior and current payload/performance limits. User authorizes autonomous staged implementation with model allocation, verification and bounded fixes. Approved references: [plan](component-library-refactor-plan.md) and [specification](component-library-refactor-spec.md). Work stays on `b`; no main/dev changes. No visual baseline, performance threshold or design is implicitly approved for change.

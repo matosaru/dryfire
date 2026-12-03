@@ -1,0 +1,54 @@
+page:
+  title: Übungen
+  eyebrow: 02 / ÜBUNGSVORLAGEN
+gunContext:
+  prefix: "Gespeicherte Vorlagen für "
+  suffix: .
+triggerGroup:
+  title: "Gruppe: Abzugsbetätigung"
+  description: Für diese Übungen brauchst du nur deine Abzugsbeispiele. Wähle eine Übung, richte sie ein und starte.
+sequenceGroup:
+  title: Ablaufübungen
+  description: Wähle eine integrierte oder gespeicherte Vorlage. Benötigt werden nur die Geräusche des jeweiligen Ablaufs.
+  descriptionFull: Für diese Übungen werden nur die Geräusche des Ablaufs benötigt. Erstelle eine eigene oder wähle eine integrierte Vorlage.
+modes:
+  singleDescription: Reaktionszeit für einen Klick nach jedem Startsignal.
+  repeatedDescription: Zähle einzelne Klicks und die Zeitabstände dazwischen.
+  parDescription: Erkenne einen Klick innerhalb des gewählten Zeitlimits.
+  controlDescription: Vergleiche die Konstanz der erkannten Klickabstände.
+cards:
+  start: "▶ Übung starten"
+  singleSound: Erkenne ein einzelnes Geräusch.
+  sequence: "Abfolge aus {{count}} Geräuschen."
+  builtInTitles:
+    rack: Durchladen → Abzug
+    magazine: Magazinwechsel → Abzug
+    drawMagazine: Ziehen → Magazinwechsel → Abzug
+collection:
+  label: Übungssammlung
+  builtIn: Integrierte Übungen
+  custom: Eigene
+custom:
+  create: + Eigene Übung erstellen
+  empty: Für diese Waffe gibt es noch keine eigenen Übungen. Erstelle eine eigene Übung, um einen Ablauf hinzuzufügen.
+  edit: Ablauf bearbeiten
+editor:
+  create: Übung erstellen
+  edit: Übung bearbeiten
+  name: Name der Übung
+  namePlaceholder: Gib deiner Übung einen Namen
+  sequence: Aktionsfolge
+  actionOrder: Reihenfolge der Aktionen in der Übung
+  removeAction: Aktion {{index}} entfernen
+  moveAction: Aktion {{index}} nach {{direction}} verschieben
+  up: oben
+  down: unten
+  remove: entfernen
+  addSound: Geräusch hinzufügen
+  addAction: + Aktion hinzufügen
+  reorderHint: Mit den Pfeilen kannst du die Reihenfolge ändern. Geräusche können wiederholt werden.
+  save: Übung speichern
+  cancel: Abbrechen
+  unavailableEditable: Neue eigene Übungen sind in dieser öffentlichen Version nicht verfügbar. Gespeicherte Vorlagen können weiterhin verwendet und bearbeitet werden.
+  unavailable: Neue eigene Übungen sind in dieser öffentlichen Version nicht verfügbar.
+  saved: Eigene Übung für {{gun}} gespeichert.

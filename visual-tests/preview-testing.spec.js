@@ -49,6 +49,7 @@ if (edition === 'preview') {
     await forceFree(); await expect(page.locator('#previewModeBadge')).toContainText('Full mode');
     expect(await page.evaluate(() => localStorage.getItem('dryfire-private-preview-mode'))).toBe('full');
     await page.evaluate(() => window.__rejectPreviewPermission(new Error('Synthetic permission ended')));
-    await expect(page.locator('#appMessage')).toContainText('Synthetic permission ended');
+    // Runtime errors are intentionally sanitized before they are shown in the UI.
+    await expect(page.locator('#appMessage')).toContainText('Something went wrong. Please try again.');
   });
 }

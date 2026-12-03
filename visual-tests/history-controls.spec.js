@@ -34,7 +34,9 @@ test('narrow History retains readable choices and working native filters', async
   // Exercise the real native control and its change handler, not a CSS-only mock.
   await group.focus();
   await expect(group).toBeFocused();
-  await group.selectOption({ label: 'Par-time practice · Silent start · 0s fixed · 1s par' });
+  const parOption = group.locator('option').filter({ hasText: 'Par time practice' });
+  await expect(parOption).toHaveCount(1);
+  await group.selectOption(await parOption.getAttribute('value'));
   await expect(page.locator('.progress-stats')).toContainText('Hit rate');
   await expect(page.locator('.progress-stats strong').first()).toHaveText('1');
   await page.getByRole('combobox', { name: 'Time range' }).selectOption('7');

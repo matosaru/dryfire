@@ -11,8 +11,6 @@ export async function retryGuideModule({expectedDigest,
  fetchManifest=()=>fetch('/edition.json',{cache:'no-store'}),
  importModule=url=>import(/* @vite-ignore */ url),
  nonce=()=>`${Date.now()}-${Math.random().toString(36).slice(2)}`}:Options){
- // A 128-bit SHA-256 prefix is enough to identify the build while reducing
- // the digest bytes carried by the startup module. The manifest retains full SHA-256.
  if(!/^[a-f0-9]{32}$/.test(expectedDigest))throw new Error('Reload the app before retrying this guide.');
  const response=await fetchManifest();
  if(!response.ok)throw new Error('The current guide manifest is unavailable.');

@@ -1,0 +1,68 @@
+page:
+  title: Geluiden leren
+  eyebrow: 01 / GELUIDSPROFIELEN
+gunContext:
+  prefix: "Geleerde geluiden voor "
+  suffix: .
+intro:
+  before: Begin met
+  emphasis: 3 trekkeropnamen
+  after: (8–10 aanbevolen). Andere geluiden zijn optioneel. Elke opname begint met twee seconden aftellen, gevolgd door twee seconden opnemen.
+recognition:
+  title: Geleerde geluiden testen
+  description: Controleert aangeleerde geluiden. Geen oefening op tijd; er worden geen oefenresultaten opgeslagen.
+  action: Open herkenningstest →
+optional:
+  title: Optionele geluiden
+  summary: Voor handelingen en reeksoefeningen
+calibration:
+  title: Herkenning verbeteren
+  summary: Reset-, ruis- en extern signaal kalibreren
+  description: Optionele voorbeelden van andere geluiden kunnen foutieve tellingen verminderen. Zeer vergelijkbare trekker- en resetklikken kunnen onduidelijk blijven; controleer resultaten zelf. Voor een oefening met extern startsignaal zijn drie signaalopnamen nodig.
+  examples:
+    reset:
+      title: Trekker-resetklikken
+      description: Klikken die niet als schot mogen meetellen.
+    noise:
+      title: Ander geluid / handelingen
+      description: Achtergrondgeluiden en handelingen om te negeren.
+    cue:
+      title: Extern startsignaal
+      description: Alleen nodig voor de instelling met extern startsignaal.
+  progress: "{{description}} {{count}} / {{maximum}} voorbeelden."
+  limitReached: " Opnamelimiet bereikt; bestaande voorbeelden blijven behouden."
+  train: Trainen
+  reset: Resetten
+privacy:
+  note: De animaties laten geluiden zien en zijn geen stapsgewijze handelinstructies. Als je één geluid wist, blijven de andere geluiden en geschiedenis van dit wapen en alle gegevens van andere wapens behouden.
+recordingTip:
+  label: "Opnametip:"
+  description: Gebruik tijdens het oefenen dezelfde positie voor je telefoon. Neem in een representatieve ruimte telkens één natuurlijke trekkerbeweging op. Ruwe audio wordt niet opgeslagen, alleen numerieke geluidskenmerken.
+soundCard:
+  progress: "{{count}} / {{maximum}} voorbeelden · {{summary}}"
+  imageAlt: Illustratie van het geluid {{sound}}
+  record: Voorbeeld van {{sound}} opnemen
+  train: "▶ Trainen"
+  sampleLimit: Maximumaantal voorbeelden bereikt
+  replace: Geleerde geluiden voor {{sound}} vervangen
+  reset: Geleerde geluiden voor {{sound}} wissen
+  recognize: "{{sound}} herkennen na training"
+  recognizeLabel: Herkennen na training
+  primary: PRIMAIR GELUID
+  optional: OPTIONEEL GELUID
+  limitReached: Limiet bereikt · bestaande voorbeelden blijven behouden
+  recommendedReached: Aanbevolen aantal bereikt
+  ready: Klaar voor herkenning
+  minimumRemaining: "{{count}} tot het minimum"
+  replaceLabel: Vervangen
+  resetLabel: Wissen
+profile:
+  eyebrow: TREKKERPROFIEL
+  needsSamples: Meer voorbeelden nodig
+  needsSamplesMessage: "Neem nog {{count}} natuurlijke trekkerbewegingen op."
+  oneSample: Neem nog één natuurlijke trekkerbeweging op.
+  variable: Wisselende voorbeelden
+  variableMessage: De voorbeelden verschillen. Gebruik dezelfde ruimte en telefoonpositie; wis ze en neem opnieuw op als de verschillen blijven.
+  stable: Stabiel profiel
+  stableMessage: Je trekkerbewegingen zijn consistent. Voer vóór het oefenen een geluidstest uit.
+  soundCheck: Geluidstest uitvoeren

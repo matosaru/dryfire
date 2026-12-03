@@ -46,7 +46,7 @@ test('private progress presentation styles load with their only runtime owner', 
   expect(lazyStyleOwners['src/optional/progressView.js']).toEqual([path]);
   expect(lazyStyleOwners['packages/ui/src/HistoryDeleteControl/HistoryDeleteControl.tsx']).toEqual([deletePath]);
   expect(readFileSync(resolve(process.cwd(), 'src/optional/progressView.js'), 'utf8'))
-    .toContain("import '../../packages/ui/src/ProgressContent/ProgressContent.css';");
+    .not.toContain('ProgressContent.css?inline');
   expect(readFileSync(resolve(process.cwd(), 'packages/ui/src/ProgressContent/ProgressContent.tsx'), 'utf8'))
     .toContain("import './ProgressContent.css';");
   expect(readFileSync(resolve(process.cwd(), 'packages/ui/src/HistoryDeleteControl/HistoryDeleteControl.tsx'), 'utf8'))

@@ -41,9 +41,10 @@ test('different editions cannot share an accidentally lower or higher budget', (
   expect(payloadViolations({...baseline,edition:'preview'},baseline)).toEqual(['Artifact editions do not match.']);
 });
 test('performance payload limits come from the accepted edition budget, independently of timing artifacts', () => {
-  const budget={version:1,editions:{public:{edition:'public',critical:{js:{raw:10,gzip:10},css:{raw:10,gzip:10}}}}};
+  const budget={version:1,editions:{public:{edition:'public',critical:{js:{raw:10,gzip:10},css:{raw:10,gzip:10}},startupJs:{raw:20,gzip:20}}}};
   expect(acceptedPayloadBudget(budget,'public')).toBe(budget.editions.public);
   expect(()=>acceptedPayloadBudget(budget,'preview')).toThrow('Missing accepted preview payload budget.');
+  expect(()=>acceptedPayloadBudget({editions:{public:{edition:'public',critical:budget.editions.public.critical}},},'public')).toThrow('Missing accepted public payload budget.');
 });
 test('external and escaping static imports fail rather than vanishing from accounting', () => {
   writeFileSync(join(directory,'assets/app.js'),'import "https://example.test/runtime.js";');

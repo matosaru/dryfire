@@ -1,6 +1,8 @@
 import { getPracticeGuide, guideSoundTitle } from './practiceGuides.js';
 import { createScenario, FRAME_MS } from './practiceGuideExamples.js';
 import { createGuideExampleRenderer } from './practiceGuideRendering.js';
+import {translate} from '../apps/web/src/localization/runtime.ts';
+const tr=(key,parameters={})=>translate('practice-guide',`example.${key}`,parameters);
 
 /** A read-only animation/guide; no audio, storage or capture API is used. */
 export function createPracticeGuideController({ onBack, document: doc = document }) {
@@ -8,14 +10,17 @@ export function createPracticeGuideController({ onBack, document: doc = document
   const renderExample = createGuideExampleRenderer(doc);
   let page=null;
   const parentActions=new Map();
-  const bindParent=(id,handler)=>{parentActions.set(id,handler);$(id).addEventListener('click',handler);};
+  // Retained controls already have native listeners. Once React owns the page,
+  // its callback is the single action path; dispatching both would navigate
+  // Back twice (WebKit can consume both history entries).
+  const bindParent=(id,handler)=>{parentActions.set(id,handler);$(id).addEventListener('click',()=>{if(!$('practiceGuideView').hasAttribute('data-react-guide'))handler();});};
   const actions=new Map();
   const bind=(id,handler)=>{actions.set(id,handler);$('example-'+id).addEventListener('click',handler);};
   // Demo statuses are read on demand; repeated animation frames must not flood
   // screen readers. Only the real session keeps live announcements.
   $('practiceGuideExample').querySelectorAll('[role="status"], [aria-live]').forEach(el => el.setAttribute('aria-live', 'off'));
-  $('example-practiceStopBtn').setAttribute('aria-label', 'Stop example');
-  let guide = null, scenario = null, playing = false, position = 0, startedAt = 0, raf = null;
+  $('example-practiceStopBtn').setAttribute('aria-label', tr('stopExample'));
+  let guide = null, guideContext = null, scenario = null, playing = false, position = 0, startedAt = 0, raf = null;
   let lastPainted = -1, early = false;
   const text = (id, value) => { $(id).textContent = value; };
   function paint(index) {
@@ -27,7 +32,7 @@ export function createPracticeGuideController({ onBack, document: doc = document
     if (playing) position = Math.min(scenario.durationMs, performance.now() - startedAt);
     playing = false; if (raf !== null) cancelAnimationFrame(raf); raf = null;
     $('practiceGuidePlayBtn').setAttribute('aria-pressed', 'false');
-    text('practiceGuidePlayBtn', scenario && position >= scenario.durationMs ? 'Replay example' : position ? 'Resume example' : 'Play example');
+    text('practiceGuidePlayBtn', scenario && position >= scenario.durationMs ? tr('replayExample') : position ? tr('resumeExample') : tr('playExample'));
   }
   function tick(now) {
     if (!playing) return;
@@ -41,15 +46,15 @@ export function createPracticeGuideController({ onBack, document: doc = document
     scenario = createScenario(guide, { early });
     position = 0; lastPainted = -1; paint(scenario.posterIndex);
     $('practiceGuideExample').setAttribute('aria-label', early
-      ? 'Example: listening before the beep, early trigger fails with zero shots, then an automatic countdown and a successful trigger.'
-      : `${guide.title}. ${guide.stages.join(' → ')}. Synthetic example; no live microphone data.`);
+      ? tr('earlyExampleAria')
+      : tr('normalExampleAria',{title:guide.title,stages:guide.stages.join(' → ')}));
     if(page)page.update({early});else{$('practiceGuideNormalBtn').setAttribute('aria-pressed',String(!early));$('practiceGuideEarlyBtn').setAttribute('aria-pressed',String(early));}
-    text('practiceGuidePlayBtn', 'Play example');
+    text('practiceGuidePlayBtn', tr('playExample'));
   }
   function open(context) {
-    pause(); guide = getPracticeGuide(context);
+    guideContext=context;pause(); guide = getPracticeGuide(context);
     const showSteps=guide.kind==='sequence';
-    const manual={texts:{practiceGuideKind:guide.kind==='practice'?'PRACTICE GUIDE':'ORDERED SEQUENCE GUIDE',practiceGuideName:guide.title,practiceGuidePurpose:guide.purpose,practiceGuideCurrentSetup:guide.currentSetup,practiceGuideMeasures:guide.measures,practiceGuideExpect:guide.expect,practiceGuideRequires:guide.requires,practiceGuideExampleNote:`${guide.exampleConfig}. Safety already confirmed; microphone preparation time varies.`},steps:guide.steps,sequenceHidden:!showSteps,examplesHidden:guide.id!=='single',sequence:(showSteps?guide.sequence:[]).map(label=>({label,text:guideSoundTitle(label)}))};
+    const manual={texts:{practiceGuideKind:translate('practice-guide',guide.kind==='practice'?'kind':'sequenceKind'),practiceGuideName:guide.title,practiceGuidePurpose:guide.purpose,practiceGuideCurrentSetup:guide.currentSetup,practiceGuideMeasures:guide.measures,practiceGuideExpect:guide.expect,practiceGuideRequires:guide.requires,practiceGuideExampleNote:translate('practice-guide','example.note',{config:guide.exampleConfig})},steps:guide.steps,sequenceHidden:!showSteps,examplesHidden:guide.id!=='single',sequence:(showSteps?guide.sequence:[]).map(label=>({label,text:guideSoundTitle(label)}))};
     if(page)page.update(manual);else{
       for(const[id,value]of Object.entries(manual.texts))text(id,value);
       $('practiceGuideSteps').replaceChildren(...manual.steps.map(step=>{const li=doc.createElement('li');li.textContent=step;return li;}));
@@ -59,12 +64,21 @@ export function createPracticeGuideController({ onBack, document: doc = document
     }
     selectExample(false); return guide;
   }
+  function refreshLocale(){
+    if(!guideContext)return false;
+    const resume=playing,wasEarly=early,previousPosition=position;
+    open(guideContext);
+    if(wasEarly)selectExample(true);
+    if(previousPosition){position=Math.min(previousPosition,scenario.durationMs);lastPainted=-1;paint(Math.floor(position/FRAME_MS));}
+    if(resume)togglePlay();
+    return true;
+  }
   function togglePlay() {
     if (!scenario) return;
     if (playing) { pause(); return; }
     if (position >= scenario.durationMs) position = 0;
     playing = true; startedAt = performance.now() - position;
-    text('practiceGuidePlayBtn', 'Pause'); $('practiceGuidePlayBtn').setAttribute('aria-pressed', 'true');
+    text('practiceGuidePlayBtn', tr('pauseExample')); $('practiceGuidePlayBtn').setAttribute('aria-pressed', 'true');
     lastPainted = -1; tick(performance.now());
   }
   $('practiceGuidePlayBtn').addEventListener('click', togglePlay);
@@ -81,6 +95,6 @@ export function createPracticeGuideController({ onBack, document: doc = document
   bindParent('practiceGuideEarlyBtn', () => { if (guide?.id === 'single') selectExample(true); });
   for (const id of ['practiceGuideBackBtn', 'practiceGuideReturnBtn']) bindParent(id, () => { pause(); onBack(guide?.parent ?? 'drills'); });
   doc.addEventListener('visibilitychange', () => { if (doc.hidden) pause(); });
-  function connectPage(mount){if(page||playing||!guide)return false;page=mount($('practiceGuideView'),{onBack:()=>parentActions.get('practiceGuideBackBtn')?.(),onAction:id=>parentActions.get(id)?.()});return true;}
-  return { connectPage,open, pause, current: () => guide,connectView(mount){if(playing||!guide)return false;return renderExample.connectView(mount,id=>actions.get(id)?.());} };
+  function connectPage(mount){if(page||playing||!guide)return false;page=mount($('practiceGuideView'),{onBack:()=>{pause();onBack(guide?.parent??'drills');},onAction:id=>{if(id==='practiceGuideNormalBtn')selectExample(false);else if(id==='practiceGuideEarlyBtn')selectExample(true);else if(id==='practiceGuidePlayBtn')togglePlay();else if(id==='practiceGuideReturnBtn'){pause();onBack(guide?.parent??'drills');}}});return true;}
+  return { connectPage,open, pause,refreshLocale,current: () => guide,connectView(mount){if(playing||!guide)return false;return renderExample.connectView(mount,id=>actions.get(id)?.());} };
 }

@@ -5,7 +5,8 @@
 import '@dryfire/testing/setup';
 import {render,fireEvent,cleanup} from '@testing-library/react';
 import {jest} from '@jest/globals';
-import {renderSavedSessions} from '../../../../src/optional/renderLegacyHistory.js';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
 import {SavedSessionList,type SavedSessionSummary} from './SavedSessionList';
 afterEach(cleanup);
 test('empty saved sessions preserve released element and copy',()=>{const view=render(<SavedSessionList records={[]} onOpen={jest.fn()}/>);expect(view.container.innerHTML).toBe('<p class="empty-state">No saved drill sessions for this gun yet.</p>');});
@@ -28,8 +29,14 @@ test('individual deletion requires an inline confirmation and can be cancelled',
 
 test('typed cards match the existing controller DOM without changing selectors or text nodes',async()=>{
  const records:SavedSessionSummary[]=[{id:'s',drillTitle:'Legacy sequence',startedAt:1700000000000,completed:2,config:{repetitions:10},status:'interrupted'}, {id:'p',kind:'practice',drillTitle:'Single trigger press',startedAt:1700000001000,shots:3,completed:4,config:{repetitions:10},status:'completed'}];
+ const source=readFileSync(new URL('../../../../src/sessionController.js',import.meta.url),'utf8');
+ const rendering=source.slice(source.indexOf('  function openSavedRecord('),source.indexOf('  const retrySaveButton'));
  const native=document.createElement('div');
- native.id='savedSessions';document.body.append(native);renderSavedSessions(document,records,{onOpen:jest.fn()});
+ const renderNative=vm.runInNewContext(rendering+'\nrenderSavedSessions',{getSessions:async()=>records,getContext:()=>({gun:{id:'one'}}),$:()=>native,onPracticeRecord:jest.fn(),showRecord:jest.fn(),onDeleteSaved:undefined,
+  translate:(_namespace:string,key:string,parameters:Record<string,string|number>={})=>{const copy:Record<string,string>={'sessions.noSessions':'No saved drill sessions for this gun yet.','sessions.shots':`${parameters.count} shots · ${parameters.attempts} attempts`,'sessions.repetitions':`${parameters.completed}/${parameters.total}`,'actions.statusCompleted':'completed','actions.statusInterrupted':'interrupted','actions.statusAbandoned':'abandoned'};return copy[key]??key;},
+  formatLocaleDate:(value:number,options:Intl.DateTimeFormatOptions)=>new Date(value).toLocaleString(undefined,options),formatLocaleNumber:(value:number)=>String(value),
+  node:(tag:string,text:string,className='')=>{const item=document.createElement(tag);item.textContent=text;item.className=className;return item;}});
+ await renderNative('one');
  const actual=render(<SavedSessionList records={records} onOpen={jest.fn()}/>);
  expect([...actual.container.childNodes].map((node,index)=>node.isEqualNode(native.childNodes[index]))).toEqual([true,true]);
 });

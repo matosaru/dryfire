@@ -9,6 +9,7 @@ import { controllerPage, deferred, clickPcm } from './helpers/controllerDom.js';
 import { PRACTICE_MODES } from '../src/practiceModes.js';
 import {mountPracticePage} from '../apps/web/src/app/practicePage.tsx';
 import {mountPracticeContents} from '../apps/web/src/app/practiceContents.tsx';
+import { translate } from '../apps/web/src/localization/runtime.ts';
 
 const audio = await import('../src/audio.js');
 const capture = jest.fn(), save = jest.fn(), set = jest.fn(), get = jest.fn();
@@ -110,8 +111,8 @@ test('the four catalog choices preserve copy/order and configure exactly once wi
   controller.renderCatalog(); controller.renderCatalog();
   const buttons = [...document.querySelectorAll('#practiceCatalog button')];
   expect(buttons.map(button => button.dataset.practiceMode)).toEqual(PRACTICE_MODES.map(mode => mode.id));
-  expect([...document.querySelectorAll('#practiceCatalog h3')].map(node => node.textContent)).toEqual(PRACTICE_MODES.map(mode => mode.title));
-  expect([...document.querySelectorAll('#practiceCatalog p')].map(node => node.textContent)).toEqual(PRACTICE_MODES.map(mode => mode.description));
+  expect([...document.querySelectorAll('#practiceCatalog h3')].map(node => node.textContent)).toEqual(PRACTICE_MODES.map(mode => translate('practice-guide',`manuals.${mode.id}.title`)));
+  expect([...document.querySelectorAll('#practiceCatalog p')].map(node => node.textContent)).toEqual(PRACTICE_MODES.map(mode => translate('drills',`modes.${mode.id}Description`)));
   for (const [index, button] of buttons.entries()) {
     const configured = deferred();
     callbacks.onNavigate.mockImplementationOnce(() => configured.resolve());
@@ -163,6 +164,147 @@ test('invalid drafts stay visible and do not overwrite the saved gun configurati
   expect($('practiceRepetitions').value).toBe('');
   expect($('practiceStartBtn').disabled).toBe(true);
   expect(set).not.toHaveBeenCalled();
+});
+
+test('a delayed first page mount keeps setup edits made before React owns the page', async () => {
+  await controller.open('single', config);
+  $('practiceRepetitions').value = '17';
+  $('practiceRepetitions').dispatchEvent(new Event('input', { bubbles: true }));
+  // The React page takes ownership of this native form without replacing it.
+  $('practiceMinDelay').value = '';
+  $('practiceMinDelay').dispatchEvent(new Event('input', { bubbles: true }));
+  if(react){controller.guideContext();expect(controller.restoreSetupDraft()).toBe(true);expect($('practiceRepetitions').value).toBe('17');expect($('practiceMinDelay').value).toBe('');return;}
+  controller.connectPage(() => ({ update: jest.fn() }), jest.fn());
+  expect($('practiceRepetitions').value).toBe('17');
+  expect($('practiceMinDelay').value).toBe('');
+});
+
+test('guide return restores the latest practice edits and ignores late events after leaving', async () => {
+  await controller.open('single', config);
+  $('practiceRepetitions').value = '17';
+  $('practiceMinDelay').value = '';
+  $('practiceRepetitions').dispatchEvent(new Event('input', { bubbles: true }));
+  $('practiceMinDelay').dispatchEvent(new Event('input', { bubbles: true }));
+  $('practiceStartSound').checked = false;
+  $('practiceStartSound').dispatchEvent(new Event('input', { bubbles: true }));
+  expect(controller.restoreSetupDraft()).toBe(false);
+  // A lazy retained-page mount can briefly repaint initial values before the
+  // guide click; keep the more recent input snapshot as the restore source.
+  $('practiceRepetitions').value = '10';
+  $('practiceMinDelay').value = '1.5';
+  $('practiceStartSound').checked = true;
+  document.body.dataset.view = 'practice';
+  const guide = controller.guideContext();
+  expect(guide.config.soundAtStart).toBe(false);
+  // Practice remains visible while the lazy guide module loads. Edits during
+  // that wait are part of the draft that must return with the user.
+  $('practicePar').value = '2.5';
+  $('practicePar').dispatchEvent(new Event('input', { bubbles: true }));
+  // A late native event during lazy mounting must not mutate the saved guide
+  // handoff snapshot.
+  document.body.dataset.view = 'practiceGuide';
+  $('practiceRepetitions').value = '10';
+  $('practiceRepetitions').dispatchEvent(new Event('input', { bubbles: true }));
+  expect(controller.restoreSetupDraft()).toBe(true);
+  expect($('practiceRepetitions').value).toBe('17');
+  expect($('practiceMinDelay').value).toBe('');
+  expect($('practicePar').value).toBe('2.5');
+  expect(controller.restoreSetupDraft()).toBe(false);
+});
+
+test('a field blur commits edits made while the guide is loading', async () => {
+  await controller.open('single', config);
+  document.body.dataset.view = 'practice';
+  controller.guideContext();
+  $('practiceRepetitions').focus();
+  $('practiceRepetitions').value = '19';
+  $('practiceRepetitions').dispatchEvent(new Event('blur'));
+  document.body.dataset.view = 'practiceGuide';
+  $('practiceRepetitions').value = '10';
+  $('practiceRepetitions').dispatchEvent(new Event('input', { bubbles: true }));
+  expect(controller.restoreSetupDraft()).toBe(true);
+  expect($('practiceRepetitions').value).toBe('19');
+});
+
+test('a stale focusout cannot replace a captured edit before guide navigation', async () => {
+  await controller.open('single', config);
+  document.body.dataset.view = 'practice';
+  $('practiceRepetitions').value = '17';
+  $('practiceRepetitions').dispatchEvent(new Event('input', { bubbles: true }));
+  // React may repaint a retained control before its blur event is delivered.
+  $('practiceRepetitions').value = '10';
+  $('practiceRepetitions').dispatchEvent(new Event('focusout', { bubbles: true }));
+  controller.guideContext();
+  document.body.dataset.view = 'practiceGuide';
+  expect(controller.restoreSetupDraft()).toBe(true);
+  expect($('practiceRepetitions').value).toBe('17');
+});
+
+test('a delayed stale change cannot replace a captured numeric edit', async () => {
+  await controller.open('single', config);
+  document.body.dataset.view = 'practice';
+  $('practiceRepetitions').value = '17';
+  $('practiceRepetitions').dispatchEvent(new Event('input', { bubbles: true }));
+  $('practiceRepetitions').value = '10';
+  $('practiceRepetitions').dispatchEvent(new Event('change', { bubbles: true }));
+  controller.guideContext();
+  document.body.dataset.view = 'practiceGuide';
+  expect(controller.restoreSetupDraft()).toBe(true);
+  expect($('practiceRepetitions').value).toBe('17');
+});
+
+test('lazy page attachment leaves the retained setup controls unchanged', async () => {
+  if(react)return;
+  await controller.open('single', config);
+  document.body.dataset.view = 'practice';
+  $('practiceRepetitions').value = '17';
+  $('practiceMinDelay').value = '';
+  expect(controller.connectPage(() => ({ update: jest.fn(), dispose: jest.fn() }))).toBe(true);
+  expect($('practiceRepetitions').value).toBe('17');
+  expect($('practiceMinDelay').value).toBe('');
+});
+
+test('the guide handoff snapshot protects a value before its input event is delivered', async () => {
+  await controller.open('single', config);
+  document.body.dataset.view = 'practice';
+  $('practiceRepetitions').value = '17';
+  controller.guideContext();
+  $('practiceRepetitions').value = '10';
+  $('practiceRepetitions').dispatchEvent(new Event('change', { bubbles: true }));
+  document.body.dataset.view = 'practiceGuide';
+  expect(controller.restoreSetupDraft()).toBe(true);
+  expect($('practiceRepetitions').value).toBe('17');
+});
+
+test('focusout commits retained-form values when input delivery lags', async () => {
+  await controller.open('single', config);
+  document.body.dataset.view = 'practice';
+  $('practiceRepetitions').value = '17';
+  $('practiceMinDelay').value = '';
+  $('practiceRepetitions').dispatchEvent(new Event('focusout', { bubbles: true }));
+  $('practiceMinDelay').dispatchEvent(new Event('focusout', { bubbles: true }));
+  controller.guideContext();
+  document.body.dataset.view = 'practiceGuide';
+  expect(controller.restoreSetupDraft()).toBe(true);
+  expect($('practiceRepetitions').value).toBe('17');
+  expect($('practiceMinDelay').value).toBe('');
+});
+
+test('guide handoff protects edited fields and syncs untouched retained controls', async () => {
+  await controller.open('single', config);
+  document.body.dataset.view = 'practice';
+  $('practiceRepetitions').value = '17';
+  $('practiceRepetitions').dispatchEvent(new Event('input', { bubbles: true }));
+  // A control without a delivered edit event still needs to be read from the
+  // native form at handoff time.
+  $('practiceMinDelay').value = '2.3';
+  controller.guideContext();
+  document.body.dataset.view = 'practiceGuide';
+  $('practiceRepetitions').value = '10';
+  $('practiceMinDelay').value = '1.5';
+  expect(controller.restoreSetupDraft()).toBe(true);
+  expect($('practiceRepetitions').value).toBe('17');
+  expect($('practiceMinDelay').value).toBe('2.3');
 });
 
 test('a pending safety confirmation cannot acquire microphone input', async () => {

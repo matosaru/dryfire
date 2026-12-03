@@ -185,8 +185,12 @@ try {
         return [metric,result];
       }));
       for(let i=0;i<data[1].startupPayload.length;i++) {
+        const acceptedStartup = { edition: reports[1].edition, critical: {
+          js: payloadBudget.startupJs,
+          css: data[0].startupPayload[i].css,
+        } };
         errors.push(...payloadViolations({edition:reports[1].edition,critical:data[1].startupPayload[i]},
-          {edition:reports[0].edition,critical:data[0].startupPayload[i]}).map(error=>`${name} actual startup: ${error}`));
+          acceptedStartup).map(error=>`${name} actual startup: ${error}`));
       }
       results.browsers[name] = {version:browser.version(),cpuThrottle:name==='chromium'?4:null,network:name==='chromium'?{latency:40,downloadThroughput:200000,uploadThroughput:100000}:null,comparisons,observations:data};
     } finally { await browser.close(); }

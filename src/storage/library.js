@@ -3,6 +3,8 @@ import {normalizeMaxResults,validGunDetails,validFeatures,validatePracticeSettin
 import {validateSession} from './sessionValidation.js';
 import {STORES,EXAMPLES,EVENTS,SETTINGS,GUNS,GUN_SETTINGS,SESSIONS,openDb,withTransaction} from './database.js';
 export {MAX_EXAMPLES_PER_CLASS,MAX_GUNS,GUN_TYPES,normalizeMaxResults};
+
+const storageError=(code,message)=>Object.assign(new Error(message),{code});
 import { FEATURE_VERSION } from '../featureFormat.js';
 import { parseNumberInput } from '../inputLimits.js';
 import { labels } from '../classifier.js';
@@ -11,13 +13,15 @@ import { getDrill, normalizeCustomDrill } from '../drills.js';
 import { recoverSessionRecord } from '../drillSession.js';
 import { recoverPracticeRecord } from '../practiceSession.js';
 import { normalizeCalibration, compatibleCalibration, CALIBRATION_KINDS } from '../calibration.js';
+import { normalizeMeasurementSystem } from '../measurementUnits.js';
+import { normalizeLocale } from '../locales.js';
 
 /** Recheck ownership inside the write so library replacement cannot race it. */
 export function withOwnedTransaction(owner, storeName, action) {
   return withTransaction([GUNS, ...(Array.isArray(storeName) ? storeName : [storeName])], 'readwrite', (tx, context) => {
     const request = tx.objectStore(GUNS).get(owner);
     request.onsuccess = () => {
-      if (!request.result) { context.fail(new Error('Gun profile no longer exists. Retry with the current library.')); return; }
+      if (!request.result) { context.fail(storageError('GUN_MISSING','Gun profile no longer exists. Retry with the current library.')); return; }
       try { action(tx, context); }
       catch (error) { context.fail(error); }
     };
@@ -55,7 +59,7 @@ export async function getLibraryOverview() {
     const result = {}; context.result = result;
     const guns = tx.objectStore(GUNS).getAll();
     guns.onsuccess = () => { result.guns = guns.result; };
-    for (const key of [ACTIVE_GUN, 'appearance', 'vibrationFeedback', 'measurementSystem']) {
+    for (const key of [ACTIVE_GUN, 'appearance', 'vibrationFeedback', 'measurementSystem','language']) {
       const request = tx.objectStore(SETTINGS).get(key);
       request.onsuccess = () => { result[key] = request.result?.value; };
     }
@@ -63,7 +67,7 @@ export async function getLibraryOverview() {
   const guns = orderGuns(rows.guns);
   return { guns, activeGun: rows[ACTIVE_GUN] ? guns.find(gun => gun.id === rows[ACTIVE_GUN]) ?? null : null,
     devicePreferences: { appearance: rows.appearance ?? 'dark', vibrationFeedback: rows.vibrationFeedback ?? false,
-      measurementSystem: rows.measurementSystem === 'imperial' ? 'imperial' : 'metric' } };
+      measurementSystem: normalizeMeasurementSystem(rows.measurementSystem),language:normalizeLocale(rows.language) } };
 }
 
 export async function getActiveGun() {
@@ -81,7 +85,7 @@ export async function createGun({ name, type } = {}, { maxGuns = MAX_GUNS } = {}
     request.onsuccess = () => {
       if (request.result >= maxGuns) {
         const limit = ['one gun', 'two guns', 'three guns', 'four guns'][maxGuns - 1];
-        context.fail(new Error(maxGuns === MAX_GUNS ? 'Maximum five guns saved. Select an existing gun.' : `This version allows creating ${limit}. Existing saved guns remain available.`)); return;
+        context.fail(storageError('GUN_LIMIT',maxGuns === MAX_GUNS ? 'Maximum five guns saved. Select an existing gun.' : `This version allows creating ${limit}. Existing saved guns remain available.`)); return;
       }
       store.put(row);
       tx.objectStore(SETTINGS).put({ key: ACTIVE_GUN, value: row.id });
@@ -96,7 +100,7 @@ export async function updateGun(id, { name, type } = {}) {
     const store = tx.objectStore(GUNS);
     const request = store.get(id);
     request.onsuccess = () => {
-      if (!request.result) { context.fail(new Error('Gun profile not found.')); return; }
+      if (!request.result) { context.fail(storageError('GUN_MISSING','Gun profile not found.')); return; }
       try {
         const details = validGunDetails(name ?? request.result.name, type ?? request.result.type);
         const row = { ...request.result, ...details, needsDetails: false };
@@ -114,7 +118,7 @@ export async function deleteGun(id) {
     const store = tx.objectStore(GUNS);
     const request = store.getAll();
     request.onsuccess = () => {
-      if (!request.result.some(gun => gun.id === id)) { context.fail(new Error('Gun profile not found.')); return; }
+      if (!request.result.some(gun => gun.id === id)) { context.fail(storageError('GUN_MISSING','Gun profile not found.')); return; }
       const remaining = request.result.filter(gun => gun.id !== id)
         .sort((a, b) => a.createdAt - b.createdAt || a.id.localeCompare(b.id));
       const settings = tx.objectStore(SETTINGS);
@@ -145,7 +149,7 @@ export async function setActiveGun(id) {
   return withTransaction([GUNS, SETTINGS], 'readwrite', (tx, context) => {
     const request = tx.objectStore(GUNS).get(id);
     request.onsuccess = () => {
-      if (!request.result) { context.fail(new Error('Gun profile not found.')); return; }
+      if (!request.result) { context.fail(storageError('GUN_MISSING','Gun profile not found.')); return; }
       tx.objectStore(SETTINGS).put({ key: ACTIVE_GUN, value: id });
       context.result = request.result;
     };
@@ -155,10 +159,10 @@ export async function setActiveGun(id) {
 export async function resolveGunId(gunId, required = false) {
   const id = gunId === undefined ? (await getActiveGun())?.id : gunId;
   if (id == null) {
-    if (required) throw new Error('Select or add a gun before saving its data.');
+    if (required) throw storageError('GUN_REQUIRED','Select or add a gun before saving its data.');
     return null;
   }
-  if (typeof id !== 'string' || !id || !await getRow(GUNS, id)) throw new Error('Gun profile not found.');
+  if (typeof id !== 'string' || !id || !await getRow(GUNS, id)) throw storageError('GUN_MISSING','Gun profile not found.');
   return id;
 }
 
@@ -184,7 +188,7 @@ export async function addExample(label, features, gunId, {spectralFeatures} = {}
     const request = store.index('gunId').getAll(owner);
     request.onsuccess = () => {
       if (request.result.filter(e => currentExample(e) && e.label === label).length >= MAX_EXAMPLES_PER_CLASS) {
-        context.fail(new Error(`Maximum ${MAX_EXAMPLES_PER_CLASS} examples per sound reached.`)); return;
+        context.fail(storageError('SAMPLE_LIMIT',`Maximum ${MAX_EXAMPLES_PER_CLASS} examples per sound reached.`)); return;
       }
       store.put(row);
       context.result = row;
@@ -280,7 +284,7 @@ export async function verifyEvent(id, actualLabel, gunId) {
     const store = tx.objectStore(EVENTS);
     const request = store.get(id);
     request.onsuccess = () => {
-      if (!request.result || request.result.gunId !== owner) { context.fail(new Error('Recognition event not found for this gun.')); return; }
+      if (!request.result || request.result.gunId !== owner) { context.fail(storageError('EVENT_MISSING','Recognition event not found for this gun.')); return; }
       const row = { ...request.result };
       if (actualLabel === null) delete row.actualLabel;
       else row.actualLabel = actualLabel;
@@ -296,6 +300,12 @@ export async function getEvents(gunId) {
 
 export async function clearEvents(gunId) {
   await clearOwnedRows(EVENTS, gunId);
+}
+
+export async function deleteEvent(id,gunId){
+ if(typeof id!=='string'||!id)throw new TypeError('Invalid recognition event ID.');
+ const owner=await resolveGunId(gunId,true);
+ return withOwnedTransaction(owner,EVENTS,(tx,context)=>{const store=tx.objectStore(EVENTS),request=store.get(id);request.onsuccess=()=>{if(!request.result||request.result.gunId!==owner){context.fail(storageError('EVENT_MISSING','Recognition event not found for this gun.'));return;}store.delete(id);};});
 }
 
 export async function trimEvents(maxResults, gunId) {
@@ -353,7 +363,7 @@ export async function addCalibrationExample(kind, features, gunId, {spectralFeat
     request.onsuccess = () => {
       try {
         const previous = normalizeCalibration(request.result?.value ?? []);
-        if (previous.filter(item => item.kind === kind).length >= MAX_EXAMPLES_PER_CLASS) throw new Error(`Maximum ${MAX_EXAMPLES_PER_CLASS} calibration examples per category reached.`);
+        if (previous.filter(item => item.kind === kind).length >= MAX_EXAMPLES_PER_CLASS) throw storageError('CALIBRATION_LIMIT',`Maximum ${MAX_EXAMPLES_PER_CLASS} calibration examples per category reached.`);
         const rows = normalizeCalibration([...previous, row]);
         store.put({ gunId: owner, key: 'calibrationExamples', value: rows }); context.result = row;
       } catch (error) { context.fail(error); }
@@ -410,6 +420,12 @@ export async function clearSessions(gunId) {
   await clearOwnedRows(SESSIONS, gunId);
 }
 
+export async function deleteSession(id,gunId){
+ if(typeof id!=='string'||!id)throw new TypeError('Invalid saved session ID.');
+ const owner=await resolveGunId(gunId,true);
+ return withOwnedTransaction(owner,SESSIONS,(tx,context)=>{const store=tx.objectStore(SESSIONS),request=store.get(id);request.onsuccess=()=>{if(!request.result||request.result.gunId!==owner){context.fail(storageError('SESSION_MISSING','Saved session not found for this gun.'));return;}store.delete(id);};});
+}
+
 export async function getSession(id, gunId) {
   if (typeof id !== 'string' || !id) throw new TypeError('Invalid saved session ID.');
   const owner = await resolveGunId(gunId);
@@ -428,15 +444,15 @@ export async function saveSession(record, gunId) {
     request.onsuccess = () => {
       const previous = request.result;
       if (previous) {
-        if (previous.gunId !== owner) { context.fail(new Error('Saved session belongs to another gun.')); return; }
+        if (previous.gunId !== owner) { context.fail(storageError('SESSION_DATA_CONFLICT','Saved session belongs to another gun.')); return; }
         const immutable = ['kind', 'practiceMode', 'gunName', 'gunType', 'drillId', 'drillTitle', 'drillSteps', 'config', 'startedAt'];
         if (immutable.some(key => JSON.stringify(previous[key]) !== JSON.stringify(row[key]))) {
-          context.fail(new Error('A saved session snapshot cannot be changed.')); return;
+          context.fail(storageError('SESSION_DATA_CONFLICT','A saved session snapshot cannot be changed.')); return;
         }
         if (row.revision <= previous.revision) { context.result = previous; return; }
         if (TERMINAL_SESSION_STATUSES.includes(previous.status) || row.completed < previous.completed ||
             previous.repetitions.some((attempt, index) => JSON.stringify(attempt) !== JSON.stringify(row.repetitions[index]))) {
-          context.fail(new Error('Saved session results cannot be rewritten or reopened.')); return;
+          context.fail(storageError('SESSION_DATA_CONFLICT','Saved session results cannot be rewritten or reopened.')); return;
         }
       }
       store.put(row);

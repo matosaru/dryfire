@@ -167,10 +167,10 @@ jobs:
         with:
           node-version: '22'
           cache: npm
-      - name: Choose the accepted SEO remediation performance baseline
+      - name: Choose the accepted localization release performance baseline
         id: baseline
         run: |
-          node --input-type=module -e "import { readBuildProfile, resolveBuildEdition } from './tools/build-profile.mjs'; resolveBuildEdition({ defaultEdition: readBuildProfile(), explicit: process.env.APP_EDITION }); console.log('source=799b8be7a43166fa276c2311edf2f55805c2cf9b');" >> "$GITHUB_OUTPUT"
+          node --input-type=module -e "import { readFileSync } from 'node:fs'; import { readBuildProfile, resolveBuildEdition } from './tools/build-profile.mjs'; resolveBuildEdition({ defaultEdition: readBuildProfile(), explicit: process.env.APP_EDITION }); const source=JSON.parse(readFileSync('docs/architecture/performance-baseline.json','utf8')).applicationRevision; if(!/^[0-9a-f]{40}$/.test(source)) throw new Error('Invalid accepted performance baseline revision.'); console.log('source='+source);" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
         with:
           ref: ${{ steps.baseline.outputs.source }}

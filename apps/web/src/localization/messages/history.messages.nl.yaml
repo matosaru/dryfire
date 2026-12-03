@@ -1,0 +1,100 @@
+page:
+  title: Geschiedenis
+  eyebrow: 04 / LOKALE GEGEVENS
+gunContext:
+  prefix: "Opgeslagen resultaten voor "
+  suffix: .
+sessions:
+  title: Oefensessies
+  description: Open een sessie om deze te bekijken of verwijder één opgeslagen sessie. Alle sessies wissen verwijdert de oefen- en volgorderesultaten en voortgangsstatistieken van dit wapen; aangeleerde geluiden en herkenningsgeschiedenis blijven bewaard.
+  clear: Opgeslagen sessies wissen
+  noSessions: Er zijn nog geen opgeslagen oefensessies voor dit wapen.
+  shots: "{{count}} schoten · {{attempts}} pogingen"
+  repetitions: "{{completed}}/{{total}} herhalingen"
+  sessionConfirmation: Verwijderen van sessie {{title}} bevestigen
+  sessionDelete: Sessie {{title}} verwijderen
+  sessionConfirmDelete: Verwijderen van sessie {{title}} bevestigen
+  sessionCancelDelete: Verwijderen van sessie {{title}} annuleren
+  deleteSavedQuestion: Deze opgeslagen sessie verwijderen?
+  deleteRecognitionQuestion: Dit herkenningsresultaat verwijderen?
+recognition:
+  title: Recente herkenningsresultaten
+  limitLabel: Laatste N herkenningsresultaten bewaren
+  description: Met N beperk je de recente herkenningsgeschiedenis; aangeleerde geluiden en opgeslagen oefensessies blijven behouden. Label elk resultaat om herkenning met je eigen geluiden te beoordelen.
+  clear: Herkenningsgeschiedenis wissen
+  noEvents: Er zijn nog geen herkenningsgebeurtenissen.
+  actual: "Werkelijk:"
+  actualSound: Werkelijk geluid voor {{date}}
+  resultConfirmation: Verwijderen van herkenningsresultaat van {{date}} bevestigen
+  resultDelete: Herkenningsresultaat van {{date}} verwijderen
+  resultConfirmDelete: Verwijderen van herkenningsresultaat van {{date}} bevestigen
+  resultCancelDelete: Verwijderen van herkenningsresultaat van {{date}} annuleren
+  notVerified: Niet gecontroleerd
+  otherNoise: Ander geluid / achtergrondgeluid
+  sequenceRecognized: "{{title}} · Reeks herkend ✓"
+  outOfOrder: "{{title}} · Verkeerde volgorde"
+  unknownSequenceSound: "{{title}} · Onbekend geluid"
+  stepDetected: "{{title}} · Stap herkend"
+actions:
+  delete: Verwijderen
+  cancel: Annuleren
+  statusCompleted: voltooid
+  statusInterrupted: onderbroken
+  statusAbandoned: afgebroken
+evaluation:
+  title: Bewaarde herkenningscontroles · alleen geverifieerde gebeurtenissen
+  verified: Geverifieerd
+  accuracy: Nauwkeurigheid
+  falsePositive: Valse positieven bij andere geluiden
+  caption: Werkelijk geluid per voorspeld label (aantallen)
+  actualPredicted: Werkelijk ↓ / Voorspeld →
+  verifyPrompt: Verifieer hieronder minstens één gebeurtenis om de verwarringsmatrix te zien.
+  disclosure: Nieuwe onbekende detecties worden niet opgeslagen. Deze controles bevatten alleen handmatig geverifieerde bewaarde gebeurtenissen; gemiste geluiden of een algemeen percentage valse meldingen kunnen hiermee niet worden gemeten.
+progress:
+  title: Oefenvoortgang
+  compareLabel: Oefening / instellingen vergelijken
+  compareAriaLabel: Vergelijkbare oefening en instellingen
+  rangeLabel: Periode
+  rangeAll: Alle opgeslagen sessies
+  range7: Afgelopen 7 dagen
+  range30: Afgelopen 30 dagen
+  trendDisclosure: Trends tonen herkende tijdmetingen. Vergelijk vergelijkbare microfoonposities en omstandigheden; snellere tijden meten geen richten of beweging.
+  empty: Voltooi oefensessies om hier je tijden en voortgang te bekijken.
+  noSamples: Geen voltooide tijdmetingen in deze periode. Kies een groter bereik of voltooi nog een sessie.
+  sessions: Sessies
+  hitRate: Trefferpercentage
+  hitsMisses: Treffers / missers
+  medianHitTime: Mediane trefferduur
+  medianTiming: Mediane tijd
+  meanTiming: Gemiddelde tijd
+  timingVariation: Tijdsvariatie
+  moreSessions: Meer sessies nodig voor vergelijking · {{count}} van 4 vergelijkbare sessies beschikbaar.
+  unchanged: Ongewijzigd
+  steadier: Regelmatiger intervallen
+  variable: Wisselvalliger intervallen
+  higherHit: Hoger trefferpercentage
+  lowerHit: Lager trefferpercentage
+  faster: Snellere herkende tijd
+  slower: Langzamere herkende tijd
+  trend: "{{direction}}{{change}} · laatste {{compared}} tegenover eerdere {{compared}} sessies."
+  percentagePoints: procentpunt
+  percent: "%"
+  metricAcross: "{{metric}} over {{count}} opgeslagen sessies; waarden staan ook in de tabel hieronder."
+  chartNote: "Eén punt per sessie, gesorteerd op datum · {{unit}}. Alleen voltooide uitkomsten; gedeeltelijke pogingen zijn uitgesloten."
+  tableSummary: Waarden en aantallen voorbeelden bekijken
+  sessionDate: Sessiedatum
+  timedSamples: Tijdmetingen
+  externalBeep: Externe pieptoon
+  appBeep: App-pieptoon
+  silentStart: Stille start
+  fixed: vast
+  random: willekeurig
+  par: par-tijd
+  seconds: seconden
+  percentUnit: procent
+  metric:
+    single: Mediane herkende tijd
+    repeated: Mediaan klikinterval
+    control: Intervalvariatie
+    par: Trefferpercentage
+    sequence: Mediane herkende tijd
