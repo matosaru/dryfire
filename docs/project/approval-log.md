@@ -1,5 +1,12 @@
 # Requirements approval log
 
+## CHG-073 — Sound-recognition capture recovery and main promotion (2026-11-15)
+
+- **Direct instruction:** The owner reported recognition stopping after several trigger recordings, Sound Check startup failure that persisted through an app restart, and no trigger detections in practice. The owner later instructed: “Finish all changes, merge with main,” and directed that every main release report its app version.
+- **Approved scope:** Prevent overlapping/pending Sound Check capture sessions, cancel and release microphone resources on stop/restart/disposal, detect microphone interruption/disconnection/mute/input loss, preserve existing classifier and saved profiles, add regression coverage, release as one versioned `b` candidate, and promote via a checked PR to `main`.
+- **Limits:** No classifier promotion, accuracy claim, raw-audio persistence/upload, schema change, or unobserved Cloudflare deployment.
+- **Status:** The 0.8.12 release reached `main` in PR #54; current follow-on fixes and localization are included in the 0.8.13 `b` candidate. Promotion of that candidate is tracked in [implementation history](implementation-history.md).
+
 ## CHG-070 — English, German and Dutch localization
 
 - Date: 2026-11-17.

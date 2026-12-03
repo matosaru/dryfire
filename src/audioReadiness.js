@@ -68,24 +68,37 @@ export function describeAmbientReadiness(result) {
 
 /** Detects lost microphone input during an active, ready capture session. */
 export function monitorAudioCapture(context,stream,isReady,lastInputAt,onError,stop){
- let stopped=false,reported=false;
- const report=(code,message)=>{if(!stopped&&!reported){reported=true;void stop();onError(Object.assign(new Error(message),{code}));}};
- const onStateChange=()=>{
+ let stopped=false,reported=false,timer;
+ const tracks=stream.getAudioTracks();
+ let onStateChange,onended,onmute;
+ const cleanup=()=>{
+  if(stopped)return;
+  stopped=true;
+  clearInterval(timer);
+  context.removeEventListener?.('statechange',onStateChange);
+  for(const track of tracks){
+   if(track.onended===onended)track.onended=null;
+   if(track.onmute===onmute)track.onmute=null;
+  }
+ };
+ const report=(code,message)=>{
+  if(stopped||reported)return;
+  reported=true;
+  void stop();
+  onError(Object.assign(new Error(message),{code}));
+ };
+ onStateChange=()=>{
+  if(context.state==='closed'){cleanup();return;}
   if(isReady()&&context.state!=='running')report('MICROPHONE_INTERRUPTED','Microphone audio was interrupted. Restart the sound check or practice to reconnect.');
  };
  context.addEventListener?.('statechange',onStateChange);
- const handlers=stream.getAudioTracks().map(track=>{
-  const onended=()=>report('MICROPHONE_DISCONNECTED','Microphone disconnected. Restart the sound check or practice to reconnect.');
-  const onmute=()=>report('MICROPHONE_MUTED','Microphone input was muted. Check microphone access, then restart the sound check or practice.');
-  track.onended=onended;track.onmute=onmute;
-  return{track,onended,onmute};
- });
- const timer=setInterval(()=>{
+ onended=()=>report('MICROPHONE_DISCONNECTED','Microphone disconnected. Restart the sound check or practice to reconnect.');
+ onmute=()=>report('MICROPHONE_MUTED','Microphone input was muted. Check microphone access, then restart the sound check or practice.');
+ tracks.forEach(track=>{track.onended=onended;track.onmute=onmute;});
+ timer=setInterval(()=>{
+  if(context.state==='closed'){cleanup();return;}
   if(isReady()&&Date.now()-lastInputAt()>2500)report('MICROPHONE_INPUT_STOPPED','Microphone input stopped arriving. Restart the sound check or practice to reconnect.');
  },1000);
- return{stop(){
-  if(stopped)return;stopped=true;clearInterval(timer);context.removeEventListener?.('statechange',onStateChange);
-  for(const{track,onended,onmute}of handlers){if(track.onended===onended)track.onended=null;if(track.onmute===onmute)track.onmute=null;}
- }};
+ return{stop:cleanup};
 }
 

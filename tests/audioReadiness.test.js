@@ -68,3 +68,15 @@ test('capture timeout reports a stable code when microphone frames stop arriving
     jest.useRealTimers();
   }
 });
+
+test('closed audio contexts release capture monitor handlers without reporting a capture failure',()=>{
+ const listeners=new Map();
+ const context={state:'running',addEventListener:jest.fn((name,handler)=>listeners.set(name,handler)),removeEventListener:jest.fn(name=>listeners.delete(name))};
+ const track={onended:null,onmute:null};
+ const stop=jest.fn(),onError=jest.fn();
+ monitorAudioCapture(context,{getAudioTracks:()=>[track]},()=>true,()=>Date.now(),onError,stop);
+ context.state='closed';listeners.get('statechange')();
+ expect(context.removeEventListener).toHaveBeenCalledWith('statechange',expect.any(Function));
+ expect(track.onended).toBeNull();expect(track.onmute).toBeNull();
+ expect(stop).not.toHaveBeenCalled();expect(onError).not.toHaveBeenCalled();
+});
