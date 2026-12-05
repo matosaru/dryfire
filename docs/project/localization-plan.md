@@ -1,7 +1,21 @@
 # Application localization refactor plan — CHG-070
 
-**Status:** Localization fixes are complete on feature branch `localisation`, pending final artifact verification and push. This pass fixed locale-dependent SSR sentinels, path-authoritative language selection, retained Settings/Practice/Sequence refresh, guide examples, a fragile public stylesheet selection, and first-render edition visibility on Drills. It also corrected an offline asset test to select JavaScript bundles. Jest passes **1,336 tests**, all focused checks pass, and the full pinned Chromium suite passes **112 / 117** (5 skipped). Docs, lint, catalog, type, architecture and smoke checks pass. Exact live-build identity from the owner's cropped screenshot remains unverified. `b` and `main` are unchanged; version remains **0.8.0**; no release is prepared.
+**Status:** LOC-10 implementation is on `b` at version **0.8.14**. The first versioned CI run found a public WebKit p95 navigation regression and the expected About-page version screenshot change. Startup now reads the saved locale and library concurrently; the About screenshot baseline is updated and reviewed. Revalidation is pending; `main` is unchanged.
 **Scope requested:** English remains the default; add English, German and Dutch; put user-facing copy in page-and-language YAML files plus one shared common-message file; support parameterized messages; allow language selection in Settings; preserve correct SEO; require tests to pass. Visual tests are required for the English release only.
+
+## Follow-up ticket — LOC-10 Returning locale at site root (2026-12-05)
+
+**Request:** persist the Settings language across browser restarts; when `/` is opened, route to the saved `/de/` or `/nl/`; store a return to English; replace unsupported saved values with English. The English canonical URL and explicit locale path behavior remain intact.
+
+| Work item | Estimate before implementation | Result |
+| --- | ---: | --- |
+| L10 Verify Settings writes supported choices, including English | 0.8 h (0.6–1.0 h) | Existing persistence confirmed; English-switch regression added |
+| L20 Resolve saved locale on `/`, preserving explicit locale paths | 1.0 h (0.8–1.3 h) | Implemented and covered |
+| L30 Regression coverage for defaults, stored choices, invalid values and URL precedence | 1.1 h (0.8–1.4 h) | Implemented; focused and full suites pass |
+| L40 Update requirements/history, verify and publish to `b` | 0.8 h (0.6–1.0 h) | First candidate CI passed as run 47506242795. Versioned CI 47507461304 exposed a WebKit p95 navigation regression and a version-related public screenshot difference; startup was parallelized and the About screenshot baseline updated. Final CI and merge are pending |
+| **Total** | **3.7 h (2.8–4.7 h)** | **Implementation complete; release validation in progress**; original estimate was high because the Settings persistence path already existed |
+
+Release/version bump remains part of the accepted feature release workflow, after acceptance on `b`; this implementation does not change `main`.
 
 ## Final acceptance status (2026-11-21)
 
@@ -112,7 +126,7 @@ Validation: Jest **196 suites / 1,336 tests**, typecheck, `localization:complete
 
 ## URL structure proposal
 
-Use the current English URLs unchanged and add a locale prefix for German and Dutch. Keep slugs stable and untranslated so links remain recognizable and route identity does not depend on translation wording. The path locale is authoritative: a direct `/de/...` URL renders German and updates the saved language preference to German; `/nl/...` does the same for Dutch; an unprefixed existing URL means English and sets English. Changing the Settings language navigates to the equivalent route in the selected locale, then persists that choice. Existing English bookmarks continue to open English.
+Use the current English URLs unchanged and add a locale prefix for German and Dutch. Keep slugs stable and untranslated so links remain recognizable and route identity does not depend on translation wording. The path locale is authoritative: a direct `/de/...` URL renders German and updates the saved language preference to German; `/nl/...` does the same for Dutch. Other unprefixed existing URLs mean English and set English. Exception: opening the unprefixed root `/` honors a saved German or Dutch preference and redirects to `/de/` or `/nl/`; missing/invalid saved values resolve to English, and invalid values are replaced with `en`. Choosing English in Settings stores `en`. Changing the Settings language navigates to the equivalent route in the selected locale, then persists that choice. Existing English bookmarks continue to open English except the personalized root behavior above.
 
 | Page | English (existing) | German | Dutch |
 | --- | --- | --- | --- |

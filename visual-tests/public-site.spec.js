@@ -39,7 +39,9 @@ test('changing Settings language preserves local gun/history data and the matchi
  await expect(page.locator('#history-title')).toHaveText('Verlauf');await expect(page.locator('#historyList .history-item')).toHaveCount(expectedEvents);
  await page.reload();await expect(page.locator('html')).toHaveAttribute('lang','de');await expect(page.locator('#history-title')).toHaveText('Verlauf');
  await expect(page.locator('#activeGunName')).toHaveText('QA Handgun');
- await page.goto('/');await expect(page.locator('html')).toHaveAttribute('lang','en');await page.locator('#settingsShortcut').click();await expect(page.locator('#settings-title')).toHaveText('Settings');await expect(page.locator('#language')).toHaveValue('en');
+ await page.goto('/');await expect(page).toHaveURL(/\/de\/$/);await expect(page.locator('html')).toHaveAttribute('lang','de');
+ await page.locator('#settingsShortcut').click();await expect(page.locator('#settings-title')).toHaveText('Einstellungen');await expect(page.locator('#language')).toHaveValue('de');await page.locator('#language').selectOption('en');await expect(page).toHaveURL(/\/settings\/$/);await expect(page.locator('html')).toHaveAttribute('lang','en');
+ await page.goto('/');await expect(page).toHaveURL(/\/$/);await expect(page.locator('html')).toHaveAttribute('lang','en');
  await page.goto('/nl/settings/');await expect(page.locator('html')).toHaveAttribute('lang','nl');await expect(page.locator('#settings-title')).toHaveText('Instellingen');await expect(page.locator('#language')).toHaveValue('nl');
 });
 test('cold localized Settings routes refresh the full shell and dynamic summaries',async({page})=>{
@@ -59,13 +61,17 @@ test('cold localized Settings routes refresh the full shell and dynamic summarie
   await expect(page.locator('#soundResetSummary')).not.toContainText(/learned samples|calibration samples/i);
  }
 });
-test('initial app language follows each URL prefix and unprefixed routes default to English',async({page})=>{
+test('locale paths are authoritative and the root honors saved language',async({page})=>{
  await restore(page);await expect(page.locator('#activeGunName')).toHaveText('QA Handgun');
  await page.locator('#settingsShortcut').click();await page.locator('#language').selectOption('de');await expect(page.locator('html')).toHaveAttribute('lang','de');
  for(const [path,locale,titleId,title]of [['/nl/learn/','nl','learn-title','Geluiden leren'],['/de/drills/','de','drills-title','Übungen'],['/nl/history/','nl','history-title','Geschiedenis']]){
   await page.goto(path);await expect(page.locator('html')).toHaveAttribute('lang',locale);await expect(page.locator('#'+titleId)).toHaveText(title);
  }
- await page.goto('/');await expect(page.locator('html')).toHaveAttribute('lang','en');await page.locator('#settingsShortcut').click();await expect(page.locator('#language')).toHaveValue('en');
+ await page.goto('/');await expect(page).toHaveURL(/\/de\/$/);await expect(page.locator('html')).toHaveAttribute('lang','de');
+ await page.locator('#settingsShortcut').click();await expect(page.locator('#language')).toHaveValue('de');await page.locator('#language').selectOption('nl');await expect(page).toHaveURL(/\/nl\/settings\/$/);await expect(page.locator('html')).toHaveAttribute('lang','nl');
+ await page.goto('/');await expect(page).toHaveURL(/\/nl\/$/);await expect(page.locator('html')).toHaveAttribute('lang','nl');
+ await page.locator('#settingsShortcut').click();await expect(page.locator('#language')).toHaveValue('nl');await page.locator('#language').selectOption('en');await expect(page).toHaveURL(/\/settings\/$/);await expect(page.locator('html')).toHaveAttribute('lang','en');
+ await page.goto('/');await expect(page).toHaveURL(/\/$/);await expect(page.locator('html')).toHaveAttribute('lang','en');await page.goto('/drills/');await expect(page.locator('html')).toHaveAttribute('lang','en');
 });
 test('changing locale refreshes Settings, retained Practice setup and Sequence setup copy',async({page})=>{
  await restore(page);await expect(page.locator('#activeGunName')).toHaveText('QA Handgun');await page.locator('#settingsShortcut').click();await expect(page).toHaveURL(/\/settings\/$/);await expect(page.locator('#language')).toBeVisible();await page.locator('#language').selectOption('de');await expect(page).toHaveURL(/\/de\/settings\/$/);

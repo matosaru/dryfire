@@ -6,6 +6,7 @@
 - **Approved scope:** Prevent overlapping/pending Sound Check capture sessions, cancel and release microphone resources on stop/restart/disposal, detect microphone interruption/disconnection/mute/input loss, preserve existing classifier and saved profiles, add regression coverage, release as one versioned `b` candidate, and promote via a checked PR to `main`.
 - **Limits:** No classifier promotion, accuracy claim, raw-audio persistence/upload, schema change, or unobserved Cloudflare deployment.
 - **Status:** The 0.8.12 release reached `main` in PR #54; current follow-on fixes and localization are included in the 0.8.13 `b` candidate. Promotion of that candidate is tracked in [implementation history](implementation-history.md).
+- **2026-12-05 release candidate:** Locale persistence is version **0.8.14** on `b`. Candidate CI passed run 47506242795, but versioned run 47507461304 exposed a WebKit p95 slowdown and an expected About-page version screenshot update. Startup was changed to load locale and library concurrently; revalidation is pending. `main` remains unchanged.
 
 ## CHG-070 — English, German and Dutch localization
 
@@ -742,3 +743,9 @@ Owner requests: **“additional possibility to clear history items one by one. C
 ## CHG-069 — One mobile Chromium visual per page type (2026-11-07)
 
 Owner requests decreasing visual tests to **“a count of different page types. One visual test per page. Mobile screen size, one browser.”** Queue an audited reduction to one canonical 390 px Chromium screenshot for each distinct navigable page type. Remove duplicate theme, edition, engine and transient-state approved PNGs only after mapping them to retained page owners. Preserve semantic unit/integration/browser checks for behavior, themes, editions, responsive states, accessibility and WebKit-specific behavior; screenshot reduction is not permission to reduce functional coverage or accept unreviewed visual changes.
+
+## CHG-071 — Persist selected language at the root URL (2026-12-05)
+
+Owner requests that the selected language survive browser restarts and that returning visitors opening the unprefixed site root are sent to the saved supported locale (`/de/` or `/nl/`). Selecting English in Settings must persist `en`. Unsupported or unavailable stored locales are replaced with English. Explicit `/de/` and `/nl/` paths remain authoritative, and other unprefixed routes retain their English behavior. This is a client-side preference redirect based on the existing device-local setting; it does not change canonical URLs, crawl routing, or stored application data.
+
+CHG-071 release validation update (2026-12-05): GitHub run 47504011436 passed its validation job but correctly rejected two browser assertions that still expected a German preference to reset at `/`. The tests now verify saved-locale root navigation and explicit English selection. The same run found the new startup logic 427 raw / 155 gzip bytes above the prior public critical-JS cap. Following the owner's earlier instruction to update the performance check for added code, the per-edition payload ceilings were remeasured with 0.5% headroom; runtime timing baselines and slowdown gates remain unchanged. The rerun on `b` is required before promotion.
