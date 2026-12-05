@@ -1,20 +1,20 @@
 {
   "version": 1,
-  "measuredOn": "2026-11-30",
+  "measuredOn": "2026-12-05",
   "applicationRevision": "b1f4593b0e8795113c717a3bad4d3a4eb0de7e2e",
-  "note": "Accepted performance reference for localization release 0.8.13. Runtime timing is measured against the complete localized release b1f4593b0e8795113c717a3bad4d3a4eb0de7e2e; future changes retain the existing slowdown criteria. Artifact payload caps continue to use source revision fec36032c5fba0deb27bb93275421c84869d0ae3 with about 1% headroom. The separate measured startup-JavaScript caps allow about 0.5% headroom over the 087c7c3 localized build; runtime timing thresholds and reference remain unchanged.",
+  "note": "Accepted runtime timing reference remains the complete localization release 0.8.13 at b1f4593b0e8795113c717a3bad4d3a4eb0de7e2e. Timing samples, runtime slowdown criteria and thresholds are unchanged. Critical JavaScript payload ceilings were remeasured for the saved-locale root redirect (LOC-10) on source revision 63aa4d02f3abee22a402fb3038290d9e193f3ec8 and include 0.5% headroom for each edition. No runtime timing limits were relaxed.",
   "editions": {
     "public": {
       "version": 1,
       "edition": "public",
-      "sourceRevision": "fec36032c5fba0deb27bb93275421c84869d0ae3",
+      "sourceRevision": "63aa4d02f3abee22a402fb3038290d9e193f3ec8",
       "critical": {
         "js": {
-          "raw": 166648,
-          "gzip": 51882,
+          "raw": 167667,
+          "gzip": 52159,
           "files": [
             "/assets/drills-BZ0odwIT.js",
-            "/assets/index-BfV7IjF0.js",
+            "/assets/index-CG3hZY4B.js",
             "/assets/preload-helper-BLdHbfdN.js"
           ]
         },
@@ -163,14 +163,14 @@
     "preview": {
       "version": 1,
       "edition": "preview",
-      "sourceRevision": "fec36032c5fba0deb27bb93275421c84869d0ae3",
+      "sourceRevision": "63aa4d02f3abee22a402fb3038290d9e193f3ec8",
       "critical": {
         "js": {
-          "raw": 167951,
-          "gzip": 52288,
+          "raw": 168964,
+          "gzip": 52585,
           "files": [
             "/assets/drills-BZ0odwIT.js",
-            "/assets/index-BeCyXqNo.js",
+            "/assets/index-TmRUnRW7.js",
             "/assets/preload-helper-BLdHbfdN.js"
           ]
         },

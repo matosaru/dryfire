@@ -12,7 +12,7 @@
 | L10 Verify Settings writes supported choices, including English | 0.8 h (0.6–1.0 h) | Existing persistence confirmed; English-switch regression added |
 | L20 Resolve saved locale on `/`, preserving explicit locale paths | 1.0 h (0.8–1.3 h) | Implemented and covered |
 | L30 Regression coverage for defaults, stored choices, invalid values and URL precedence | 1.1 h (0.8–1.4 h) | Implemented; focused and full suites pass |
-| L40 Update requirements/history, verify and publish to `b` | 0.8 h (0.6–1.0 h) | Documentation and build checks pass; branch publication pending |
+| L40 Update requirements/history, verify and publish to `b` | 0.8 h (0.6–1.0 h) | First implementation is on `b` as `ec3ac12`; its CI exposed stale English-root assertions and a payload-cap overrun. Both are corrected on the local candidate; final CI and release remain pending |
 | **Total** | **3.7 h (2.8–4.7 h)** | **Approximately 0.35 active hours so far**; original estimate was high because the Settings persistence path already existed |
 
 Release/version bump remains part of the accepted feature release workflow, after acceptance on `b`; this implementation does not change `main`.
