@@ -3,3 +3,8 @@
 .tab.active { background:#2e241c; color:#ff9b56; }
 .tab select { position:absolute;inset:0;opacity:0; }
 .tab:focus-within { outline:auto; }
+.tabs-with-language .tab { display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:4px 2px;text-align:center;line-height:1.15; }
+.tabs-with-language .nav-glyph { margin:0; }
+.tabs-with-language .tab-language { overflow:hidden; }
+.tabs-with-language .language-select { position:absolute;inset:0;width:100%;height:100%;z-index:2;opacity:0;cursor:pointer;touch-action:manipulation; }
+.tabs-with-language .language-code { pointer-events:none; }

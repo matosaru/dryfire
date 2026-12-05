@@ -4,24 +4,36 @@ export function createGunLibraryCoordinator(state,store,ui){
 let setupGunId=null,gunLibraryPage,gunSetupPage,gunLibraryToken=0;
 const {getGuns,deleteGun,setActiveGun,updateGun,createGun}=store;
 const {profileLocked,setMessage,switchView,showError,setBusy,loadActiveGun,setStatus,openEntry,renderGunControls,renderLiveButton,renderClassCards,$,document,confirm}=ui;
-function openGunSetup(gun = null) {
-  if (profileLocked()) return;
-  if (!gun && state.guns.length >= state.capabilities.gunCreationLimit) { setMessage(translate('common','runtimeMain.gunLimit')); return; }
-  setupGunId = gun?.id ?? null;
+function renderGunSetup(gun = null,preserveDraft=false) {
   const variant=gun?.needsDetails?'repair':gun?'edit':state.guns.length?'add':'first';
   const props = {name:gun?.name ?? '',type:gun?.type ?? '',variant,noticeMode:state.capabilities.gunCreationLimit>=5?'full':'limit',
     title:translate('gun-setup',gun?.needsDetails?'page.repairTitle':gun?'page.editTitle':state.guns.length?'page.addTitle':'page.firstTitle'),
     description:translate('gun-setup',gun?.needsDetails?'page.repairDescription':gun?'page.editDescription':state.guns.length?'page.addDescription':'page.firstDescription'),
     submitLabel:translate('gun-setup',gun?'actions.save':'actions.saveFirst'),cancelHidden:!state.gun || !!state.gun.needsDetails};
   if (state.pages) {
-    if(gunSetupPage)gunSetupPage.reset(props);
+    if(gunSetupPage){if(preserveDraft)gunSetupPage.update(props);else gunSetupPage.reset(props);}
     else gunSetupPage=state.pages.mountGunSetupPage(document,{...props,onSubmit:event=>{submitGun(event).catch(showError);},onCancel:()=>switchView('guns'),onRestore:()=>switchView('settings')});
   } else {
-    $('#gunForm').reset(); $('#gunName').value=props.name; $('#gunType').value=props.type;
-    document.querySelectorAll('[name="gunTypeChoice"]').forEach(input=>{input.checked=input.value===props.type;});
+    if(!preserveDraft){const form=$('#gunForm');form.reset();$('#gunName').value=props.name;$('#gunType').value=props.type;document.querySelectorAll('[name="gunTypeChoice"]').forEach(input=>{input.checked=input.value===props.type;});}
     $('#gunSetupTitle').textContent=props.title; $('#gunSetupDescription').textContent=props.description;
-    $('#saveGunBtn').textContent=props.submitLabel; $('#cancelGunSetupBtn').classList.toggle('hidden',props.cancelHidden);
+    const text=(selector,key)=>{const node=document.querySelector(selector);if(node)node.textContent=translate('gun-setup',key);};
+    const nameLabel=document.querySelector('label[for="gunName"]');
+    const labelText=nameLabel&&[...nameLabel.childNodes].find(node=>node.nodeType===document.defaultView.Node.TEXT_NODE);
+    if(labelText)labelText.textContent=translate('gun-setup','fields.name');
+    text('#gunTypeChoices legend','fields.type');
+    const choices=['Handguns','Rifles and Carbines','Shotguns'];
+    document.querySelectorAll('.gun-type-choice').forEach((choice,index)=>{choice.querySelector('span').textContent=translate('gun-setup',`fields.${choices[index]}`);const image=choice.querySelector('img');if(image)image.alt=translate('gun-setup',`fields.${['handgun','rifle','shotgun'][index]}ImageAlt`);});
+    const name=$('#gunName');name.placeholder=translate('gun-setup','fields.namePlaceholder');
+    text('#gunCapacityNotice',props.noticeMode==='full'?'notice.full':'notice.limit');
+    text('.storage-card strong','storage.title');text('.storage-card p','storage.description');
+    $('#saveGunBtn').textContent=props.submitLabel; $('#cancelGunSetupBtn').textContent=translate('gun-setup','actions.cancel');$('#cancelGunSetupBtn').classList.toggle('hidden',props.cancelHidden);text('#restoreGunBackupBtn','actions.restore');
   }
+}
+function openGunSetup(gun = null) {
+  if (profileLocked()) return;
+  if (!gun && state.guns.length >= state.capabilities.gunCreationLimit) { setMessage(translate('common','runtimeMain.gunLimit')); return; }
+  setupGunId = gun?.id ?? null;
+  renderGunSetup(gun);
   switchView('gunSetup');
   $('#gunName').focus();
 }
@@ -101,5 +113,5 @@ async function submitGun(event) {
   } catch (error) { showError(error); }
   finally { setBusy(false); setGunSaving(false); }
 }
-return{open:openGunSetup,render:renderGunLibrary,flush:flushLibraryWork,remove:deleteGunProfile,select:selectGunProfile,submit:submitGun,invalidate(){gunLibraryToken+=1;},syncLocked(){if(!gunLibraryPage)return false;gunLibraryPage.setLocked(profileLocked());return true;},setNotice(mode){const key=mode==='full'?'notice.full':'notice.limit';if(gunSetupPage)gunSetupPage.setNoticeMode(mode==='full'?'full':'limit');else $('#gunCapacityNotice').textContent=translate('gun-setup',key);}};
+return{open:openGunSetup,refreshSetup(){if(document.body.dataset.view!=='gunSetup')return;renderGunSetup(setupGunId===null?null:state.guns.find(gun=>gun.id===setupGunId)??state.gun,true);},render:renderGunLibrary,flush:flushLibraryWork,remove:deleteGunProfile,select:selectGunProfile,submit:submitGun,invalidate(){gunLibraryToken+=1;},syncLocked(){if(!gunLibraryPage)return false;gunLibraryPage.setLocked(profileLocked());return true;},setNotice(mode){const key=mode==='full'?'notice.full':'notice.limit';if(gunSetupPage)gunSetupPage.setNoticeMode(mode==='full'?'full':'limit');else $('#gunCapacityNotice').textContent=translate('gun-setup',key);}};
 }

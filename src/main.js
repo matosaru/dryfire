@@ -489,6 +489,7 @@ function renderSafetyDisclosure(){
 }
 async function refreshLocalizedViews(){
   await refreshAppShellLocale();
+  gunLibraryCoordinator.refreshSetup();
   renderGunControls();renderPreferences();renderInstallStatus();renderDeviceCheck();renderSettingsOutcome();renderSafetyDisclosure();
   renderClassCards();renderDrillCatalog();renderCustomCatalog();renderLiveButton();renderDrill();
   await Promise.all([practiceController?.refresh(),sessionController?.refresh()]);practiceGuideController?.refreshLocale();soundCheckController?.updateLocale?.();
@@ -655,7 +656,14 @@ function resolveRoute(route) {
   if(typeof preferenceState!=='undefined'&&locale!==preferenceState.language){return loadLocale(locale).then(()=>{preferenceState.language=locale;return setSetting('language',locale);}).then(async()=>{await refreshLocalizedViews();return routeFor(resolved);});}
   return routeFor(resolved);
 }
-function switchView(name) { return screenNavigation ? screenNavigation.navigate(routeFor(name)) : displayView(name); }
+function switchView(name) {
+  if ((!activeGun || activeGun.needsDetails) && !['gunSetup','guns','settings','about','contact'].includes(name) && !(name==='practiceGuide'&&practiceGuideController?.current()?.publicEntry)) {
+    openGunSetup(activeGun);
+    setMessage(translate('common','runtimeMain.setupGunToContinue'));
+    return;
+  }
+  return screenNavigation ? screenNavigation.navigate(routeFor(name)) : displayView(name);
+}
 function goBack(fallback = 'home') { return screenNavigation ? screenNavigation.back(routeFor(fallback)) : switchView(fallback); }
 function displayView(name) {
   if (busy || profileLoading || !PAGE_IDS.includes(name)) return;
@@ -664,7 +672,7 @@ function displayView(name) {
     showError(Object.assign(new Error('Practice results are not saved. Keep this review open and retry.'), {code:'PRACTICE_RESULTS_UNSAVED'}));
     return;
   }
-  if ((!activeGun || activeGun.needsDetails) && !['gunSetup','guns','settings','about','contact'].includes(name) && !(name==='practiceGuide'&&practiceGuideController?.current()?.publicEntry)) { openGunSetup(activeGun); return; }
+  if ((!activeGun || activeGun.needsDetails) && !['gunSetup','guns','settings','about','contact'].includes(name) && !(name==='practiceGuide'&&practiceGuideController?.current()?.publicEntry)) { openGunSetup(activeGun); setMessage(translate('common','runtimeMain.setupGunToContinue')); return; }
   if (name === 'recognize') { liveValue("drillSelect",''); resetDrill(); }
   const initialDisplay = document.body.dataset.view === 'loading';
   // Scroll APIs flush layout. Reset the already-painted old screen before any
@@ -1015,7 +1023,7 @@ async function init() {
     : null;
   customEditor = createCustomDrillEditor({ doc: document, getCapabilities: () => CAPABILITIES, getContext: () => ({ activeGun, customDrills }), locked: profileLocked,
     titleFor, setBusy, onSave: saveEditedCustomDrill, onMessage: setMessage, onError: showError });
-  screenNavigation = createScreenNavigation({ history: window.history, events: window, initial: routeFor('home'), resolve: resolveRoute, urlFor:appURLs?(route=>{const path=(pendingEntry&&route.view==='gunSetup'?appPathFor(pendingEntry):appPathFor(route))+location.search;return path===location.pathname+location.search?undefined:path;}):undefined,
+  screenNavigation = createScreenNavigation({ history: window.history, events: window, initial: routeFor('home'), resolve: resolveRoute, urlFor:appURLs?(route=>{const path=(pendingEntry&&route.view==='gunSetup'?appPathFor({...pendingEntry,locale:route.locale}):appPathFor(route))+location.search;return path===location.pathname+location.search?undefined:path;}):undefined,
     show: route => displayView(route.view), canLeave: () => !busy && !profileLoading && !preferenceState.pending && !practiceController?.hasUnsavedResults() && !sessionController?.hasUnsavedResults(),
     beforeLeave: async () => { practiceGuideController?.pause(); safetyGate?.cancel(); if (liveSession || livePendingStart) await stopLive();
       if (sessionController?.locked()) await sessionController.interrupt('navigation');

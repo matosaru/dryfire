@@ -49,6 +49,7 @@ runtimeAudio:
   liveWorklet: Live luisteren (AudioWorklet)
   compatibility: Live luisteren (compatibiliteitsmodus)
 runtimeMain:
+  setupGunToContinue: Voeg je wapenprofiel toe om trainingspagina's te openen. Je kunt de taal nu al wijzigen.
   navigationLocked: Rond de huidige actie af of sla de resultaten op voordat je
     dit scherm verlaat.
   sequenceUnavailable: Deze reeks is niet beschikbaar voor het geselecteerde
