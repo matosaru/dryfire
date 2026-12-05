@@ -1234,8 +1234,8 @@ async function init() {
     CAPABILITIES = previewTesting.capabilities; applyPresentation();
   }
   const recovered = [];
-  if(await redirectForStoredLanguage(await savedLanguage))return;
-  const library = await getLibraryOverview();
+  const [storedLanguage, library] = await Promise.all([savedLanguage, getLibraryOverview()]);
+  if(await redirectForStoredLanguage(storedLanguage))return;
   for (const gun of library.guns) recovered.push(...await recoverInterruptedSessions(gun.id));
   await loadActiveGun(library);
   renderSafetyDisclosure();

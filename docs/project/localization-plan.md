@@ -1,6 +1,6 @@
 # Application localization refactor plan — CHG-070
 
-**Status:** LOC-01–LOC-10 returning-language persistence is released on `b` at version **0.8.14** and merged to `main`; production deployment status is being verified.
+**Status:** LOC-10 implementation is on `b` at version **0.8.14**. The first versioned CI run found a public WebKit p95 navigation regression and the expected About-page version screenshot change. Startup now reads the saved locale and library concurrently; the About screenshot baseline is updated and reviewed. Revalidation is pending; `main` is unchanged.
 **Scope requested:** English remains the default; add English, German and Dutch; put user-facing copy in page-and-language YAML files plus one shared common-message file; support parameterized messages; allow language selection in Settings; preserve correct SEO; require tests to pass. Visual tests are required for the English release only.
 
 ## Follow-up ticket — LOC-10 Returning locale at site root (2026-12-05)
@@ -12,8 +12,8 @@
 | L10 Verify Settings writes supported choices, including English | 0.8 h (0.6–1.0 h) | Existing persistence confirmed; English-switch regression added |
 | L20 Resolve saved locale on `/`, preserving explicit locale paths | 1.0 h (0.8–1.3 h) | Implemented and covered |
 | L30 Regression coverage for defaults, stored choices, invalid values and URL precedence | 1.1 h (0.8–1.4 h) | Implemented; focused and full suites pass |
-| L40 Update requirements/history, verify and publish to `b` | 0.8 h (0.6–1.0 h) | Implemented, validated and released on `b`; GitHub Actions run 47506242795 passed all validation, screenshot and performance jobs |
-| **Total** | **3.7 h (2.8–4.7 h)** | **Done**; original estimate was high because the Settings persistence path already existed |
+| L40 Update requirements/history, verify and publish to `b` | 0.8 h (0.6–1.0 h) | First candidate CI passed as run 47506242795. Versioned CI 47507461304 exposed a WebKit p95 navigation regression and a version-related public screenshot difference; startup was parallelized and the About screenshot baseline updated. Final CI and merge are pending |
+| **Total** | **3.7 h (2.8–4.7 h)** | **Implementation complete; release validation in progress**; original estimate was high because the Settings persistence path already existed |
 
 Release/version bump remains part of the accepted feature release workflow, after acceptance on `b`; this implementation does not change `main`.
 

@@ -6,7 +6,7 @@
 - **Approved scope:** Prevent overlapping/pending Sound Check capture sessions, cancel and release microphone resources on stop/restart/disposal, detect microphone interruption/disconnection/mute/input loss, preserve existing classifier and saved profiles, add regression coverage, release as one versioned `b` candidate, and promote via a checked PR to `main`.
 - **Limits:** No classifier promotion, accuracy claim, raw-audio persistence/upload, schema change, or unobserved Cloudflare deployment.
 - **Status:** The 0.8.12 release reached `main` in PR #54; current follow-on fixes and localization are included in the 0.8.13 `b` candidate. Promotion of that candidate is tracked in [implementation history](implementation-history.md).
-- **2026-12-05 release:** Locale persistence LOC-10 version **0.8.14** promoted from `b` to `main` after GitHub run 47506242795 passed all jobs. Cloudflare deployment is being checked.
+- **2026-12-05 release candidate:** Locale persistence is version **0.8.14** on `b`. Candidate CI passed run 47506242795, but versioned run 47507461304 exposed a WebKit p95 slowdown and an expected About-page version screenshot update. Startup was changed to load locale and library concurrently; revalidation is pending. `main` remains unchanged.
 
 ## CHG-070 — English, German and Dutch localization
 
