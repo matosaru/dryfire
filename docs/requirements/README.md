@@ -9,7 +9,7 @@ This is the single current functional index. Markdown requirements define behavi
 | Specification | Authoritative scope | Current application status |
 | --- | --- | --- |
 | [Audio learning and recognition](audio-recognition-v3.md) | CHG-063 guided learning, ambient readiness, measurable decisions, louder testable cue and significance gates | Active on isolated feature branch; production behavior unchanged until evidence gates pass |
-| [Page layout](page-layout.md) | Shared header/main/footer/fixed navigation across all screens, safe-area/scroll/readiness guards | Implemented with reusable templates; current capture acceptance and CI/publication in the delivery tracker |
+| [Page layout](page-layout.md) | Shared header/main/footer/fixed navigation across all screens, safe-area/scroll/readiness guards | Implemented with reusable templates; CHG-072 adds the approved bottom language selector; current capture acceptance and CI/publication in the delivery tracker |
 | [Live Listen availability](live-listen-readiness.md) | Consistent navigation, capture readiness and visible reasons | Implemented CHG-053; all eight post-push CI jobs passed on b |
 | [Shared drill setup](drill-setup-template.md) | Sequence-style form, numeric cards and sound list reused by four trigger modes | Implemented CHG-058; all eight pre-publication CI jobs passed, deployment separate |
 | [Guide layout and accents](guide-layout.md) | Shared guide navigation, ordered sound lists, explicit catalog group colors | Implemented CHG-059; all eight pre-publication CI jobs passed, live deployment separate |

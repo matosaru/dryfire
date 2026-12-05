@@ -6,6 +6,11 @@ navigation:
   drills: Oefeningen
   liveListen: Live luisteren
   history: Geschiedenis
+  language: Taal
+  languages:
+    en: English
+    de: Deutsch
+    nl: Nederlands
 header:
   information: Informatie
   home: Startpagina — Dry Fire With Ease

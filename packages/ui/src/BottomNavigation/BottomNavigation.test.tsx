@@ -43,4 +43,18 @@ test('prerendered navigation does not require application services', async () =>
   await userEvent.setup().click(screen.getByRole('button', { name: 'Learn' }));
 });
 
-test('public navigation links use real app paths and retain selected-item semantics',()=>{const hrefs={home:'/app/',learn:'/app/learn/',drills:'/app/drills/',history:'/app/history/'};const v=render(<BottomNavigation view="practice" hrefs={hrefs}/>);expect(v.getByRole('link',{name:'Drills'})).toHaveAttribute('aria-current','page');expect(v.getByRole('link',{name:'Home'})).toHaveAttribute('href','/app/');expect(v.queryByRole('button')).toBeNull();});
+test('language selector displays the active locale, exposes translated accessible name and emits supported choices',async()=>{
+ const onLocaleChange=jest.fn(),view=render(<BottomNavigation locale="de" languageLabel="Sprache" onLocaleChange={onLocaleChange}/>);
+ const select=view.getByRole('combobox',{name:'Sprache'});
+ expect(select).toHaveValue('de');expect(view.container.querySelector('.language-code')).toHaveTextContent('DE');
+ expect([...select.querySelectorAll('option')].map(option=>option.textContent)).toEqual(['English','Deutsch','Nederlands']);
+ await userEvent.setup().selectOptions(select,'nl');expect(onLocaleChange).toHaveBeenCalledWith('nl');
+ expect(view.container.querySelectorAll('svg[aria-hidden="true"]')).toHaveLength(5);
+});
+
+test('language selector follows the shared navigation lock without being marked as a route',()=>{
+ const view=render(<BottomNavigation locale="en" disabled/>),select=view.getByRole('combobox',{name:'Language'});
+ expect(select).toBeDisabled();expect(select).not.toHaveAttribute('aria-current');
+});
+
+test('public navigation links keep the four-column layout and selected-item semantics',()=>{const hrefs={home:'/app/',learn:'/app/learn/',drills:'/app/drills/',history:'/app/history/'};const v=render(<BottomNavigation view="practice" hrefs={hrefs}/>);expect(v.container.querySelector('.tabs')).not.toHaveClass('tabs-with-language');expect(v.getByRole('link',{name:'Drills'})).toHaveAttribute('aria-current','page');expect(v.getByRole('link',{name:'Home'})).toHaveAttribute('href','/app/');expect(v.queryByRole('button')).toBeNull();});

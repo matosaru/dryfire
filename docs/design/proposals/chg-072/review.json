@@ -1,0 +1,12 @@
+{
+  "status": "reviewed implementation candidate; one representative mobile Chromium screenshot per app page type",
+  "composedCssSha256": "4f377f04cd75cc7fd3448368a18181b664f60ca805f62cedffe0751dd5035725",
+  "viewport": "390x844 CSS pixels",
+  "browser": "pinned Chromium 1.58.2",
+  "physicalDeviceEvidence": false,
+  "reviewedChanges": [
+    "CHG-072 fifth bottom-bar control is the Language selector after Home, Learn, Drills and History",
+    "Active locale appears as EN, DE or NL; the selector is accessible and device preference persistence is retained",
+    "Header, BETA badge, route destinations, screen data and metadata remain unchanged"
+  ]
+}

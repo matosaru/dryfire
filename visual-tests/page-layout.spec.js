@@ -44,7 +44,7 @@ for (const width of [320, 390, 1024]) for (const theme of ['dark', 'light']) {
       expect(header.homeRight).toBeLessThanOrEqual(header.toolbarLeft - 4);
       expect(header.badgeRight).toBeLessThanOrEqual(header.toolbarLeft - 4);
       await expect(page.locator('.tabs')).toBeInViewport();
-      await expect(page.locator('.tabs .tab')).toHaveCount(4);
+      await expect(page.locator('.tabs .tab')).toHaveCount(5);
       expect(await page.locator('.tabs').evaluate(node => getComputedStyle(node).position)).toBe('fixed');
       await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
       await expect(page.locator('.tabs')).toBeInViewport();
@@ -122,7 +122,7 @@ test('header brand returns Home from information pages before and after enhancem
   await expect(home).toHaveAttribute('aria-current','page');
  }
  await expect(page.locator('footer #aboutBtn,footer #contactBtn')).toHaveCount(0);
- await expect(page.locator('.tabs .tab')).toHaveCount(4);
+ await expect(page.locator('.tabs .tab')).toHaveCount(5);
 });
 
 test('startup avoids redundant scrolling and route scroll resets precede view mutations',async({page})=>{

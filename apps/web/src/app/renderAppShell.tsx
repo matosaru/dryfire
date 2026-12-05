@@ -15,6 +15,8 @@ export const labelsFor=(catalog:Catalog)=>{const text=(key:string,parameters:Rec
  header:{home:text('header.home'),about:text('header.about'),contact:text('header.contact'),settings:text('header.settings'),information:text('header.information'),beta:text('header.beta')},
  navigation:{home:text('navigation.home'),learn:text('navigation.learn'),drills:text('navigation.drills'),history:text('navigation.history')},
  navigationLabel:text('navigation.label'),
+ languageLabel:text('navigation.language'),
+ languageOptions:{en:text('navigation.languages.en'),de:text('navigation.languages.de'),nl:text('navigation.languages.nl')},
  footer:{privacy:text('footer.dataDisclosure'),copyright:text('footer.copyright',{year:new Date().getFullYear()})},
  safetyDialog:{title:text('shellSafety.dialogTitle'),description:text('shellSafety.dialogDescription'),limitation:text('shellSafety.dialogLimitation'),acknowledgement:text('shellSafety.acknowledgement'),confirm:text('shellSafety.confirm'),cancel:text('shellSafety.cancel')},
  safetyDisclosure:{summary:text('shellSafety.summary'),confirmed:text('shellSafety.confirmed'),required:text('shellSafety.required'),heading:text('shellSafety.heading'),instructions:text('shellSafety.instructions'),acknowledgement:text('shellSafety.disclosureAcknowledgement')},
@@ -32,7 +34,7 @@ export function renderAppShell(locale:AppLocale='en') {
     <p className="startup-message" role="status">{labels.startup}</p>
     <GunSwitcher copy={labels.gunSwitcher} />
   </>;
-  const html = renderToStaticMarkup(<LocalizationProvider value={{locale,catalog}}><AppShell labels={labels} safety={<SafetyDialog copy={labels.safetyDialog} />} context={context} footerNotice="{{footerNotice}}">{'{{pages}}'}</AppShell></LocalizationProvider>);
+  const html = renderToStaticMarkup(<LocalizationProvider value={{locale,catalog}}><AppShell locale={locale} labels={labels} safety={<SafetyDialog copy={labels.safetyDialog} />} context={context} footerNotice="{{footerNotice}}">{'{{pages}}'}</AppShell></LocalizationProvider>);
   // Omit React's automatic image hints to retain the released request graph.
   return html.replace('<link rel="preload" as="image" href="/logo.svg"/>', '')
     .replace('<link rel="preload" as="image" href="/gun-types/unknown.svg"/>', '');

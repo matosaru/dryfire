@@ -44,6 +44,14 @@ test('changing Settings language preserves local gun/history data and the matchi
  await page.goto('/');await expect(page).toHaveURL(/\/$/);await expect(page.locator('html')).toHaveAttribute('lang','en');
  await page.goto('/nl/settings/');await expect(page.locator('html')).toHaveAttribute('lang','nl');await expect(page.locator('#settings-title')).toHaveText('Instellingen');await expect(page.locator('#language')).toHaveValue('nl');
 });
+test('bottom language selector preserves the active app page and persists the selection',async({page})=>{
+ await restore(page);await expect(page.locator('#homeView')).toBeVisible();await page.goto('/history/');await expect(page.locator('#historyView')).toBeVisible();
+ await page.locator('#languageSwitcher').selectOption('de');await expect(page).toHaveURL(/\/de\/history\/$/);await expect(page.locator('#history-title')).toHaveText('Verlauf');
+ await expect(page.locator('#languageSwitcher')).toHaveValue('de');await expect(page.locator('#activeGunName')).toHaveText('QA Handgun');
+ await page.locator('#languageSwitcher').selectOption('nl');await expect(page).toHaveURL(/\/nl\/history\/$/);await expect(page.locator('#history-title')).toHaveText('Geschiedenis');
+ await page.locator('#languageSwitcher').selectOption('en');await expect(page).toHaveURL(/\/history\/$/);await expect(page.locator('#history-title')).toHaveText('History');
+ await page.locator('#settingsShortcut').click();await expect(page.locator('#language')).toHaveValue('en');
+});
 test('cold localized Settings routes refresh the full shell and dynamic summaries',async({page})=>{
  await restore(page);await expect(page.locator('#homeView')).toBeVisible();await expect(page.locator('#activeGunName')).toHaveText('QA Handgun');
  for(const locale of ['de','nl']){

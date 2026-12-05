@@ -3,6 +3,8 @@ import type {AppLocale} from '../localization/runtime.ts';
 type LocalizedShellCopy={
  header:Record<'home'|'about'|'contact'|'settings'|'information'|'beta',string>;
  navigation:Record<'home'|'learn'|'drills'|'history',string>;
+ languageLabel:string;
+ languageOptions:Record<'en'|'de'|'nl',string>;
  navigationLabel:string;
  footer:{privacy:string;copyright:string};
  gunImageAlt:string;
@@ -13,6 +15,8 @@ type Translate=(namespace:string,key:string,parameters?:Record<string,string|num
 export function localizedShellCopy(t:Translate):LocalizedShellCopy{return{
  header:Object.fromEntries(['home','about','contact','settings','information','beta'].map(key=>[key,t('common',`header.${key}`)])) as LocalizedShellCopy['header'],
  navigation:Object.fromEntries(['home','learn','drills','history'].map(key=>[key,t('common',`navigation.${key}`)])) as LocalizedShellCopy['navigation'],
+ languageLabel:t('common','navigation.language'),
+ languageOptions:{en:t('common','navigation.languages.en'),de:t('common','navigation.languages.de'),nl:t('common','navigation.languages.nl')},
  navigationLabel:t('common','navigation.label'),
  footer:{privacy:t('common','footer.dataDisclosure'),copyright:t('common','footer.copyright',{year:new Date().getFullYear()})},
  gunImageAlt:t('common','shellGun.imageAlt',{type:'{{type}}'}),
@@ -56,6 +60,8 @@ export function localizeAppShell(doc:Document,locale:AppLocale,copy:LocalizedShe
    const node=[...control.childNodes].find(child=>child.nodeType===Node.TEXT_NODE);
    if(node)node.textContent=label;
   }
+  const language=navigation.querySelector<HTMLSelectElement>('#languageSwitcher');
+  if(language){language.setAttribute('aria-label',copy.languageLabel);for(const option of [...language.options])if(option.value in copy.languageOptions)option.textContent=copy.languageOptions[option.value as 'en'|'de'|'nl'];language.value=locale;const code=navigation.querySelector<HTMLElement>('.language-code');if(code)code.textContent=locale.toUpperCase();}
  }
  const footer=doc.querySelector<HTMLElement>('footer');
  const privacy=footer&&[...footer.childNodes].find(child=>child.nodeType===Node.TEXT_NODE&&child.textContent?.trim());

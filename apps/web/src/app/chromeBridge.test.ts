@@ -21,6 +21,18 @@ test('all prerendered chrome actions work before the renderer exists, including 
   bridge.dispose(); control('#aboutBtn').click(); expect(onNavigate).toHaveBeenCalledTimes(6);
 });
 
+test('native bottom language control calls the locale action and follows the navigation lock',()=>{
+ const onLocaleChange=jest.fn(),bridge=createChromeBridge(document,jest.fn(),onLocaleChange),select=document.getElementById('languageSwitcher') as HTMLSelectElement;
+ select.value='de';select.dispatchEvent(new Event('change',{bubbles:true}));expect(onLocaleChange).toHaveBeenCalledWith('de');
+ bridge.navigationDisabled(true);expect(select).toBeDisabled();select.value='nl';select.dispatchEvent(new Event('change',{bubbles:true}));expect(onLocaleChange).toHaveBeenCalledTimes(1);
+ bridge.navigationDisabled(false);expect(select).toBeEnabled();bridge.dispose();select.value='en';select.dispatchEvent(new Event('change',{bubbles:true}));expect(onLocaleChange).toHaveBeenCalledTimes(1);
+});
+
+test('native bottom language control ignores unsupported values',()=>{
+ const onLocaleChange=jest.fn(),bridge=createChromeBridge(document,jest.fn(),onLocaleChange),select=document.getElementById('languageSwitcher') as HTMLSelectElement;
+ select.value='xx';select.dispatchEvent(new Event('change',{bubbles:true}));expect(onLocaleChange).not.toHaveBeenCalled();bridge.dispose();
+});
+
 test('native logo and wordmark return Home without hijacking modified clicks',()=>{
  const navigate=jest.fn(),bridge=createChromeBridge(document,navigate);
  const home=document.getElementById('brandHome')!;
@@ -54,11 +66,11 @@ test('native selection and live status retain all thirteen released route states
 
 test('ownership transfers once with the latest snapshot and all later writes go to that renderer', () => {
   const renderer: ChromeRenderer = {update:jest.fn(),dispose:jest.fn()};
-  const onNavigate = jest.fn(), mount = jest.fn<ChromeFactory>(()=>renderer), bridge = createChromeBridge(document,onNavigate);
+  const onNavigate = jest.fn(),onLocaleChange=jest.fn(), mount = jest.fn<ChromeFactory>(()=>renderer), bridge = createChromeBridge(document,onNavigate,onLocaleChange);
   bridge.view('practiceGuide'); bridge.status('Ready'); bridge.navigationDisabled(true);
   bridge.enhance(mount); bridge.enhance(mount);
   expect(mount).toHaveBeenCalledTimes(1);
-  expect(mount.mock.calls[0][0]).toEqual({doc:document,initial:{view:'practiceGuide',status:'Ready',navigationDisabled:true},onNavigate});
+  expect(mount.mock.calls[0][0]).toEqual({doc:document,initial:{view:'practiceGuide',status:'Ready',navigationDisabled:true},onNavigate,onLocaleChange});
   control('#aboutBtn').click(); expect(onNavigate).not.toHaveBeenCalled();
   bridge.view('settings'); bridge.status('Listening'); bridge.navigationDisabled(false);
   expect(renderer.update).toHaveBeenLastCalledWith({view:'settings',status:'Listening',navigationDisabled:false});

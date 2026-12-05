@@ -3,11 +3,11 @@ export type ChromeRenderer = {
   update(state: ChromeSnapshot): void;
   dispose(): void;
 };
-export type ChromeFactory = (options: { doc: Document; initial: ChromeSnapshot; onNavigate: (view: string) => void }) => ChromeRenderer;
+export type ChromeFactory = (options: { doc: Document; initial: ChromeSnapshot; onNavigate: (view: string) => void;onLocaleChange?:(locale:'en'|'de'|'nl')=>void }) => ChromeRenderer;
 
 /** Native controls are immediately functional without downloading React. The
  * optional renderer takes ownership atomically; no page/form node is replaced. */
-export function createChromeBridge(doc: Document, onNavigate: (view: string) => void) {
+export function createChromeBridge(doc: Document, onNavigate: (view: string) => void,onLocaleChange?:(locale:'en'|'de'|'nl')=>void) {
   const hosts = ['header.hero', '.tabs'].map(selector => doc.querySelector(selector));
   if (hosts.some(host => !host)) throw new Error('Shared chrome regions are missing.');
   const regions = hosts as Element[];
@@ -35,10 +35,17 @@ export function createChromeBridge(doc: Document, onNavigate: (view: string) => 
     if(event.type==='keydown') { if((event as KeyboardEvent).key==='Escape')link.dataset.tipOff='true'; }
     else if((event.type!=='pointerout'||doc.activeElement!==link)&&!link.contains((event as FocusEvent).relatedTarget as Node|null))delete link.dataset.tipOff;
   };
+  const changeLocale=(event:Event)=>{
+    const select=(event.target as Element).closest?.<HTMLSelectElement>('select#languageSwitcher');
+    if(!select||select.disabled)return;
+    if(['en','de','nl'].includes(select.value))onLocaleChange?.(select.value as 'en'|'de'|'nl');
+  };
   regions.forEach(host => host.addEventListener('click', activate));
+  regions[1].addEventListener('change',changeLocale);
   for(const type of ['keydown','focusout','pointerout']) regions[0].addEventListener(type,tooltip);
   const removeNative = () => {
     regions.forEach(host => host.removeEventListener('click', activate));
+    regions[1].removeEventListener('change',changeLocale);
     for(const type of ['keydown','focusout','pointerout']) regions[0].removeEventListener(type,tooltip);
   };
   const applied: Partial<ChromeSnapshot> = {};
@@ -57,7 +64,10 @@ export function createChromeBridge(doc: Document, onNavigate: (view: string) => 
       }
     }
     if (key === 'status') doc.getElementById('statusPill')!.textContent = state.status;
-    if (key === 'navigationDisabled') controls.forEach(button => { if (button instanceof HTMLButtonElement && button.dataset.view) button.disabled = state.navigationDisabled; });
+    if (key === 'navigationDisabled') {
+      controls.forEach(button => { if (button instanceof HTMLButtonElement && button.dataset.view) button.disabled = state.navigationDisabled; });
+      const language=doc.getElementById('languageSwitcher');if(language instanceof HTMLSelectElement)language.disabled=state.navigationDisabled;
+    }
   };
   return {
     view(value: string) { update('view', value); },
@@ -67,7 +77,7 @@ export function createChromeBridge(doc: Document, onNavigate: (view: string) => 
       if (disposed || renderer) return;
       // The factory must finish its synchronous commit before returning. Keep
       // fallback handlers until then so a failed mount does not strand users.
-      renderer = mount({ doc, initial: { ...state }, onNavigate });
+      renderer = mount({ doc, initial: { ...state }, onNavigate,onLocaleChange });
       removeNative();
     },
     dispose() {

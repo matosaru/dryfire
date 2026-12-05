@@ -30,3 +30,7 @@ test('language changes persist before applying the selected locale and roll back
  ports.read.mockReturnValue({value:'en'});await actions.language();expect(ports.saveDevice).toHaveBeenLastCalledWith('language','en');expect(state.language).toBe('en');
  ports.read.mockReturnValue({value:'fr'});await actions.language();expect(ports.applyLocale).toHaveBeenCalledTimes(4);
 });
+test('bottom language choice uses the same persisted preference and localized route callback as Settings',async()=>{
+ const {state,ports,actions}=setup();await actions.language('nl');
+ expect(ports.saveDevice).toHaveBeenCalledWith('language','nl');expect(state.language).toBe('nl');expect(ports.applyLocale).toHaveBeenCalledWith('nl');expect(ports.render).toHaveBeenCalledTimes(1);
+});

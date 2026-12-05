@@ -6,6 +6,11 @@ navigation:
   drills: Drills
   liveListen: Live Listen
   history: History
+  language: Language
+  languages:
+    en: English
+    de: Deutsch
+    nl: Nederlands
 header:
   information: Information
   home: Home — Dry Fire With Ease

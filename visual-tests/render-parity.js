@@ -23,3 +23,25 @@ export async function captureRenderParity(page, rootSelector, selectors) {
     };
   }, selectors);
 }
+
+/** Count changed pixels; a small allowance is for a live meter repaint during
+ * the native-to-React renderer handoff, not for layout or content changes. */
+export async function countPixelDifferences(page, first, second) {
+  return page.evaluate(async ([left, right]) => {
+    const decode = async data => {
+      const image = new Image(); image.src = `data:image/png;base64,${data}`; await image.decode();
+      const canvas = document.createElement('canvas'); canvas.width = image.naturalWidth; canvas.height = image.naturalHeight;
+      const context = canvas.getContext('2d');
+      if (!context) throw new Error('Canvas 2D context is unavailable.');
+      context.drawImage(image, 0, 0); return context.getImageData(0, 0, canvas.width, canvas.height);
+    };
+    const [a, b] = await Promise.all([decode(left), decode(right)]);
+    if (a.width !== b.width || a.height !== b.height) return Infinity;
+    let changed = 0;
+    for (let index = 0; index < a.data.length; index += 4) {
+      if (a.data[index] !== b.data[index] || a.data[index + 1] !== b.data[index + 1] ||
+          a.data[index + 2] !== b.data[index + 2] || a.data[index + 3] !== b.data[index + 3]) changed++;
+    }
+    return changed;
+  }, [first.toString('base64'), second.toString('base64')]);
+}

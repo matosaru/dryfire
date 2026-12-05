@@ -1253,7 +1253,7 @@ async function init() {
   if (practiceController) afterPaint(practiceController.renderCatalog).catch(showError);
 }
 
-const informationPages = createInformationBridge({ onBack: () => goBack(), onError: showError, onNavigate: name => { if (screenNavigation) switchView(name); },
+const informationPages = createInformationBridge({ onBack: () => goBack(), onError: showError, onNavigate: name => { if (screenNavigation) switchView(name); },onLocaleChange:locale=>preferenceActions.language(locale),
   canEnhance: () => !profileLocked() && !$('#safetyModal').open });
 init().catch(showError);
 

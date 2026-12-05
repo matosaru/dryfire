@@ -6,6 +6,11 @@ navigation:
   drills: Übungen
   liveListen: Live hören
   history: Verlauf
+  language: Sprache
+  languages:
+    en: English
+    de: Deutsch
+    nl: Nederlands
 header:
   information: Informationen
   home: Startseite — Dry Fire With Ease
