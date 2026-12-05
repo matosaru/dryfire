@@ -42,8 +42,7 @@ import {
 import {materializeStaticCatalog} from './staticCatalog.js';
 import {renderLegacyPracticeCatalog as updateLegacyPracticeCatalog} from './optional/localizedDrillCatalog.js';
 import { afterPaint } from './afterPaint.js';
-import {formatLocaleDate,formatLocaleNumber,translate} from '../apps/web/src/localization/runtime.ts';
-import {resolveStartupLocale} from './locales.js';
+import {formatLocaleDate,formatLocaleNumber,normalizeLocale,translate} from '../apps/web/src/localization/runtime.ts';
 
 const labelMeta = {
   draw: { tone: 'blue' },
@@ -1003,13 +1002,10 @@ async function renderHistory() {
   if(historyPage){historyPage.setResults({rows,sessions:historySessions,stats:evaluateEvents(rows),gunId});return;}
 }
 
+async function redirectForStoredLanguage(saved){const locale=normalizeLocale(saved);if(saved!==locale)await setSetting('language',locale);if(location.pathname!=='/'||locale==='en')return false;location.replace(`/${locale}/`);return true;}
+
 async function init() {
-  const startupLocale = resolveStartupLocale(location.pathname, await getSetting('language', null));
-  if (startupLocale.clearStoredLocale) await setSetting('language', 'en');
-  if (startupLocale.redirectTo) {
-    location.replace(`${startupLocale.redirectTo}${location.search}${location.hash}`);
-    return;
-  }
+  const savedLanguage=getSetting('language','en');
   bindCalibrationActions();
   const previewPreparation = typeof __FULL_PREVIEW__ !== 'undefined' && __FULL_PREVIEW__
     ? import('./optional/previewTesting.js').then(async module => {
@@ -1238,6 +1234,7 @@ async function init() {
     CAPABILITIES = previewTesting.capabilities; applyPresentation();
   }
   const recovered = [];
+  if(await redirectForStoredLanguage(await savedLanguage))return;
   const library = await getLibraryOverview();
   for (const gun of library.guns) recovered.push(...await recoverInterruptedSessions(gun.id));
   await loadActiveGun(library);
