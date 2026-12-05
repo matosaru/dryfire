@@ -43,6 +43,7 @@ import {materializeStaticCatalog} from './staticCatalog.js';
 import {renderLegacyPracticeCatalog as updateLegacyPracticeCatalog} from './optional/localizedDrillCatalog.js';
 import { afterPaint } from './afterPaint.js';
 import {formatLocaleDate,formatLocaleNumber,translate} from '../apps/web/src/localization/runtime.ts';
+import {resolveStartupLocale} from './locales.js';
 
 const labelMeta = {
   draw: { tone: 'blue' },
@@ -1003,6 +1004,12 @@ async function renderHistory() {
 }
 
 async function init() {
+  const startupLocale = resolveStartupLocale(location.pathname, await getSetting('language', null));
+  if (startupLocale.clearStoredLocale) await setSetting('language', 'en');
+  if (startupLocale.redirectTo) {
+    location.replace(`${startupLocale.redirectTo}${location.search}${location.hash}`);
+    return;
+  }
   bindCalibrationActions();
   const previewPreparation = typeof __FULL_PREVIEW__ !== 'undefined' && __FULL_PREVIEW__
     ? import('./optional/previewTesting.js').then(async module => {

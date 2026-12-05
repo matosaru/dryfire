@@ -742,3 +742,7 @@ Owner requests: **“additional possibility to clear history items one by one. C
 ## CHG-069 — One mobile Chromium visual per page type (2026-11-07)
 
 Owner requests decreasing visual tests to **“a count of different page types. One visual test per page. Mobile screen size, one browser.”** Queue an audited reduction to one canonical 390 px Chromium screenshot for each distinct navigable page type. Remove duplicate theme, edition, engine and transient-state approved PNGs only after mapping them to retained page owners. Preserve semantic unit/integration/browser checks for behavior, themes, editions, responsive states, accessibility and WebKit-specific behavior; screenshot reduction is not permission to reduce functional coverage or accept unreviewed visual changes.
+
+## CHG-071 — Persist selected language at the root URL (2026-12-05)
+
+Owner requests that the selected language survive browser restarts and that returning visitors opening the unprefixed site root are sent to the saved supported locale (`/de/` or `/nl/`). Selecting English in Settings must persist `en`. Unsupported or unavailable stored locales are replaced with English. Explicit `/de/` and `/nl/` paths remain authoritative, and other unprefixed routes retain their English behavior. This is a client-side preference redirect based on the existing device-local setting; it does not change canonical URLs, crawl routing, or stored application data.
