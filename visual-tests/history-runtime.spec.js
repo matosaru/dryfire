@@ -12,7 +12,7 @@ for(const theme of ['dark','light'])test(`History matches the reviewed ${theme} 
  await page.locator('#maxResults').fill('');await page.locator('#maxResults').press('-');expect(await page.locator('#maxResults').evaluate(node=>node.validity.badInput)).toBe(true);await page.locator('#history-title').click();
  // A fresh native entry clears the validation banner just as the later React entry does.
  // Keep the same invalid input node/draft while comparing identical surrounding layout.
- await page.locator('.tab[data-view="home"]').click();await page.locator('.tab[data-view="history"]').click();
+ await page.locator('.tab[data-view="home"]').click();await page.locator('.tab[data-view="history"]').click();await page.locator('#history-title').click();
  const input=await page.locator('#maxResults').elementHandle(),progress=await page.locator('#progressSection').elementHandle();const before=await page.locator('#historyView').screenshot({animations:'disabled',style:'.tabs .tab:focus-within{outline:none!important}'});
  const loaded=page.waitForResponse(response=>/\/assets\/historyPage-/.test(response.url()));release();await loaded;await expect(page.locator('#historyView')).toHaveAttribute('data-react-history','');
  await page.locator('.tab[data-view="home"]').click();await page.locator('.tab[data-view="history"]').click();await expect(page.locator('#historyView')).toHaveAttribute('data-react-history','');await expect(page.locator('#savedSessions .saved-session-card')).toHaveCount(5);await page.locator('#history-title').click();
