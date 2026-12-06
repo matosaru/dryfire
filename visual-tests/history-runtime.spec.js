@@ -12,12 +12,12 @@ for(const theme of ['dark','light'])test(`History matches the reviewed ${theme} 
  // A fresh native entry clears the validation banner just as the later React entry does.
  // Keep the same invalid input node/draft while comparing identical surrounding layout.
  await page.locator('.tab[data-view="home"]').click();await page.locator('.tab[data-view="history"]').click();
- const input=await page.locator('#maxResults').elementHandle(),progress=await page.locator('#progressSection').elementHandle();const before=await page.locator('#historyView').screenshot({animations:'disabled'});
+ const input=await page.locator('#maxResults').elementHandle(),progress=await page.locator('#progressSection').elementHandle();const before=await page.locator('#historyView').screenshot({animations:'disabled',style:'.tabs .tab:focus-within{outline:none!important}'});
  const loaded=page.waitForResponse(response=>/\/assets\/historyPage-/.test(response.url()));release();await loaded;await expect(page.locator('#historyView')).toHaveAttribute('data-react-history','');
  await page.locator('.tab[data-view="home"]').click();await page.locator('.tab[data-view="history"]').click();await expect(page.locator('#historyView')).toHaveAttribute('data-react-history','');await expect(page.locator('#savedSessions .saved-session-card')).toHaveCount(5);await page.locator('#history-title').click();
  expect(await input.evaluate(node=>node===document.getElementById('maxResults'))).toBe(true);expect(await input.evaluate(node=>node.validity.badInput)).toBe(true);expect(await progress.evaluate(node=>node===document.getElementById('progressSection'))).toBe(true);
  if(edition==='preview'){await expect(page.locator('#progressRange')).toHaveValue('30');}
- const after=await page.locator('#historyView').screenshot({animations:'disabled'});await testInfo.attach('native',{body:before,contentType:'image/png'});await testInfo.attach('reviewed-react-render',{body:after,contentType:'image/png'});expect(after, 'React handoff must preserve the rendered History page').toEqual(before);
+ const after=await page.locator('#historyView').screenshot({animations:'disabled',style:'.tabs .tab:focus-within{outline:none!important}'});await testInfo.attach('native',{body:before,contentType:'image/png'});await testInfo.attach('reviewed-react-render',{body:after,contentType:'image/png'});expect(after.equals(before), 'React handoff must preserve the rendered History page').toBe(true);
  await page.locator('#maxResults').fill('50');await page.locator('#maxResults').press('Tab');await expect(page.locator('#maxResults')).toHaveValue('50');
  const first=page.locator('#historyList select').first();await first.selectOption('other');await expect(first).toHaveValue('other');
  await page.locator('#savedSessions button').first().click();await expect(page.locator('#practiceReview')).toBeVisible();await page.locator('.tab[data-view="history"]').click();

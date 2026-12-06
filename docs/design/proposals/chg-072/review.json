@@ -1,6 +1,6 @@
 {
   "status": "reviewed implementation candidate; one representative mobile Chromium screenshot per app page type",
-  "composedCssSha256": "cf21aaa026843e93b1e330f8778dbe43ffc8a69eb370921692cb2355a9179c27",
+  "composedCssSha256": "0be9761a0d27d72a7d97b4a7cb9c9e32ca3e3daed45ced2455e443260942f8b9",
   "viewport": "390x844 CSS pixels",
   "browser": "pinned Chromium 1.58.2",
   "physicalDeviceEvidence": false,
@@ -8,6 +8,7 @@
     "CHG-072 fifth bottom-bar control is the Language selector after Home, Learn, Drills and History",
     "Active locale appears as EN, DE or NL; the selector is accessible and device preference persistence is retained",
     "Header, BETA badge, route destinations, screen data and metadata remain unchanged",
-    "Mobile bottom-navigation items use equal flex columns with centered icon/label spacing and a narrower language control."
+    "Mobile bottom-navigation items use equal flex columns with centered icon/label spacing and a narrower language control",
+    "Public SEO pages reuse the same navigation component and expose equivalent-route language links in a no-script menu."
   ]
 }

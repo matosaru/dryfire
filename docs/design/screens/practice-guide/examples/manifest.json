@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "96175aca7e8788ab95cc2dc3aa940af990693413",
+  "sourceCommit": "8a2eae0bdf8122eb126d30dd0a26e868852a81b2",
   "renderer": "mcr.microsoft.com/playwright:v1.58.2-noble@sha256:65cefd09a5e943921ecd3a6e5414c603db2eb161e9eb48f2e2ccc63486dc7dc0",
   "sources": {
     "src/styles.css": "8ffd2be91b0372419a98dd631ee465b6c02368d4c6f4febff01ad78f9713ffbc",
@@ -11,7 +11,7 @@
     "apps/web/src/styles/legacy-card-foundation.css": "80e3c7a80c373fe764f4cde19f02f26878133335fb798c1db7580a98eb02b74d",
     "packages/ui/src/SafetyDisclosure/SafetyDisclosure.css": "f7e523996aef9862a7b22f2814422601fd38a22f7361810d0aeba45d886c043f",
     "apps/web/src/styles/legacy-checkbox-foundation.css": "3ce8b38973f9e3c9c74d990a429b21a3316c6d14e88f86a163d89bc010530faa",
-    "packages/ui/src/BottomNavigation/BottomNavigation.css": "acd9cb590cf5ab11b3bb3651119a57500c92b48fbc6b013afc11a920037544cc",
+    "packages/ui/src/BottomNavigation/BottomNavigation.css": "85cc04ac2ebbb7c0e7edcc595040bb8eff1ac51ea12cca718fff443ff826789f",
     "apps/web/src/styles/legacy-cards.css": "1859a192b56f8d040b6380ab4b85ae8317245d353ba93ab3f4715b799ef1cc54",
     "packages/ui/src/PageHeading/PageHeading.css": "17a188929d245b237da7e8832a3779beb7f3a3208acc7131d1433f3617225b5d",
     "apps/web/src/pages/LearnPage/LearnPage.css": "1be7874e8228e2159550a7d8f41ef0c0e6cd6bfe73b481eeffc8afdd3cb8da2d",
@@ -137,7 +137,7 @@
       "frames": 47,
       "frameMs": 200,
       "file": "single.gif",
-      "sha256": "0b4653c84e31194d29d4ceb73658d291c0c3e0c190fb2be3b7ee35ea7b9c11f2",
+      "sha256": "4e26b4c87549145138cbd3779ad5efa292d3587ba06e56632703628761135312",
       "width": 358,
       "height": 1004
     },
@@ -146,7 +146,7 @@
       "frames": 42,
       "frameMs": 200,
       "file": "single-early.gif",
-      "sha256": "0561313530f35049e44c375af842aaf1a0daa08c20384150a536866283429b2a",
+      "sha256": "38677e85a9856f757b429b7f20294dd100d5188d5799722fe9d3f1790a3ba42d",
       "width": 358,
       "height": 1004
     },
@@ -164,7 +164,7 @@
       "frames": 68,
       "frameMs": 200,
       "file": "par.gif",
-      "sha256": "f81ad3d87084f72b4565be5e6c05aca331e4f7b8bd04cb6a362c781b1437adfe",
+      "sha256": "f11377560b72ee226aba3e75f52c8bd21dfa95885aa5e8f70280cbee19f14afa",
       "width": 358,
       "height": 1004
     },
@@ -173,7 +173,7 @@
       "frames": 36,
       "frameMs": 200,
       "file": "control.gif",
-      "sha256": "999ca67f3466fab8acc7e0656ed29fd1ac118a4ccbcb9f77fd4ff4e4b34b1ae5",
+      "sha256": "cee339e49eac7130ad7d9c6af1d87a799796383837b92f3ab7c9e42a8b6835c9",
       "width": 358,
       "height": 949
     },
@@ -182,7 +182,7 @@
       "frames": 56,
       "frameMs": 200,
       "file": "sequence-trigger-only.gif",
-      "sha256": "057ea04048b70e6204d07f6b7ac8d3317f1a0d88663bf76b25a33bbba763ee89",
+      "sha256": "fef6dd5cc495722a6249409263e07390acb0d4e4f0c5cc4c44f188a68c54700a",
       "width": 358,
       "height": 750
     },
@@ -191,7 +191,7 @@
       "frames": 64,
       "frameMs": 200,
       "file": "sequence-rack-trigger.gif",
-      "sha256": "1bcf386b2a2682ea4794f59d54f04a9a306de556c473d7dcdd09e8c6a8bc030d",
+      "sha256": "a0308959d3b835dc8e8d8276754fe1d8861901068de94c4d029a120cc2953804",
       "width": 358,
       "height": 750
     },
@@ -200,7 +200,7 @@
       "frames": 64,
       "frameMs": 200,
       "file": "sequence-mag-trigger.gif",
-      "sha256": "3d15d91746113465f5bba8b0068799a74dbdbb6c63c81ead5ceb6a3821d61fa0",
+      "sha256": "5bde6fc49e7932773dd0e715c3f0f3952990ca62fbed7870ecd4352df2452599",
       "width": 358,
       "height": 750
     },
@@ -209,7 +209,7 @@
       "frames": 72,
       "frameMs": 200,
       "file": "sequence-draw-mag-trigger.gif",
-      "sha256": "bd9bc0f429ff1e9179f56b81331dce40b0b8843fefbe4173d227cb2e89adc147",
+      "sha256": "eeffa1b351fea4e5d5c2f242c2b699059ca289a3fda44a0742cfe4f20bfffbd1",
       "width": 358,
       "height": 750
     },
@@ -218,7 +218,7 @@
       "frames": 72,
       "frameMs": 200,
       "file": "sequence-custom.gif",
-      "sha256": "f366a234aae04e9ed3fc851ed880be1d95119afc7427d454d7723c8e4fba0ed7",
+      "sha256": "1f8879ea982e69b50f7a353f354dafb2fdd249f95941c5bcd0ca032dd10119b0",
       "width": 358,
       "height": 750
     }

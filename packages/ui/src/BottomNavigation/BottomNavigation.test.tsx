@@ -57,4 +57,18 @@ test('language selector follows the shared navigation lock without being marked 
  expect(select).toBeDisabled();expect(select).not.toHaveAttribute('aria-current');
 });
 
+test('static localized pages get a reusable link-based language menu with equivalent destinations',async()=>{
+ const hrefs={en:'/home/',de:'/de/',nl:'/nl/'};
+ const view=render(<BottomNavigation locale="nl" languageLabel="Taal" languageOptions={{en:'English',de:'Deutsch',nl:'Nederlands'}} languageLinks={hrefs}/>);
+ const menu=view.getByRole('group',{name:'Taal'});
+ expect(view.container.querySelector('.tabs')).toHaveClass('tabs-with-language');
+ expect(view.queryByRole('combobox')).toBeNull();
+ expect(view.getByRole('link',{name:'English'})).toHaveAttribute('href','/home/');
+ expect(view.getByRole('link',{name:'Deutsch'})).toHaveAttribute('href','/de/');
+ expect(view.getByRole('link',{name:'Nederlands'})).toHaveAttribute('href','/nl/');
+ expect(view.getByRole('link',{name:'Nederlands'})).toHaveAttribute('aria-current','page');
+ await userEvent.setup().click(view.getByText('NL'));
+ expect(menu.closest('details')).toHaveAttribute('open');
+});
+
 test('public navigation links keep the four-column layout and selected-item semantics',()=>{const hrefs={home:'/app/',learn:'/app/learn/',drills:'/app/drills/',history:'/app/history/'};const v=render(<BottomNavigation view="practice" hrefs={hrefs}/>);expect(v.container.querySelector('.tabs')).not.toHaveClass('tabs-with-language');expect(v.getByRole('link',{name:'Drills'})).toHaveAttribute('aria-current','page');expect(v.getByRole('link',{name:'Home'})).toHaveAttribute('href','/app/');expect(v.queryByRole('button')).toBeNull();});

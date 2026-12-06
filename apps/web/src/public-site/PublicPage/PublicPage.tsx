@@ -11,7 +11,7 @@ export type PublicPageProps={route:PublicRoute;routes:PublicRoute[];version?:str
 
 function Panel({title,children}:{title:string;children:ReactNode}){return <section className="public-panel"><h2>{title}</h2>{children}</section>;}
 
-export function PublicPage({route,version}:PublicPageProps){
+export function PublicPage({route,routes,version}:PublicPageProps){
  const {t,locale}=useLocaleMessages('public-site');
  const {t:guideText}=useLocaleMessages('practice-guide');
  const {t:helpText}=useLocaleMessages('help');
@@ -22,13 +22,16 @@ export function PublicPage({route,version}:PublicPageProps){
  const guideKey=`manuals.${route.id}`;
  const baseRoutePath=route.path.replace(/^\/(?:de|nl)(?=\/)/,'');
  const modePath=guide?localizedPath('/'+baseRoutePath.slice(1).replace('-guide/','/')):'/';
+ const languageLinks=Object.fromEntries((['en','de','nl'] as const).map(language=>[language,routes.find(candidate=>candidate.id===route.id&&candidate.locale===language)?.path??(language==='en'?'/':`/${language}/`)])) as Record<'en'|'de'|'nl',string>;
  const links={home:localizedPath('/'),learn:localizedPath('/learn/'),drills:localizedPath('/drills/'),history:localizedPath('/history/'),about:localizedPath('/about/'),contact:localizedPath('/contact/'),settings:localizedPath('/settings/')};
  const labels={
   navigation:{home:common('navigation.home'),learn:common('navigation.learn'),drills:common('navigation.drills'),history:common('navigation.history')},
   navigationLabel:common('navigation.label'),
+  languageLabel:common('navigation.language'),
+  languageOptions:{en:common('navigation.languages.en'),de:common('navigation.languages.de'),nl:common('navigation.languages.nl')},
   header:{home:common('header.home'),about:common('header.about'),contact:common('header.contact'),settings:common('header.settings'),information:common('header.information'),beta:common('header.beta')},
  };
- return <AppShell view={['about','contact'].includes(route.id)?route.id:'public'} status={common('header.beta')} labels={labels} links={links}>
+ return <AppShell view={['about','contact'].includes(route.id)?route.id:'public'} status={common('header.beta')} labels={labels} links={links} locale={locale} languageLinks={languageLinks}>
   <nav className="public-top-links" aria-label={t('navigation.aria')}><a href={localizedPath('/')}>{t('navigation.home')}</a><a href={localizedPath('/practice-modes/')}>{t('navigation.practiceModes')}</a><a href={localizedPath('/help/')}>{t('navigation.help')}</a></nav>
   <article id="public-content" className="public-article"><p className="public-kicker">{t(guide?'kicker.guide':'kicker.beta')}</p><h1>{t(`${routeKey}.heading`)}</h1><p className="public-intro">{t(`${routeKey}.description`)}</p>
   {route.id==='home'&&<MarketingOverview version={version}/>}
