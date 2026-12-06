@@ -436,7 +436,7 @@ function loadDrillsPageModule(){return drillsPagePromise||=afterPaint(()=>{rende
 function mountDrillsPage(module){
   if(drillsPage||activeView!=='drills'||profileLocked()||$('#safetyModal').open)return;
   const limited=!CAPABILITIES.customDrillCreation&&!customDrills.length;
-  try{drillsPage=module.mountDrillsPage($('#drillsView'),{...drillCards(),collectionHidden:limited,customTabHidden:limited,customSelected:customDrillCollectionSelected,createHidden:!customDrillCollectionSelected||!CAPABILITIES.customDrillCreation,onBack:()=>goBack(),onCollection:selectDrillCollection,onCreate:()=>customEditor.open()},id=>{if(!practiceController.locked())practiceController.open(id).catch(showError);});}
+  try{drillsPage=module.mountDrillsPage($('#drillsView'),{...drillCards(),sequenceFull:CAPABILITIES.advancedGraphs,collectionHidden:limited,customTabHidden:limited,customSelected:customDrillCollectionSelected,createHidden:!customDrillCollectionSelected||!CAPABILITIES.customDrillCreation,onBack:()=>goBack(),onCollection:selectDrillCollection,onCreate:()=>customEditor.open()},id=>{if(!practiceController.locked())practiceController.open(id).catch(showError);});}
   catch(error){showError(error);return;}
   try{customEditor.connectView(module.mountCustomDrillFields);}catch(error){showError(error);}
 }

@@ -1,3 +1,4 @@
+import '../../packages/ui/src/ProgressContent/ProgressContent.css';
 import { textElement } from '../textElement.js';
 import {progressPresentation} from '../../apps/web/src/features/history/progressPresentation.ts';
 import { progressGroups, progressSummary } from '../practiceProgress.js';
