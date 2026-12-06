@@ -956,7 +956,7 @@
     "packages/ui/src/CustomDrillEditor/CustomDrillEditor.tsx": "e45385d3638c1eeedcedc128303699b2a3a3a4373507ef27546f6e50e3c0f07e",
     "packages/ui/src/CustomDrillEditor/CustomDrillEditor.css": "217df1f2edf94773d5147d0811fbdc39d355580346d2f1d2ee440e22174ba7c4",
     "apps/web/src/styles/legacy-before-custom-editor.css": "ad9a9b3fc449f79cedbc0c657aad43dd635c20b80f45d6d1891ab5b0b101b546",
-    "apps/web/src/app/historyPage.tsx": "9c5829aca6ec5a8da5a13c251bcabc669a552d2506102d507a88473dcdff09a8",
+    "apps/web/src/app/historyPage.tsx": "b098936574f563d77dfcf4d1b8040b54b61654fa719195b41880ddf2a660b8e2",
     "apps/web/src/app/renderHistoryPage.tsx": "ba28c0a4249e6df9edea2919fbf0a1aa3f8e5c556febaaf4404ea6ee3bb19fa9",
     "apps/web/src/features/history/presentation.ts": "e109286c081c9e4b2ae9cafb1f5c50493968331c2bc456bd67c3a47291c85593",
     "apps/web/src/pages/HistoryPage/HistoryPage.tsx": "387178cfc3ce3113b4f640dfacce47df5e478c284cc0c6ccaa121c6dfda7fd9b",
