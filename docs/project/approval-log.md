@@ -753,3 +753,6 @@ CHG-071 release validation update (2026-12-05): GitHub run 47504011436 passed it
 ## CHG-072 — Move language selection to bottom navigation (2026-12-05)
 
 Owner approval: “Ok, lers add at the bottom.” Implement the selected bottom-navigation concept with a persistent language control; keep the BETA badge and existing header unchanged. Show EN/DE/NL as the visible current code, provide an accessible native selector for English/Deutsch/Nederlands, persist through the existing language preference, preserve the current app page under its localized path, and disable selection while navigation is locked. The [three-option concept sheet](../design/proposals/language-switcher-mockups.svg) is review evidence, not a production capture. This work stays on `b`; version bump is deferred until the feature passes its complete acceptance gates. No merge to `main` is authorized by this request.
+
+
+CHG-072 corrective UI report (2026-12-06): owner reports bottom navigation labels need centered text beneath icons, consistent flex spacing, and says the Language control is absent on the `b` preview. Fix the shared layout for all tabs, retain the accessible fifth Language selector in server-rendered and React-owned chrome, and confirm the tested `b` artifact deploys before attributing the missing control to browser cache. No change to routes or language semantics.

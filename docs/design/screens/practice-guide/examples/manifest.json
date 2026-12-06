@@ -1,6 +1,6 @@
 {
-  "sourceCommit": "724b71591842818f6d634108307084bc9beecbb5",
-  "renderer": "local Chromium 154.0.8037.57",
+  "sourceCommit": "9dd55f15b5e494a28285a8690e9646b030a7b7ea",
+  "renderer": "mcr.microsoft.com/playwright:v1.58.2-noble@sha256:65cefd09a5e943921ecd3a6e5414c603db2eb161e9eb48f2e2ccc63486dc7dc0",
   "sources": {
     "src/styles.css": "8ffd2be91b0372419a98dd631ee465b6c02368d4c6f4febff01ad78f9713ffbc",
     "apps/web/src/styles/legacy-before-guide-page.css": "e83f3be0127e92b11d8f6aaccfdad8299caa97e5b0f2507b8b9a8ed1ee0645ab",
@@ -11,7 +11,7 @@
     "apps/web/src/styles/legacy-card-foundation.css": "80e3c7a80c373fe764f4cde19f02f26878133335fb798c1db7580a98eb02b74d",
     "packages/ui/src/SafetyDisclosure/SafetyDisclosure.css": "f7e523996aef9862a7b22f2814422601fd38a22f7361810d0aeba45d886c043f",
     "apps/web/src/styles/legacy-checkbox-foundation.css": "3ce8b38973f9e3c9c74d990a429b21a3316c6d14e88f86a163d89bc010530faa",
-    "packages/ui/src/BottomNavigation/BottomNavigation.css": "1b34e97c9bebc49e323cb03921c506371661bfddf22a3906ed497b82bb9a61cb",
+    "packages/ui/src/BottomNavigation/BottomNavigation.css": "b7e596943a0ad9f3f34679206f9821c47dd4c7c38a7a8a6f9131af8946ed1c11",
     "apps/web/src/styles/legacy-cards.css": "1859a192b56f8d040b6380ab4b85ae8317245d353ba93ab3f4715b799ef1cc54",
     "packages/ui/src/PageHeading/PageHeading.css": "17a188929d245b237da7e8832a3779beb7f3a3208acc7131d1433f3617225b5d",
     "apps/web/src/pages/LearnPage/LearnPage.css": "1be7874e8228e2159550a7d8f41ef0c0e6cd6bfe73b481eeffc8afdd3cb8da2d",
@@ -88,7 +88,7 @@
     "apps/web/src/localization/react.ts": "c77a2998f44dc010c5a1ad540cc32ef78c2f755c4d6d261c210428c198dd9717",
     "src/practiceGuideController.js": "bef867a49594c0899b753d0d8401e322b0b7808272512bb813d163fb5271b394",
     "src/practiceGuideBridge.js": "fab654eeb76d78e37913f9fa00abf93fddda621be4c201f537ec511acf9c04f4",
-    "src/main.js": "d74ad69ea9f90c2f9590929b55099f83fffb200104e72b651a70f9eb79827016",
+    "src/main.js": "a02f7e97a196becbd89f718dccf70af73b41f3efafe632e5ae68fe79de5dc352",
     "src/afterPaint.js": "403723edaf8ea01aafaccf81a4ee7948b6f72256d1df3ef3a96ed638f905b8b1",
     "src/practiceGuideRendering.js": "c0cf205b639df03e4cc592a25ac1d3b1318a184e1828608d5710f507da80d0f0",
     "src/practiceGuideExamples.js": "f2b21b862d222a2d12aff8799e7bcc1ee9dbc0638f8512d3e82dbc7660eb5962",
@@ -137,90 +137,90 @@
       "frames": 47,
       "frameMs": 200,
       "file": "single.gif",
-      "sha256": "56d20ee5d5af324919df8133afb252d43e3de9bf660d657b3e6d792fad80988d",
+      "sha256": "477c3a80c9c69ec9e5af066b2373decdbb2df3587ed34873686445d25a843605",
       "width": 358,
-      "height": 1022
+      "height": 1004
     },
     {
       "name": "single-early",
       "frames": 42,
       "frameMs": 200,
       "file": "single-early.gif",
-      "sha256": "2de9d8bbb87a47c826a6855a90febf00265002bb4a2f9f1c4e1a93c0429cfa10",
+      "sha256": "13588c876c2fca7d9bed2f6820afd646731ec687ff8a5af2b7d4aba6545e05bc",
       "width": 358,
-      "height": 1022
+      "height": 1004
     },
     {
       "name": "repeated",
       "frames": 36,
       "frameMs": 200,
       "file": "repeated.gif",
-      "sha256": "d8cd0d7b2a64d9fa2fe613a7a8d423074a00092b9b3a8750a3769d26657dbc5a",
+      "sha256": "cee339e49eac7130ad7d9c6af1d87a799796383837b92f3ab7c9e42a8b6835c9",
       "width": 358,
-      "height": 987
+      "height": 949
     },
     {
       "name": "par",
       "frames": 68,
       "frameMs": 200,
       "file": "par.gif",
-      "sha256": "7f31838a549acd97bd7628c900245154d5b605a8bc2a7d5acdffcb437c3ec6b1",
+      "sha256": "89f2a92290f06a54457149d9d13a12d27a8dc72b042a03c47458236afaf17389",
       "width": 358,
-      "height": 1022
+      "height": 1004
     },
     {
       "name": "control",
       "frames": 36,
       "frameMs": 200,
       "file": "control.gif",
-      "sha256": "5dc58a6f5b7a8ec93218278b10f8eb966661ad3337994e9ef3e6d27bc8ffa044",
+      "sha256": "cee339e49eac7130ad7d9c6af1d87a799796383837b92f3ab7c9e42a8b6835c9",
       "width": 358,
-      "height": 987
+      "height": 949
     },
     {
       "name": "sequence-trigger-only",
       "frames": 56,
       "frameMs": 200,
       "file": "sequence-trigger-only.gif",
-      "sha256": "212d70c6146452f3d9da2e37ddcf7ca37558a81f113f3646d158393ca29d4e81",
+      "sha256": "3bd43009ebdd72ad8eb5f3447291532adfe99b85c8e243dcfb7fc6c264119053",
       "width": 358,
-      "height": 767
+      "height": 750
     },
     {
       "name": "sequence-rack-trigger",
       "frames": 64,
       "frameMs": 200,
       "file": "sequence-rack-trigger.gif",
-      "sha256": "b00b27d1ed50d4f859859471d1f23c939f8b0c1245650e7231ea86334e0cdd30",
+      "sha256": "07c8f881f6a2e272c587cc8611af2b84a325786b70ccfe62c7a22e082bc4bb72",
       "width": 358,
-      "height": 767
+      "height": 750
     },
     {
       "name": "sequence-mag-trigger",
       "frames": 64,
       "frameMs": 200,
       "file": "sequence-mag-trigger.gif",
-      "sha256": "9b967be2ebb66543eb6970eb3c488539fd81798ccecb7bc451bc2375879e2e58",
+      "sha256": "fe65f1dcad57bbf34af502e0ae50da669ff2b208eda567e27698c4fcbc7e7cdb",
       "width": 358,
-      "height": 767
+      "height": 750
     },
     {
       "name": "sequence-draw-mag-trigger",
       "frames": 72,
       "frameMs": 200,
       "file": "sequence-draw-mag-trigger.gif",
-      "sha256": "a1c9b3785c229459a306e79104cc63cab4dc22d11068a1f997170dc0dfe1c36b",
+      "sha256": "014fc0d3e643317b4693c73f63a4fd68b0a9c6e6578104e6e3f2429f493892a1",
       "width": 358,
-      "height": 767
+      "height": 750
     },
     {
       "name": "sequence-custom",
       "frames": 72,
       "frameMs": 200,
       "file": "sequence-custom.gif",
-      "sha256": "948b3bc0d4cd21eed181ca51edd6513b3201c64d4e88823876d946ff0618af77",
+      "sha256": "4107667118e04e51606b2e0da231f651bd0160a21427493cb3466afa6fc3c53a",
       "width": 358,
-      "height": 767
+      "height": 750
     }
   ]
 }
