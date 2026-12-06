@@ -30,6 +30,27 @@ export async function countPixelDifferences(page, first, second) {
   return (await inspectPixelDifferences(page, first, second)).count;
 }
 
+/** Capture one tall page region from a full-page screenshot without locator auto-scrolling. */
+export async function captureElementScreenshot(page, selector) {
+  const rect = await page.locator(selector).evaluate(element => {
+    const bounds = element.getBoundingClientRect(), scale = devicePixelRatio;
+    return {
+      x: Math.round((bounds.left + scrollX) * scale), y: Math.round((bounds.top + scrollY) * scale),
+      width: Math.round(bounds.width * scale), height: Math.round(bounds.height * scale),
+    };
+  });
+  const screenshot = await page.screenshot({animations:'disabled',fullPage:true,style:'.tabs .tab:focus-within{outline:none!important}'});
+  const cropped = await page.evaluate(async ({data, crop}) => {
+    const image = new Image(); image.src = `data:image/png;base64,${data}`; await image.decode();
+    const canvas = document.createElement('canvas'); canvas.width = crop.width; canvas.height = crop.height;
+    const context = canvas.getContext('2d');
+    if (!context) throw new Error('Canvas 2D context is unavailable.');
+    context.drawImage(image,crop.x,crop.y,crop.width,crop.height,0,0,crop.width,crop.height);
+    return canvas.toDataURL('image/png').slice('data:image/png;base64,'.length);
+  }, {data:screenshot.toString('base64'),crop:rect});
+  return Buffer.from(cropped,'base64');
+}
+
 /** Count changed pixels and return their smallest enclosing rectangle for browser failure reports. */
 export async function inspectPixelDifferences(page, first, second) {
   return page.evaluate(async ([left, right]) => {
