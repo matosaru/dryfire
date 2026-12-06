@@ -11,6 +11,11 @@ function makeStartup({path='/',saved='en'}={}){
 }
 
 describe('startup language preference',()=>{
+ test('startup reuses the atomic library snapshot instead of opening IndexedDB again for the locale',()=>{
+  const initSource=source.slice(source.indexOf('async function init()'));
+  expect(initSource).toContain("redirectForStoredLanguage(library.storedLanguage??'en')");
+  expect(initSource).not.toContain("getSetting('language'");
+ });
  test.each([['de','/de/'],['nl','/nl/']])('a saved %s preference redirects root to %s',async(locale,path)=>{
   const app=makeStartup({saved:locale});await expect(app.run()).resolves.toBe(true);expect(app.location.replace).toHaveBeenCalledWith(path);expect(app.setSetting).not.toHaveBeenCalled();
  });

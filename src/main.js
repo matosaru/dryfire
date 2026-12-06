@@ -1005,7 +1005,6 @@ async function renderHistory() {
 async function redirectForStoredLanguage(saved){const locale=normalizeLocale(saved);if(saved!==locale)await setSetting('language',locale);if(location.pathname!=='/'||locale==='en')return false;location.replace(`/${locale}/`);return true;}
 
 async function init() {
-  const savedLanguage=getSetting('language','en');
   bindCalibrationActions();
   const previewPreparation = typeof __FULL_PREVIEW__ !== 'undefined' && __FULL_PREVIEW__
     ? import('./optional/previewTesting.js').then(async module => {
@@ -1234,8 +1233,8 @@ async function init() {
     CAPABILITIES = previewTesting.capabilities; applyPresentation();
   }
   const recovered = [];
-  const [storedLanguage, library] = await Promise.all([savedLanguage, getLibraryOverview()]);
-  if(await redirectForStoredLanguage(storedLanguage))return;
+  const library=await getLibraryOverview();
+  if(await redirectForStoredLanguage(library.storedLanguage??'en'))return;
   for (const gun of library.guns) recovered.push(...await recoverInterruptedSessions(gun.id));
   await loadActiveGun(library);
   renderSafetyDisclosure();
