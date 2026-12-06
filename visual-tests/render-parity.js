@@ -27,6 +27,11 @@ export async function captureRenderParity(page, rootSelector, selectors) {
 /** Count changed pixels; a small allowance is for a live meter repaint during
  * the native-to-React renderer handoff, not for layout or content changes. */
 export async function countPixelDifferences(page, first, second) {
+  return (await inspectPixelDifferences(page, first, second)).count;
+}
+
+/** Count changed pixels and return their smallest enclosing rectangle for browser failure reports. */
+export async function inspectPixelDifferences(page, first, second) {
   return page.evaluate(async ([left, right]) => {
     const decode = async data => {
       const image = new Image(); image.src = `data:image/png;base64,${data}`; await image.decode();
@@ -36,12 +41,16 @@ export async function countPixelDifferences(page, first, second) {
       context.drawImage(image, 0, 0); return context.getImageData(0, 0, canvas.width, canvas.height);
     };
     const [a, b] = await Promise.all([decode(left), decode(right)]);
-    if (a.width !== b.width || a.height !== b.height) return Infinity;
-    let changed = 0;
+    if (a.width !== b.width || a.height !== b.height) return {count:Infinity,bounds:null,dimensions:[[a.width,a.height],[b.width,b.height]]};
+    let changed = 0,minX=a.width,minY=a.height,maxX=-1,maxY=-1;
     for (let index = 0; index < a.data.length; index += 4) {
       if (a.data[index] !== b.data[index] || a.data[index + 1] !== b.data[index + 1] ||
-          a.data[index + 2] !== b.data[index + 2] || a.data[index + 3] !== b.data[index + 3]) changed++;
+          a.data[index + 2] !== b.data[index + 2] || a.data[index + 3] !== b.data[index + 3]) {
+        changed++;
+        const pixel=index/4,x=pixel%a.width,y=Math.floor(pixel/a.width);
+        minX=Math.min(minX,x);minY=Math.min(minY,y);maxX=Math.max(maxX,x);maxY=Math.max(maxY,y);
+      }
     }
-    return changed;
+    return {count:changed,bounds:changed?{x:minX,y:minY,width:maxX-minX+1,height:maxY-minY+1}:null,dimensions:[a.width,a.height]};
   }, [first.toString('base64'), second.toString('base64')]);
 }
