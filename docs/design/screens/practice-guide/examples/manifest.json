@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "792063a91c4788fd10df407882b26179320a6ff8",
+  "sourceCommit": "96175aca7e8788ab95cc2dc3aa940af990693413",
   "renderer": "mcr.microsoft.com/playwright:v1.58.2-noble@sha256:65cefd09a5e943921ecd3a6e5414c603db2eb161e9eb48f2e2ccc63486dc7dc0",
   "sources": {
     "src/styles.css": "8ffd2be91b0372419a98dd631ee465b6c02368d4c6f4febff01ad78f9713ffbc",
@@ -88,7 +88,7 @@
     "apps/web/src/localization/react.ts": "c77a2998f44dc010c5a1ad540cc32ef78c2f755c4d6d261c210428c198dd9717",
     "src/practiceGuideController.js": "bef867a49594c0899b753d0d8401e322b0b7808272512bb813d163fb5271b394",
     "src/practiceGuideBridge.js": "fab654eeb76d78e37913f9fa00abf93fddda621be4c201f537ec511acf9c04f4",
-    "src/main.js": "a02f7e97a196becbd89f718dccf70af73b41f3efafe632e5ae68fe79de5dc352",
+    "src/main.js": "1079eae97dc5f0f4fe71044d3e298802173b12be1db84676d1f498223b553eaf",
     "src/afterPaint.js": "403723edaf8ea01aafaccf81a4ee7948b6f72256d1df3ef3a96ed638f905b8b1",
     "src/practiceGuideRendering.js": "c0cf205b639df03e4cc592a25ac1d3b1318a184e1828608d5710f507da80d0f0",
     "src/practiceGuideExamples.js": "f2b21b862d222a2d12aff8799e7bcc1ee9dbc0638f8512d3e82dbc7660eb5962",
