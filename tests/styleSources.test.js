@@ -40,9 +40,11 @@ test('the shipping stylesheet does not restore retired component selectors', () 
 test('private progress presentation styles load with their only runtime owner', () => {
   const path = 'packages/ui/src/ProgressContent/ProgressContent.css';
   const deletePath = 'packages/ui/src/HistoryDeleteControl/HistoryDeleteControl.css';
+  const learnActionsPath = 'apps/web/src/pages/LearnPage/LearnPage.recording-actions.css';
   expect(styleSources()).not.toContain(path);
   expect(styleSources()).not.toContain(deletePath);
-  expect(lazyStyleSources()).toEqual([path, deletePath]);
+  expect(styleSources()).not.toContain(learnActionsPath);
+  expect(lazyStyleSources()).toEqual([path, deletePath, learnActionsPath]);
   expect(lazyStyleOwners['src/optional/progressView.js']).toEqual([path]);
   expect(lazyStyleOwners['packages/ui/src/HistoryDeleteControl/HistoryDeleteControl.tsx']).toEqual([deletePath]);
   expect(readFileSync(resolve(process.cwd(), 'src/optional/progressView.js'), 'utf8'))
@@ -51,6 +53,9 @@ test('private progress presentation styles load with their only runtime owner', 
     .toContain("import './ProgressContent.css';");
   expect(readFileSync(resolve(process.cwd(), 'packages/ui/src/HistoryDeleteControl/HistoryDeleteControl.tsx'), 'utf8'))
     .toContain("import './HistoryDeleteControl.css';");
+  expect(lazyStyleOwners['apps/web/src/pages/LearnPage/LearnPage.tsx']).toEqual([learnActionsPath]);
+  expect(readFileSync(resolve(process.cwd(), 'apps/web/src/pages/LearnPage/LearnPage.tsx'), 'utf8'))
+    .toContain("import './LearnPage.recording-actions.css';");
 });
 
 test('component-owned startup CSS is resolved through the single critical stylesheet copy', () => {

@@ -1,6 +1,6 @@
 # Site and screen tree
 
-Generated from [screen-map.json](screen-map.json). Reviewed 2026-12-05; application source baseline `98e4bbd`, with CHG-017 / CHG-019 / CHG-020 / CHG-021 / CHG-022 / CHG-023 / CHG-027 About and email contact / CHG-028 independent About footer link / CHG-029 separate About/Contact and centered footer / CHG-030 pure white Dark primary text / CHG-031 white Dark About/Contact controls / CHG-032 / CHG-033 / CHG-034 / CHG-035 / CHG-036 / CHG-037 / CHG-041 / CHG-044 / CHG-045 / CHG-047 / CHG-049 P1 route ownership extraction (no visual change) / CHG-049 static practice catalog prerender (unchanged final UI) / CHG-049 P2 shared chrome and static controls (unchanged final UI) / CHG-057 / CHG-053 / CHG-059 shared guide control/layout and group accents / CHG-060 public SEO and readable app paths / CHG-061 app homepage, flat routes, unique sequences and retained marketing About / CHG-067 Learn-owned learned-sound recognition check and four-item primary navigation documented changes and exact reviewed-source fingerprints in the registry. Regenerate with `npm run docs:generate`.
+Generated from [screen-map.json](screen-map.json). Reviewed 2026-12-06; application source baseline `98e4bbd`, with CHG-017 / CHG-019 / CHG-020 / CHG-021 / CHG-022 / CHG-023 / CHG-027 About and email contact / CHG-028 independent About footer link / CHG-029 separate About/Contact and centered footer / CHG-030 pure white Dark primary text / CHG-031 white Dark About/Contact controls / CHG-032 / CHG-033 / CHG-034 / CHG-035 / CHG-036 / CHG-037 / CHG-041 / CHG-044 / CHG-045 / CHG-047 / CHG-049 P1 route ownership extraction (no visual change) / CHG-049 static practice catalog prerender (unchanged final UI) / CHG-049 P2 shared chrome and static controls (unchanged final UI) / CHG-057 / CHG-053 / CHG-059 shared guide control/layout and group accents / CHG-060 public SEO and readable app paths / CHG-061 app homepage, flat routes, unique sequences and retained marketing About / CHG-067 Learn-owned learned-sound recognition check and four-item primary navigation / CHG-072 bottom Language selector after four route destinations documented changes and exact reviewed-source fingerprints in the registry. Regenerate with `npm run docs:generate`.
 
 ## Public site
 
@@ -29,7 +29,7 @@ Canonical production origin: `https://easydryfire.com/`. **42 localized canonica
     └── Safety confirmation dialog
 ```
 
-Registry edition labels identify public-only and full-preview-only states; shared current images use public, and browser references test both editions. About and Contact retain the shared four-item bottom navigation.
+Registry edition labels identify public-only and full-preview-only states; shared current images use public, and browser references test both editions. Every app screen has four bottom route destinations and the shared Language selector.
 
 The tree describes primary destinations, not a restriction on Back/Forward. About and Contact open separate screens from centered shared-footer controls, including before gun setup; Back returns to the visited screen. Settings is accessible from the common branded header on every screen; My Guns links to the shared add/edit form and backup/restore. History opens Practice or Drill Session review. Missing required sounds link to Learn. Gun Setup can also be reached from My Guns after first use.
 
@@ -56,7 +56,7 @@ The tree describes primary destinations, not a restriction on Back/Forward. Abou
 
 ## Shared templates
 
-Every screen uses the [reusable app layout and view wrapper](page-templates.md), one branded header, main content, informational footer and fixed four-item bottom navigation. Installation/help is existing Settings content. Keep this shell consistent when adding screens.
+Every screen uses the [reusable app layout and view wrapper](page-templates.md), one branded header, main content, informational footer and fixed bottom navigation with four route destinations and a Language selector. Installation/help is existing Settings content. Keep this shell consistent when adding screens.
 
 ## State transitions
 

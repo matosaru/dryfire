@@ -44,7 +44,13 @@ for (const width of [320, 390, 1024]) for (const theme of ['dark', 'light']) {
       expect(header.homeRight).toBeLessThanOrEqual(header.toolbarLeft - 4);
       expect(header.badgeRight).toBeLessThanOrEqual(header.toolbarLeft - 4);
       await expect(page.locator('.tabs')).toBeInViewport();
-      await expect(page.locator('.tabs .tab')).toHaveCount(4);
+      await expect(page.locator('.tabs .tab')).toHaveCount(5);
+      for(const tab of await page.locator('.tabs .tab').all()){
+        await expect(tab).toHaveCSS('display','flex');
+        await expect(tab).toHaveCSS('flex-direction','column');
+        await expect(tab).toHaveCSS('align-items','center');
+        await expect(tab).toHaveCSS('text-align','center');
+      }
       expect(await page.locator('.tabs').evaluate(node => getComputedStyle(node).position)).toBe('fixed');
       await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
       await expect(page.locator('.tabs')).toBeInViewport();
@@ -61,7 +67,10 @@ for (const width of [320, 390, 1024]) for (const theme of ['dark', 'light']) {
       expect(bounds.overflow).toBeLessThanOrEqual(0);
     }
     await expect(page.locator('#gunSetupView')).toBeVisible(); await shell();
-    await expect(page.locator('.tabs .tab:enabled')).toHaveCount(0);
+    await expect(page.locator('.tabs .tab:enabled')).toHaveCount(4);
+    await expect(page.locator('#languageSwitcher')).toBeEnabled();
+    await page.locator('.tab[data-view="drills"]').click();
+    await expect(page.locator('#gunSetupView')).toBeVisible();
     await page.locator('#restoreGunBackupBtn').click();
     const backup = structuredClone(library); backup.settings.appearance = theme;
     await page.locator('#importFile').setInputFiles({ name: 'library.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(backup)) });
@@ -122,7 +131,7 @@ test('header brand returns Home from information pages before and after enhancem
   await expect(home).toHaveAttribute('aria-current','page');
  }
  await expect(page.locator('footer #aboutBtn,footer #contactBtn')).toHaveCount(0);
- await expect(page.locator('.tabs .tab')).toHaveCount(4);
+ await expect(page.locator('.tabs .tab')).toHaveCount(5);
 });
 
 test('startup avoids redundant scrolling and route scroll resets precede view mutations',async({page})=>{

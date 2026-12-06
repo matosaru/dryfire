@@ -1,5 +1,7 @@
+import '../../packages/ui/src/ProgressContent/ProgressContent.css';
 import { textElement } from '../textElement.js';
 import {progressPresentation} from '../../apps/web/src/features/history/progressPresentation.ts';
+import {updateProgressStaticLabels} from '../../apps/web/src/features/history/progressStaticLabels.ts';
 import { progressGroups, progressSummary } from '../practiceProgress.js';
 import {translate} from '../../apps/web/src/localization/runtime.ts';
 const element = (doc, tag, text, className = '') => textElement(tag, text, className, doc);
@@ -52,6 +54,7 @@ export function createProgressView(doc, { enabled = () => true, onError = () => 
     },
     clear(){if(view)view.update({});else host.replaceChildren();},
     render(records, gunId) {
+      updateProgressStaticLabels(doc,key=>message(key));
       const previous=owner===gunId?select.value:null;owner=gunId;groups=progressGroups(records,gunId);
       select.replaceChildren(...groups.map(group=>{const presentation=progressPresentation(group,progressSummary(group,{days:Number(range.value)}),message,locale());const option=element(doc,'option',`${groupTitle(group)} · ${presentation.timing??''}`);option.value=group.key;return option;}));
       select.disabled=!groups.length;

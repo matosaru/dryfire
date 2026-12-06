@@ -6,6 +6,11 @@ navigation:
   drills: Drills
   liveListen: Live Listen
   history: History
+  language: Language
+  languages:
+    en: English
+    de: Deutsch
+    nl: Nederlands
 header:
   information: Information
   home: Home — Dry Fire With Ease
@@ -45,6 +50,7 @@ runtimeAudio:
   compatibility: Live listening (compatibility mode)
 runtimeMain:
   navigationLocked: Finish the current action or save results before leaving this screen.
+  setupGunToContinue: Add your gun details to open training pages. You can change language now.
   sequenceUnavailable: This sequence is not available for the selected gun. Choose a drill.
   learnTriggerFirst: Record at least {{count}} trigger examples first.
   removeCalibration: Remove {{title}} calibration for this gun? Learned action

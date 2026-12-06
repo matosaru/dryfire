@@ -2,7 +2,7 @@ import {registerReleaseWorker} from './serviceWorkerRegistration.js';
 import {createGunLibraryCoordinator} from './gunLibraryCoordinator.js';
 import {createPreferenceState,createPreferenceActions} from './preferenceCoordinator.js';
 import {normalizeMeasurementSystem} from './measurementUnits.js';
-import {loadLocale} from '../apps/web/src/localization/runtime.ts';
+import {currentCatalog,currentLocale,loadLocale} from '../apps/web/src/localization/runtime.ts';
 import {startGunPreferenceReads} from './gunPreferenceReads.js';
 import {parseAppPath,isAppPath,appPathFor,appTitleFor,isIndexableAppPath,setupForGuide} from './appPaths.js';
 import {selectNode,setNodeText,setNodeDisabled} from './domUpdates.js';
@@ -212,15 +212,14 @@ async function loadDevicePreferences() {
   await applyDevicePreferences({appearance:saved,vibrationFeedback:vibration,measurementSystem,language:routeLocale});
   if(storedLanguage!==routeLocale)await setSetting('language',routeLocale);
 }
-async function applyDevicePreferences({appearance:saved,vibrationFeedback:vibration,measurementSystem,language='en'}) {
+async function applyDevicePreferences({appearance:saved,vibrationFeedback:vibration,measurementSystem,language='en',refreshLocale=true,refreshShell=true}) {
   preferenceState.theme = ['dark', 'light', 'system'].includes(saved) ? saved : 'dark';
   preferenceState.measurementSystem=normalizeMeasurementSystem(measurementSystem);
   preferenceState.language=['en','de','nl'].includes(language)?language:'en';
   preferenceState.vibration = vibration === true;
   preferenceState.rejected = false;
   applyAppearance();
-  await loadLocale(preferenceState.language);
-  await refreshAppShellLocale();
+  if(refreshLocale){await loadLocale(preferenceState.language);if(refreshShell)await refreshAppShellLocale();}
   renderInstallStatus();renderDeviceCheck();renderSafetyDisclosure();
 }
 async function refreshAppShellLocale(){
@@ -351,7 +350,7 @@ async function loadActiveGun(overview) {
   const library = overview ?? await getLibraryOverview();
   activeGun = library.activeGun; guns = library.guns;
   const pathLocale=appURLs?(parseAppPath(location.pathname)?.locale??'en'):library.devicePreferences.language??'en';
-  await applyDevicePreferences({...library.devicePreferences,language:pathLocale});
+  await applyDevicePreferences({...library.devicePreferences,language:pathLocale,refreshLocale:currentLocale()!==pathLocale||!Object.keys(currentCatalog()).length,refreshShell:pathLocale!=='en'});
   const id = activeGun?.id;
   if (id) initializeTimedControllers();
   examples = id ? await getExamples(id) : [];
@@ -403,6 +402,7 @@ function submitGun(event) { return gunLibraryCoordinator.submit(event); }
 
 function renderLegacyDrills(){
  if(activeView!=='drills'||drillsPage)return;
+ updateSequenceDescription();
  legacyDrillsPending||=Promise.all([import('./optional/renderLegacyDrillCollection.js'),import('./optional/renderLegacyCustomCatalog.js')]).then(([collection,catalog])=>{
   if(activeView!=='drills'||drillsPage)return;
   renderLegacyPracticeCatalog();
@@ -410,6 +410,11 @@ function renderLegacyDrills(){
   collection.renderLegacyDrillCollection(document,{custom:customDrillCollectionSelected,limited,creation:CAPABILITIES.customDrillCreation});
   catalog.renderLegacyCustomCatalog(document,customDrills,{drillCard,titleFor,onChoose:chooseDrill,onEdit:drill=>customEditor.open(drill)});
  }).catch(showError).finally(()=>{legacyDrillsPending=null;});
+}
+function updateSequenceDescription(){
+ const node=$('#sequenceDescription');
+ if(!node||drillsPage)return;
+ node.textContent=translate('drills',CAPABILITIES.advancedGraphs?'sequenceGroup.descriptionFull':'sequenceGroup.description');
 }
 function renderLegacyPracticeCatalog(){
  updateLegacyPracticeCatalog(document,{practiceModes:PRACTICE_MODE_IDS,translate});
@@ -437,7 +442,7 @@ function loadDrillsPageModule(){return drillsPagePromise||=afterPaint(()=>{rende
 function mountDrillsPage(module){
   if(drillsPage||activeView!=='drills'||profileLocked()||$('#safetyModal').open)return;
   const limited=!CAPABILITIES.customDrillCreation&&!customDrills.length;
-  try{drillsPage=module.mountDrillsPage($('#drillsView'),{...drillCards(),collectionHidden:limited,customTabHidden:limited,customSelected:customDrillCollectionSelected,createHidden:!customDrillCollectionSelected||!CAPABILITIES.customDrillCreation,onBack:()=>goBack(),onCollection:selectDrillCollection,onCreate:()=>customEditor.open()},id=>{if(!practiceController.locked())practiceController.open(id).catch(showError);});}
+  try{drillsPage=module.mountDrillsPage($('#drillsView'),{...drillCards(),sequenceFull:CAPABILITIES.advancedGraphs,collectionHidden:limited,customTabHidden:limited,customSelected:customDrillCollectionSelected,createHidden:!customDrillCollectionSelected||!CAPABILITIES.customDrillCreation,onBack:()=>goBack(),onCollection:selectDrillCollection,onCreate:()=>customEditor.open()},id=>{if(!practiceController.locked())practiceController.open(id).catch(showError);});}
   catch(error){showError(error);return;}
   try{customEditor.connectView(module.mountCustomDrillFields);}catch(error){showError(error);}
 }
@@ -489,8 +494,9 @@ function renderSafetyDisclosure(){
 }
 async function refreshLocalizedViews(){
   await refreshAppShellLocale();
+  gunLibraryCoordinator.refreshSetup();
   renderGunControls();renderPreferences();renderInstallStatus();renderDeviceCheck();renderSettingsOutcome();renderSafetyDisclosure();
-  renderClassCards();renderDrillCatalog();renderCustomCatalog();renderLiveButton();renderDrill();
+  renderClassCards();renderDrillCatalog();renderCustomCatalog();renderLiveButton();renderDrill();updateSequenceDescription();
   await Promise.all([practiceController?.refresh(),sessionController?.refresh()]);practiceGuideController?.refreshLocale();soundCheckController?.updateLocale?.();
   if(activeView==='home')renderHome().catch(showError);
   if(activeView==='history')await renderHistory();
@@ -664,7 +670,7 @@ function displayView(name) {
     showError(Object.assign(new Error('Practice results are not saved. Keep this review open and retry.'), {code:'PRACTICE_RESULTS_UNSAVED'}));
     return;
   }
-  if ((!activeGun || activeGun.needsDetails) && !['gunSetup','guns','settings','about','contact'].includes(name) && !(name==='practiceGuide'&&practiceGuideController?.current()?.publicEntry)) { openGunSetup(activeGun); return; }
+  if ((!activeGun || activeGun.needsDetails) && !['gunSetup','guns','settings','about','contact'].includes(name) && !(name==='practiceGuide'&&practiceGuideController?.current()?.publicEntry)) { openGunSetup(activeGun); setMessage(translate('common','runtimeMain.setupGunToContinue')); return; }
   if (name === 'recognize') { liveValue("drillSelect",''); resetDrill(); }
   const initialDisplay = document.body.dataset.view === 'loading';
   // Scroll APIs flush layout. Reset the already-painted old screen before any
@@ -1005,7 +1011,6 @@ async function renderHistory() {
 async function redirectForStoredLanguage(saved){const locale=normalizeLocale(saved);if(saved!==locale)await setSetting('language',locale);if(location.pathname!=='/'||locale==='en')return false;location.replace(`/${locale}/`);return true;}
 
 async function init() {
-  const savedLanguage=getSetting('language','en');
   bindCalibrationActions();
   const previewPreparation = typeof __FULL_PREVIEW__ !== 'undefined' && __FULL_PREVIEW__
     ? import('./optional/previewTesting.js').then(async module => {
@@ -1015,7 +1020,7 @@ async function init() {
     : null;
   customEditor = createCustomDrillEditor({ doc: document, getCapabilities: () => CAPABILITIES, getContext: () => ({ activeGun, customDrills }), locked: profileLocked,
     titleFor, setBusy, onSave: saveEditedCustomDrill, onMessage: setMessage, onError: showError });
-  screenNavigation = createScreenNavigation({ history: window.history, events: window, initial: routeFor('home'), resolve: resolveRoute, urlFor:appURLs?(route=>{const path=(pendingEntry&&route.view==='gunSetup'?appPathFor(pendingEntry):appPathFor(route))+location.search;return path===location.pathname+location.search?undefined:path;}):undefined,
+  screenNavigation = createScreenNavigation({ history: window.history, events: window, initial: routeFor('home'), resolve: resolveRoute, urlFor:appURLs?(route=>{const path=(pendingEntry&&route.view==='gunSetup'?appPathFor({...pendingEntry,locale:route.locale}):appPathFor(route))+location.search;return path===location.pathname+location.search?undefined:path;}):undefined,
     show: route => displayView(route.view), canLeave: () => !busy && !profileLoading && !preferenceState.pending && !practiceController?.hasUnsavedResults() && !sessionController?.hasUnsavedResults(),
     beforeLeave: async () => { practiceGuideController?.pause(); safetyGate?.cancel(); if (liveSession || livePendingStart) await stopLive();
       if (sessionController?.locked()) await sessionController.interrupt('navigation');
@@ -1222,7 +1227,7 @@ async function init() {
       const full = CAPABILITIES.advancedGraphs;
       document.documentElement.dataset.featureEdition = CAPABILITIES.edition;
       gunLibraryCoordinator.setNotice(full ? 'full' : 'public');
-      if(drillsPage)drillsPage.update({sequenceFull:full});else $('#sequenceDescription').textContent=translate('drills',full?'sequenceGroup.descriptionFull':'sequenceGroup.description');
+      if(drillsPage)drillsPage.update({sequenceFull:full});else updateSequenceDescription();
       informationPages.setFull(full);
     };
     previewTesting = createPreviewTesting({ doc: document, storage,
@@ -1234,8 +1239,8 @@ async function init() {
     CAPABILITIES = previewTesting.capabilities; applyPresentation();
   }
   const recovered = [];
-  const [storedLanguage, library] = await Promise.all([savedLanguage, getLibraryOverview()]);
-  if(await redirectForStoredLanguage(storedLanguage))return;
+  const library=await getLibraryOverview();
+  if(await redirectForStoredLanguage(library.storedLanguage??'en'))return;
   for (const gun of library.guns) recovered.push(...await recoverInterruptedSessions(gun.id));
   await loadActiveGun(library);
   renderSafetyDisclosure();
@@ -1253,7 +1258,7 @@ async function init() {
   if (practiceController) afterPaint(practiceController.renderCatalog).catch(showError);
 }
 
-const informationPages = createInformationBridge({ onBack: () => goBack(), onError: showError, onNavigate: name => { if (screenNavigation) switchView(name); },
+const informationPages = createInformationBridge({ onBack: () => goBack(), onError: showError, onNavigate: name => { if (screenNavigation) switchView(name); },onLocaleChange:locale=>preferenceActions.language(locale),
   canEnhance: () => !profileLocked() && !$('#safetyModal').open });
 init().catch(showError);
 

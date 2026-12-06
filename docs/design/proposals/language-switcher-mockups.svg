@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="940" viewBox="0 0 1320 940" role="img" aria-labelledby="title desc">
+  <title id="title">Three language switcher mockups for Dry Fire With Ease</title>
+  <desc id="desc">Mobile app comparison: a compact EN selector in the header, an open language menu from a globe button, and a language item added to the bottom navigation. The Beta badge is removed in both header concepts.</desc>
+  <defs>
+    <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#0c1216"/><stop offset="1" stop-color="#080d10"/></linearGradient>
+    <linearGradient id="panel" x2="0" y2="1"><stop stop-color="#17232b"/><stop offset="1" stop-color="#121b21"/></linearGradient>
+    <style>
+      text{font-family:Inter,Arial,sans-serif}.title{font-size:28px;font-weight:750;fill:#f4f7fb}.subtitle{font-size:15px;fill:#aab8c2}.phone{fill:url(#bg);stroke:#34444f;stroke-width:2}.header{fill:#151e24}.panel{fill:url(#panel);stroke:#2a3943;stroke-width:2}.muted{fill:#a9bac6}.white{fill:#f4f7fb}.orange{fill:#ff8126}.blue{fill:#49b6ff}.navbg{fill:#10171c;stroke:#2b3841;stroke-width:2}.nav{color:#91a0ad;fill:#91a0ad}.small{font-size:12px}.body{font-size:14px}.label{font-size:11px;font-weight:700;letter-spacing:1.5px}
+    </style>
+  </defs>
+  <rect width="1320" height="940" fill="#0a1014"/>
+  <text x="42" y="52" class="title">Language switcher · mobile concepts</text>
+  <text x="42" y="80" class="subtitle">Beta badge removed from header. Existing colors, logo lockup, and core navigation retained.</text>
+
+  <!-- Concept A -->
+  <g transform="translate(34 116)">
+    <text x="0" y="0" class="title" font-size="20">A · Compact header selector</text>
+    <text x="0" y="24" class="subtitle">Current language always visible</text>
+    <rect x="0" y="42" width="390" height="750" rx="30" class="phone"/>
+    <rect x="2" y="44" width="386" height="112" rx="28" class="header"/>
+    <svg x="22" y="78" width="42" height="42" viewBox="0 0 96 96"><path d="M8 9 46 21v66L32 77V36L8 28zm6 25 16 5v26l-9-6V45l-7-3z" fill="#ff8126"/><path d="m53 21 35-12v19L67 35v42L53 87zm17 18 18-5v9l-10 4v15l-8 6z" fill="#f5f7fa"/></svg>
+    <text x="72" y="99" class="white" font-size="20" font-weight="800" letter-spacing="2">DRY <tspan class="orange">FIRE</tspan></text>
+    <text x="74" y="120" class="muted" font-size="10" font-weight="700" letter-spacing="3">WITH EASE</text>
+    <rect x="198" y="79" width="48" height="38" rx="10" fill="#202d35" stroke="#344650"/>
+    <text x="207" y="103" class="white" font-size="14" font-weight="700">EN</text>
+    <path d="m231 94 5 5 5-5" fill="none" stroke="#d7e0e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="263" cy="98" r="18" fill="#202d35"/><text x="254" y="106" class="white" font-size="24" font-weight="500">ⓘ</text>
+    <circle cx="304" cy="98" r="18" fill="#202d35"/><text x="293" y="107" class="white" font-size="23" font-weight="600">@</text>
+    <rect x="329" y="64" width="48" height="48" rx="13" fill="#22313a" stroke="#ff8126" stroke-width="2"/><path d="m350 78-2 4-4 2-4-1-2 5 3 3v4l-3 3 2 5 4-1 4 2 2 4h5l2-4 4-2 4 1 2-5-3-3v-4l3-3-2-5-4 1-4-2-2-4z" fill="none" stroke="#ff8126" stroke-width="2"/><circle cx="354" cy="93" r="4" fill="none" stroke="#ff8126" stroke-width="2"/>
+    <rect x="22" y="176" width="346" height="56" rx="14" fill="#11191e" stroke="#34444f" stroke-width="2"/><text x="40" y="210" class="orange" font-size="17">▸ Safety check</text><text x="220" y="210" class="muted" font-size="13">Required before recording</text>
+    <rect x="22" y="250" width="346" height="108" rx="18" class="panel"/><rect x="38" y="270" width="68" height="68" rx="14" fill="#101a20"/><text x="120" y="280" class="muted label">ACTIVE GUN</text><text x="120" y="310" class="white" font-size="22" font-weight="700">Grrf</text><text x="120" y="336" class="muted" font-size="17">Handguns</text><text x="298" y="297" class="blue" font-size="15">Switch gun</text>
+    <text x="28" y="410" class="white" font-size="22" font-weight="700">Train by sound.</text><text x="28" y="438" class="muted body">Build faster, more consistent</text><text x="28" y="458" class="muted body">mechanical skills.</text>
+    <rect x="22" y="478" width="346" height="58" rx="15" class="panel"/><text x="42" y="513" class="white" font-size="18" font-weight="700">Learn Sounds</text><text x="42" y="530" class="muted small">Learn and recognize each core action sound.</text>
+    <rect x="22" y="548" width="346" height="58" rx="15" class="panel"/><text x="42" y="583" class="white" font-size="18" font-weight="700">Drills</text><text x="42" y="600" class="muted small">Practice with guided sessions.</text>
+    <rect x="213" y="129" width="155" height="132" rx="15" fill="#1a2730" stroke="#3a4b56" stroke-width="2"/>
+    <text x="229" y="154" class="white" font-size="14" font-weight="700">Language</text>
+    <rect x="222" y="165" width="137" height="27" rx="8" fill="#263742"/><text x="234" y="183" class="white small">English</text><text x="338" y="184" class="orange" font-size="16">✓</text>
+    <text x="234" y="214" class="muted small">Deutsch</text><text x="234" y="240" class="muted small">Nederlands</text>
+    <rect x="2" y="647" width="386" height="143" rx="0" class="navbg"/>
+    <g class="nav" text-anchor="middle" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M56 693l15-13 15 13v20H74v-13h-7v13H56z"/><path d="M143 692v10m9-17v24m9-30v36m9-26v17m9-10v4"/><circle cx="250" cy="697" r="13"/><circle cx="250" cy="697" r="5"/><path d="M250 677v7m0 26v7m-20-20h7m26 0h7"/><path d="M319 700h6v13h-6zm11-12h6v25h-6zm11-13h6v38h-6z"/>
+    </g>
+    <g text-anchor="middle" class="nav" font-size="13"><text x="71" y="735">Home</text><text x="160" y="735">Learn</text><text x="250" y="735">Drills</text><text x="338" y="735">History</text></g>
+    <text x="22" y="817" class="subtitle" font-size="12">Pros: visible · Trade-off: tighter header</text>
+  </g>
+
+  <!-- Concept B -->
+  <g transform="translate(465 116)">
+    <text x="0" y="0" class="title" font-size="20">B · Globe menu in header</text>
+    <text x="0" y="24" class="subtitle">Tap globe to choose a language</text>
+    <rect x="0" y="42" width="390" height="750" rx="30" class="phone"/>
+    <rect x="2" y="44" width="386" height="112" rx="28" class="header"/>
+    <svg x="22" y="78" width="42" height="42" viewBox="0 0 96 96"><path d="M8 9 46 21v66L32 77V36L8 28zm6 25 16 5v26l-9-6V45l-7-3z" fill="#ff8126"/><path d="m53 21 35-12v19L67 35v42L53 87zm17 18 18-5v9l-10 4v15l-8 6z" fill="#f5f7fa"/></svg>
+    <text x="72" y="99" class="white" font-size="20" font-weight="800" letter-spacing="2">DRY <tspan class="orange">FIRE</tspan></text>
+    <text x="74" y="120" class="muted" font-size="10" font-weight="700" letter-spacing="3">WITH EASE</text>
+    <circle cx="224" cy="98" r="19" fill="#25343d" stroke="#ff8126" stroke-width="2"/><circle cx="224" cy="98" r="10" fill="none" stroke="#ff9b56" stroke-width="2"/><path d="M214 98h20M224 88c5 6 5 14 0 20M224 88c-5 6-5 14 0 20" fill="none" stroke="#ff9b56" stroke-width="1.5"/>
+    <circle cx="267" cy="98" r="18" fill="#202d35"/><text x="258" y="106" class="white" font-size="24">ⓘ</text>
+    <circle cx="306" cy="98" r="18" fill="#202d35"/><text x="295" y="107" class="white" font-size="23" font-weight="600">@</text>
+    <rect x="321" y="64" width="48" height="48" rx="13" fill="#22313a" stroke="#ff8126" stroke-width="2"/><path d="m342 78-2 4-4 2-4-1-2 5 3 3v4l-3 3 2 5 4-1 4 2 2 4h5l2-4 4-2 4 1 2-5-3-3v-4l3-3-2-5-4 1-4-2-2-4z" fill="none" stroke="#ff8126" stroke-width="2"/><circle cx="346" cy="93" r="4" fill="none" stroke="#ff8126" stroke-width="2"/>
+    <rect x="22" y="176" width="346" height="56" rx="14" fill="#11191e" stroke="#34444f" stroke-width="2"/><text x="40" y="210" class="orange" font-size="17">▸ Safety check</text><text x="220" y="210" class="muted" font-size="13">Required before recording</text>
+    <rect x="22" y="250" width="346" height="108" rx="18" class="panel"/><rect x="38" y="270" width="68" height="68" rx="14" fill="#101a20"/><text x="120" y="280" class="muted label">ACTIVE GUN</text><text x="120" y="310" class="white" font-size="22" font-weight="700">Grrf</text><text x="120" y="336" class="muted" font-size="17">Handguns</text><text x="298" y="297" class="blue" font-size="15">Switch gun</text>
+    <text x="28" y="410" class="white" font-size="22" font-weight="700">Train by sound.</text><text x="28" y="438" class="muted body">Build faster, more consistent</text><text x="28" y="458" class="muted body">mechanical skills.</text>
+    <rect x="22" y="478" width="346" height="58" rx="15" class="panel"/><text x="42" y="513" class="white" font-size="18" font-weight="700">Learn Sounds</text><text x="42" y="530" class="muted small">Learn and recognize each core action sound.</text>
+    <rect x="22" y="548" width="346" height="58" rx="15" class="panel"/><text x="42" y="583" class="white" font-size="18" font-weight="700">Drills</text><text x="42" y="600" class="muted small">Practice with guided sessions.</text>
+    <rect x="213" y="129" width="155" height="132" rx="15" fill="#1a2730" stroke="#3a4b56" stroke-width="2"/>
+    <text x="229" y="154" class="white" font-size="14" font-weight="700">Language</text>
+    <rect x="222" y="165" width="137" height="27" rx="8" fill="#263742"/><text x="234" y="183" class="white small">English</text><text x="338" y="184" class="orange" font-size="16">✓</text>
+    <text x="234" y="214" class="muted small">Deutsch</text><text x="234" y="240" class="muted small">Nederlands</text>
+    <rect x="2" y="647" width="386" height="143" class="navbg"/>
+    <g class="nav" text-anchor="middle" fill="none" stroke="currentColor" stroke-width="2"><path d="M56 693l15-13 15 13v20H74v-13h-7v13H56z"/><path d="M143 692v10m9-17v24m9-30v36m9-26v17m9-10v4"/><circle cx="250" cy="697" r="13"/><circle cx="250" cy="697" r="5"/><path d="M250 677v7m0 26v7m-20-20h7m26 0h7"/><path d="M319 700h6v13h-6zm11-12h6v25h-6zm11-13h6v38h-6z"/></g>
+    <g text-anchor="middle" class="nav" font-size="13"><text x="71" y="735">Home</text><text x="160" y="735">Learn</text><text x="250" y="735">Drills</text><text x="338" y="735">History</text></g>
+    <text x="22" y="817" class="subtitle" font-size="12">Pros: compact · Trade-off: one extra tap</text>
+  </g>
+
+  <!-- Concept C -->
+  <g transform="translate(896 116)">
+    <text x="0" y="0" class="title" font-size="20">C · Fifth bottom item</text>
+    <text x="0" y="24" class="subtitle">Language gets a permanent tab</text>
+    <rect x="0" y="42" width="390" height="750" rx="30" class="phone"/>
+    <rect x="2" y="44" width="386" height="112" rx="28" class="header"/>
+    <svg x="22" y="78" width="42" height="42" viewBox="0 0 96 96"><path d="M8 9 46 21v66L32 77V36L8 28zm6 25 16 5v26l-9-6V45l-7-3z" fill="#ff8126"/><path d="m53 21 35-12v19L67 35v42L53 87zm17 18 18-5v9l-10 4v15l-8 6z" fill="#f5f7fa"/></svg>
+    <text x="72" y="99" class="white" font-size="20" font-weight="800" letter-spacing="2">DRY <tspan class="orange">FIRE</tspan></text>
+    <text x="74" y="120" class="muted" font-size="10" font-weight="700" letter-spacing="3">WITH EASE</text>
+    <circle cx="260" cy="98" r="18" fill="#202d35"/><text x="251" y="106" class="white" font-size="24">ⓘ</text><circle cx="306" cy="98" r="18" fill="#202d35"/><text x="295" y="107" class="white" font-size="23" font-weight="600">@</text>
+    <rect x="329" y="64" width="48" height="48" rx="13" fill="#22313a" stroke="#ff8126" stroke-width="2"/><path d="m350 78-2 4-4 2-4-1-2 5 3 3v4l-3 3 2 5 4-1 4 2 2 4h5l2-4 4-2 4 1 2-5-3-3v-4l3-3-2-5-4 1-4-2-2-4z" fill="none" stroke="#ff8126" stroke-width="2"/><circle cx="354" cy="93" r="4" fill="none" stroke="#ff8126" stroke-width="2"/>
+    <rect x="22" y="176" width="346" height="56" rx="14" fill="#11191e" stroke="#34444f" stroke-width="2"/><text x="40" y="210" class="orange" font-size="17">▸ Safety check</text><text x="220" y="210" class="muted" font-size="13">Required before recording</text>
+    <rect x="22" y="250" width="346" height="108" rx="18" class="panel"/><rect x="38" y="270" width="68" height="68" rx="14" fill="#101a20"/><text x="120" y="280" class="muted label">ACTIVE GUN</text><text x="120" y="310" class="white" font-size="22" font-weight="700">Grrf</text><text x="120" y="336" class="muted" font-size="17">Handguns</text><text x="298" y="297" class="blue" font-size="15">Switch gun</text>
+    <text x="28" y="410" class="white" font-size="22" font-weight="700">Train by sound.</text><text x="28" y="438" class="muted body">Build faster, more consistent</text><text x="28" y="458" class="muted body">mechanical skills.</text>
+    <rect x="22" y="478" width="346" height="58" rx="15" class="panel"/><text x="42" y="513" class="white" font-size="18" font-weight="700">Learn Sounds</text><text x="42" y="530" class="muted small">Learn and recognize each core action sound.</text>
+    <rect x="22" y="548" width="346" height="58" rx="15" class="panel"/><text x="42" y="583" class="white" font-size="18" font-weight="700">Drills</text><text x="42" y="600" class="muted small">Practice with guided sessions.</text>
+    <rect x="2" y="635" width="386" height="155" class="navbg"/>
+    <g text-anchor="middle" fill="none" stroke="#91a0ad" stroke-width="2"><path d="M35 686l11-10 11 10v15h-9v-10h-5v10h-8z"/><path d="M108 684v8m7-13v19m7-24v29m7-20v12m7-8v4"/><circle cx="195" cy="691" r="11"/><circle cx="195" cy="691" r="4"/><path d="M195 675v5m0 22v5m-16-16h5m22 0h5"/><path d="M269 694h5v9h-5zm9-9h5v18h-5zm9-10h5v28h-5z"/><circle cx="345" cy="689" r="12"/><path d="M333 689h24m-12-12c6 7 6 17 0 24m0-24c-6 7-6 17 0 24"/></g>
+    <g text-anchor="middle" class="nav" font-size="11"><text x="46" y="724">Home</text><text x="121" y="724">Learn</text><text x="195" y="724">Drills</text><text x="280" y="724">History</text><text x="345" y="724">EN</text></g>
+    <rect x="316" y="649" width="58" height="96" rx="12" fill="none" stroke="#ff8126" stroke-width="2"/>
+    <text x="22" y="817" class="subtitle" font-size="12">Pros: always visible · Trade-off: crowded tabs</text>
+  </g>
+</svg>

@@ -31,7 +31,7 @@ test('Strict Mode chrome preserves other owners and keyboard focus, with exactly
   act(()=>{bridge.view('settings');bridge.status('Listening');bridge.navigationDisabled(true);});
   expect(screen.getByRole('button',{name:'Settings'})).toHaveAttribute('aria-current','page');
   expect(document.getElementById('statusPill')).toHaveTextContent('Listening');
-  for(const button of document.querySelectorAll('.tab'))expect(button).toBeDisabled();
+  for(const button of document.querySelectorAll('button.tab'))expect(button).toBeDisabled();expect(screen.getByRole('combobox',{name:'Language'})).toBeDisabled();
   act(()=>{bridge.dispose();bridge.dispose();});
 });
 

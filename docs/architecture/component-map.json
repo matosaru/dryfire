@@ -910,9 +910,13 @@
       "tests": "apps/web/src/pages/LearnPage/LearnPage.test.tsx",
       "entry": "apps/web/src/pages/LearnPage/index.ts",
       "cssImports": [
-        "apps/web/src/pages/LearnPage/LearnPage.css"
+        "apps/web/src/pages/LearnPage/LearnPage.css",
+        "apps/web/src/pages/LearnPage/LearnPage.recording-actions.css"
       ],
-      "cssDelivery": "aggregate"
+      "cssDelivery": "aggregate",
+      "cssFragments": [
+        "apps/web/src/pages/LearnPage/LearnPage.recording-actions.css"
+      ]
     },
     {
       "name": "LiveListenPage",

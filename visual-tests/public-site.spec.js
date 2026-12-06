@@ -22,6 +22,13 @@ test('German and Dutch public routes are complete, indexable and fit mobile with
   await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute('content',route.locale==='de'?'de_DE':'nl_NL');
   await expect(page.locator('h1')).toHaveText(route.heading);
   expect(await page.locator('link[rel="alternate"]').count(),route.path).toBe(4);
+  if(route.id==='home'){
+   const language=page.locator('.tab-language-menu');await expect(language).toHaveAttribute('data-locale',route.locale);
+   await expect(language.locator('summary')).toHaveAttribute('aria-label',`${route.locale==='de'?'Sprache':'Taal'}: ${route.locale==='de'?'Deutsch':'Nederlands'}`);
+   await language.locator('summary').click();
+   const target=ALL_PUBLIC_ROUTES.find(candidate=>candidate.id===route.id&&candidate.locale===(route.locale==='de'?'nl':'de'));
+   await language.getByRole('link',{name:route.locale==='de'?'Nederlands':'Deutsch'}).click();await expect(page).toHaveURL(new RegExp(`${target?.locale==='de'?'/de/':'/nl/'}$`));
+  }
   expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),route.path).toBeLessThanOrEqual(0);
  }
  await context.close();
@@ -43,6 +50,14 @@ test('changing Settings language preserves local gun/history data and the matchi
  await page.locator('#settingsShortcut').click();await expect(page.locator('#settings-title')).toHaveText('Einstellungen');await expect(page.locator('#language')).toHaveValue('de');await page.locator('#language').selectOption('en');await expect(page).toHaveURL(/\/settings\/$/);await expect(page.locator('html')).toHaveAttribute('lang','en');
  await page.goto('/');await expect(page).toHaveURL(/\/$/);await expect(page.locator('html')).toHaveAttribute('lang','en');
  await page.goto('/nl/settings/');await expect(page.locator('html')).toHaveAttribute('lang','nl');await expect(page.locator('#settings-title')).toHaveText('Instellingen');await expect(page.locator('#language')).toHaveValue('nl');
+});
+test('bottom language selector preserves the active app page and persists the selection',async({page})=>{
+ await restore(page);await expect(page.locator('#homeView')).toBeVisible();await page.goto('/history/');await expect(page.locator('#historyView')).toBeVisible();
+ await page.locator('#languageSwitcher').selectOption('de');await expect(page).toHaveURL(/\/de\/history\/$/);await expect(page.locator('#history-title')).toHaveText('Verlauf');
+ await expect(page.locator('#languageSwitcher')).toHaveValue('de');await expect(page.locator('#activeGunName')).toHaveText('QA Handgun');
+ await page.locator('#languageSwitcher').selectOption('nl');await expect(page).toHaveURL(/\/nl\/history\/$/);await expect(page.locator('#history-title')).toHaveText('Geschiedenis');
+ await page.locator('#languageSwitcher').selectOption('en');await expect(page).toHaveURL(/\/history\/$/);await expect(page.locator('#history-title')).toHaveText('History');
+ await page.locator('#settingsShortcut').click();await expect(page.locator('#language')).toHaveValue('en');
 });
 test('cold localized Settings routes refresh the full shell and dynamic summaries',async({page})=>{
  await restore(page);await expect(page.locator('#homeView')).toBeVisible();await expect(page.locator('#activeGunName')).toHaveText('QA Handgun');

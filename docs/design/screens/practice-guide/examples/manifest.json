@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "087c7c36f7cb1757a40a4faf564a40e52c011668",
+  "sourceCommit": "8a2eae0bdf8122eb126d30dd0a26e868852a81b2",
   "renderer": "mcr.microsoft.com/playwright:v1.58.2-noble@sha256:65cefd09a5e943921ecd3a6e5414c603db2eb161e9eb48f2e2ccc63486dc7dc0",
   "sources": {
     "src/styles.css": "8ffd2be91b0372419a98dd631ee465b6c02368d4c6f4febff01ad78f9713ffbc",
@@ -11,7 +11,7 @@
     "apps/web/src/styles/legacy-card-foundation.css": "80e3c7a80c373fe764f4cde19f02f26878133335fb798c1db7580a98eb02b74d",
     "packages/ui/src/SafetyDisclosure/SafetyDisclosure.css": "f7e523996aef9862a7b22f2814422601fd38a22f7361810d0aeba45d886c043f",
     "apps/web/src/styles/legacy-checkbox-foundation.css": "3ce8b38973f9e3c9c74d990a429b21a3316c6d14e88f86a163d89bc010530faa",
-    "packages/ui/src/BottomNavigation/BottomNavigation.css": "5708fbb98df65fe43f6ec0e2a4f2b1bfb8c973a9c5c95098e78b220975fd0ac4",
+    "packages/ui/src/BottomNavigation/BottomNavigation.css": "1b01715370af429dc955cf1eba32e4e5581c6d56d283873bb2f6bcf932bbffa5",
     "apps/web/src/styles/legacy-cards.css": "1859a192b56f8d040b6380ab4b85ae8317245d353ba93ab3f4715b799ef1cc54",
     "packages/ui/src/PageHeading/PageHeading.css": "17a188929d245b237da7e8832a3779beb7f3a3208acc7131d1433f3617225b5d",
     "apps/web/src/pages/LearnPage/LearnPage.css": "1be7874e8228e2159550a7d8f41ef0c0e6cd6bfe73b481eeffc8afdd3cb8da2d",
@@ -28,7 +28,7 @@
     "apps/web/src/pages/ContactPage/ContactPage.css": "48411add5890d908e191a4340ec2a2154fa4a328c578e4daf4b1240ed3775d71",
     "apps/web/src/styles/legacy-before-evaluation.css": "894976008e366a76806eb6b3f82711befb050a868cb29a85b11e6086c8a0fe96",
     "packages/ui/src/EvaluationPanel/EvaluationPanel.css": "a8663aaee9b9f8c1ddc06abcb178fb9c7dabc4b396d3cf55ce060f1f0b4fd3ae",
-    "apps/web/src/styles/legacy-after-evaluation.css": "0989a333adf141fe1ab5eb6be5ea099b73ba2d04556dc4f60b546ff94fba00bc",
+    "apps/web/src/styles/legacy-after-evaluation.css": "946bf27b9605c98b04f08b99765ca1aca2d4be6aacd830aff9a1b5def2e0b203",
     "apps/web/src/pages/HomePage/HomePage.css": "3de3ca1df3c36b593d68a8440dd67640b8297e8811ce656e763b348284dd85ed",
     "apps/web/src/styles/legacy-before-settings.css": "d796631fab5158684181d488c644afeaae2d5bc8453d086c6098793e39e14426",
     "apps/web/src/features/settings/components/SettingsSection/SettingsSection.css": "91bc51702a8d004b6e0480ef14392690722bd7e08ad7864a5ba6884c8d28f898",
@@ -38,11 +38,11 @@
     "apps/web/src/features/live-listen/components/LiveCapturePanel/LiveCapturePanel.css": "b2710c830140877fd7578d210bfdc908c8a989a6f6ea7454b97e710241b5d4fe",
     "apps/web/src/features/live-listen/components/LiveResultPanel/LiveResultPanel.css": "f18e30051a3813bf73aad3db6fe52141fecaa90e5b221a5fb6542ca02e5bc263",
     "apps/web/src/pages/LiveListenPage/LiveListenPage.css": "03016410bb5cd5b9f71a8abaceeaa1dd6ad4063ce519be3ccf3d01d56e6bfd6d",
-    "apps/web/src/styles/legacy-before-drills.css": "d566cfef163d973fa83c264448277d297eb47652ede3b6b10ef003b7f11428c1",
+    "apps/web/src/styles/legacy-before-drills.css": "c998e8af755e23e8773d0df7cb226b291e927619099f3bc2f867a5f00655f2ce",
     "apps/web/src/pages/DrillsPage/DrillsPage.css": "feb6b089447e868bc730042cfed73d9e6b9cdac472abd54a76305b635a40c0bb",
     "packages/ui/src/DrillCard/DrillCard.css": "923b1214eee270df3ba6d7198671abdf40e4d9b974a86bbfc37e2631c83b0c2f",
     "apps/web/src/features/settings/components/SettingsAction/SettingsAction.css": "cb71cc3f6a2be6e4a61c0b7b678abb557323520d16d0ec884bd98c6ae62b1e84",
-    "apps/web/src/styles/legacy-after-drill-cards.css": "2b75727f5bd9c4c7ce40d1969338bdbe5427f5c65ee127eb6975139c0233e3cc",
+    "apps/web/src/styles/legacy-after-drill-cards.css": "3e6be25983bb537e38c6874b5dfd258158dd5917f3dfa4f3339a4598ee9d95b0",
     "packages/ui/src/GunSwitcher/GunSwitcher.css": "d03e8a502397a83c65cf15529ad9d80c5b33324400cf5232b41d1dae4deff141",
     "packages/ui/src/GunContext/GunContext.css": "a68e4621c29fccea24e4163edf42adcb91acc25298ca8db50218a317bb6cf795",
     "apps/web/src/pages/GunSetupPage/GunSetupPage.css": "3e3931664bd99a0a8953afe777995fbbbc833531231895a2c05d5bec214d4ca9",
@@ -76,7 +76,7 @@
     "packages/ui/src/SafetyDialog/SafetyDialog.css": "9fce4cb51ca13fd06dc417e38edd794a01fff18133ead32717822e7d7d14b1e7",
     "apps/web/src/styles/legacy-progress-filters.css": "c3dbdea426e0bd342260b00059c76062478424152c45a66108aefbb2cbce2dc0",
     "apps/web/src/styles/legacy-after-progress-content.css": "513939e49a9257f85c919cb28dcc747570b4ff8f383c87f6095d952a94b45cbd",
-    "tools/style-sources.mjs": "fd3428680eb4566462f870ea22a6acd141fed88c6c5f0ff49b8b85727e3b47ad",
+    "tools/style-sources.mjs": "fec41f71749e41916815aae4de9d45d01925a967ae02a25554c26873b6ba98b3",
     "vite.config.js": "b45a2d2ef7cbe8b3a7b5883de59f10b64519e5929b1ebefc41e3d36fd735e7f4",
     "tools/minify-html.mjs": "74d15e28f128e2ca19305ecea8a014b91d4a4fa4df0611880e4cb57afdb76f01",
     "tools/static-catalog.mjs": "f6874ada0ecf772e2f262c9c22c87e243dcd3998f90af7d2eafcf5775bfb7247",
@@ -88,7 +88,7 @@
     "apps/web/src/localization/react.ts": "c77a2998f44dc010c5a1ad540cc32ef78c2f755c4d6d261c210428c198dd9717",
     "src/practiceGuideController.js": "bef867a49594c0899b753d0d8401e322b0b7808272512bb813d163fb5271b394",
     "src/practiceGuideBridge.js": "fab654eeb76d78e37913f9fa00abf93fddda621be4c201f537ec511acf9c04f4",
-    "src/main.js": "ac82650788fcb4e2fc038baa3258427705774e655f5f41bd990acf41d9d12edb",
+    "src/main.js": "721af16269d87c64412e1ad1c58c6f48b980dfe8b47e57b6821d7eba87ccdc55",
     "src/afterPaint.js": "403723edaf8ea01aafaccf81a4ee7948b6f72256d1df3ef3a96ed638f905b8b1",
     "src/practiceGuideRendering.js": "c0cf205b639df03e4cc592a25ac1d3b1318a184e1828608d5710f507da80d0f0",
     "src/practiceGuideExamples.js": "f2b21b862d222a2d12aff8799e7bcc1ee9dbc0638f8512d3e82dbc7660eb5962",
@@ -137,7 +137,7 @@
       "frames": 47,
       "frameMs": 200,
       "file": "single.gif",
-      "sha256": "a8532b6b48633c57a6e7f8c5d4c057184459f51b826001e3b56fda053b13d419",
+      "sha256": "4e26b4c87549145138cbd3779ad5efa292d3587ba06e56632703628761135312",
       "width": 358,
       "height": 1004
     },
@@ -146,7 +146,7 @@
       "frames": 42,
       "frameMs": 200,
       "file": "single-early.gif",
-      "sha256": "28785e3ec850ff10b145f88600cc595dad4e68f6e598346946b77437555c2e71",
+      "sha256": "38677e85a9856f757b429b7f20294dd100d5188d5799722fe9d3f1790a3ba42d",
       "width": 358,
       "height": 1004
     },
@@ -164,7 +164,7 @@
       "frames": 68,
       "frameMs": 200,
       "file": "par.gif",
-      "sha256": "3c7a37e1c8e7548e949a4161824d077ba1aac2935f27439385cd2ac65c7734f8",
+      "sha256": "f11377560b72ee226aba3e75f52c8bd21dfa95885aa5e8f70280cbee19f14afa",
       "width": 358,
       "height": 1004
     },
@@ -182,7 +182,7 @@
       "frames": 56,
       "frameMs": 200,
       "file": "sequence-trigger-only.gif",
-      "sha256": "4aaef87e22a53223b9052ad5c594c3023f715264a78da08d1591463743804d6a",
+      "sha256": "fef6dd5cc495722a6249409263e07390acb0d4e4f0c5cc4c44f188a68c54700a",
       "width": 358,
       "height": 750
     },
@@ -191,7 +191,7 @@
       "frames": 64,
       "frameMs": 200,
       "file": "sequence-rack-trigger.gif",
-      "sha256": "34733136ff523430cf7a3874e05d0e7f4d5378b82de72e7685709c537e6ef81e",
+      "sha256": "a0308959d3b835dc8e8d8276754fe1d8861901068de94c4d029a120cc2953804",
       "width": 358,
       "height": 750
     },
@@ -200,7 +200,7 @@
       "frames": 64,
       "frameMs": 200,
       "file": "sequence-mag-trigger.gif",
-      "sha256": "9bd3113e67ce1a9f5e1dd842cdae8cb7da00e3a620bb1c16b64db9e2d564462a",
+      "sha256": "5bde6fc49e7932773dd0e715c3f0f3952990ca62fbed7870ecd4352df2452599",
       "width": 358,
       "height": 750
     },
@@ -209,7 +209,7 @@
       "frames": 72,
       "frameMs": 200,
       "file": "sequence-draw-mag-trigger.gif",
-      "sha256": "3c59b736e442ec80536fb965321ddcd32415841f5cbcb0371ae5c5dd56b2234d",
+      "sha256": "eeffa1b351fea4e5d5c2f242c2b699059ca289a3fda44a0742cfe4f20bfffbd1",
       "width": 358,
       "height": 750
     },
@@ -218,7 +218,7 @@
       "frames": 72,
       "frameMs": 200,
       "file": "sequence-custom.gif",
-      "sha256": "9627cf2f90739ad242d155c8ea4d13383c2322ebf982f35a2a418345707322ae",
+      "sha256": "1f8879ea982e69b50f7a353f354dafb2fdd249f95941c5bcd0ca032dd10119b0",
       "width": 358,
       "height": 750
     }

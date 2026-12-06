@@ -30,7 +30,7 @@ function setup(gun={id:'a',name:'Test',type:'Handguns'}){
   getCalibrationExamples:jest.fn(async()=>[{kind:'noise'}]),getSetting:jest.fn(async(key)=>key==='appearance'?'light':true),
   normalizeAudioPreferences,normalizeMeasurementSystem,normalizeEnabledLabels,initialEnabledLabels,normalizeMaxResults,currentDrill:jest.fn(id=>id==='valid'?{id}:null),
   sessionController:{reset:jest.fn()},practiceController:{reset:jest.fn()},customEditor:{reset:jest.fn()},DRILLS:[{id:'valid',title:'Valid sequence'}],
-  loadLocale:jest.fn(async()=>{}),refreshAppShellLocale:jest.fn(async()=>{}),localizeAppShell:jest.fn(),localizeStaticSettings:jest.fn(),localizedShellCopy:jest.fn(()=>({})),appURLs:false,appPathFor:jest.fn(()=>'/'),renderInstallStatus:jest.fn(),renderDeviceCheck:jest.fn(),renderSafetyDisclosure:jest.fn(),applyAppearance:jest.fn(),selectDrillCollection:jest.fn(),renderGunControls:jest.fn(),renderClassCards:jest.fn(),renderDrillCatalog:jest.fn(),
+  loadLocale:jest.fn(async()=>{}),currentLocale:()=> 'en',currentCatalog:()=>({common:{shellStartup:'Ready'}}),refreshAppShellLocale:jest.fn(async()=>{}),localizeAppShell:jest.fn(),localizeStaticSettings:jest.fn(),localizedShellCopy:jest.fn(()=>({})),appURLs:false,appPathFor:jest.fn(()=>'/'),renderInstallStatus:jest.fn(),renderDeviceCheck:jest.fn(),renderSafetyDisclosure:jest.fn(),applyAppearance:jest.fn(),selectDrillCollection:jest.fn(),renderGunControls:jest.fn(),renderClassCards:jest.fn(),renderDrillCatalog:jest.fn(),
   renderCustomCatalog:jest.fn(),resetDrill:jest.fn(),renderPreferences:jest.fn(),renderHome:jest.fn(async()=>{}),
  };
  bindPreferenceContext(context);
@@ -62,7 +62,7 @@ test('profile reads failing before presentation do not render a partially loaded
 test('atomic library snapshot holds profile and preferences until the complete read resolves',async()=>{
  const {context:c,load}=setup(),snapshot=deferred();c.getLibraryOverview.mockReturnValue(snapshot.promise);
  const pending=load();expect(c.getLibraryOverview).toHaveBeenCalledTimes(1);expect(c.applyAppearance).not.toHaveBeenCalled();expect(c.renderGunControls).not.toHaveBeenCalled();
- snapshot.resolve({activeGun:{id:'a',name:'Test'},guns:[{id:'a'}],devicePreferences:{appearance:'light',vibrationFeedback:true}});await pending;expect(c.applyAppearance).toHaveBeenCalledTimes(1);
+ snapshot.resolve({activeGun:{id:'a',name:'Test'},guns:[{id:'a'}],devicePreferences:{appearance:'light',vibrationFeedback:true,language:'de'}});await pending;expect(c.applyAppearance).toHaveBeenCalledTimes(1);
 });
 test('standalone preference reload still waits for both device settings',async()=>{
  const {context:c,loadPreferences}=setup(),appearance=deferred(),requested=deferred();

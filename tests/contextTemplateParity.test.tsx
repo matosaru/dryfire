@@ -59,7 +59,7 @@ test.each([
 });
 
 
-test('ordered global CSS matches the CHG-063 candidate after History delete styles became component-owned',()=>{
- const proof=JSON.parse(readFileSync(new URL('../docs/design/proposals/chg-063/review.json',import.meta.url),'utf8'));
- expect(createHash('sha256').update(composedStyles().css).digest('hex')).toBe(proof.globalCssAfterHistoryComponentExtractionSha256);
+test('ordered global CSS matches the reviewed CHG-072 Language selector candidate',()=>{
+ const proof=JSON.parse(readFileSync(new URL('../docs/design/proposals/chg-072/review.json',import.meta.url),'utf8'));
+ expect(createHash('sha256').update(composedStyles().css).digest('hex')).toBe(proof.composedCssSha256);
 });

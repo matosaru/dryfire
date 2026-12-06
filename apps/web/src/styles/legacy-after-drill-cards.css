@@ -16,7 +16,7 @@ body{background:radial-gradient(ellipse at top,#192127,#090e12 65%)}
 .brand-heading{display:flex;align-items:center;gap:8px}
 .beta-badge{flex:none;align-self:flex-start;margin-top:1px;padding:4px 6px;border:1px solid #ffb26b;border-radius:5px;background:#ff8a32;color:#10161b;font-size:.875rem;font-weight:900;line-height:1.2;letter-spacing:.06em}
 .tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);z-index:20;border-radius:0;border:0;border-top:1px solid #2b353e;background:rgba(15,22,28,.97);padding:9px 10px calc(9px + env(safe-area-inset-bottom));margin:0;backdrop-filter:blur(18px)}
-.tab{font-size:.66rem;font-weight:500;min-height:52px;color:#8b99a9}.tab.active{background:none;color:#ff8126}.nav-glyph{font-size:25px;margin-bottom:5px}
+.tab{font-size:.66rem;min-height:52px}.tab.active{background:none;color:#ff8126}.nav-glyph{font-size:25px;margin-bottom:5px}
 .safety-disclosure{margin:0 0 16px;border:1px solid #34404a;border-radius:10px;background:#121a20}.safety-disclosure>summary{padding:10px 12px;color:#ffad73;font-size:.76rem;cursor:pointer}.safety-disclosure>summary span{float:right;color:#a0acb8;font-size:.69rem}.safety-card{border:0;margin:0;background:none}.safety-card p{line-height:1.5}
 .welcome-card,.dashboard-card,.class-card,.preset-card,.settings-group{background:linear-gradient(135deg,#1d262e,#141c23);border:1px solid #2c3741;border-radius:15px;box-shadow:0 6px 16px #0002}
 .welcome-card{padding:24px;margin-bottom:16px}.welcome-card h1{font-size:1.1rem;margin:0 0 7px}.welcome-card p{color:#bdc8d3;font-size:.9rem;line-height:1.45;margin-bottom:12px}.orange-rule{display:block;width:35px;height:4px;border-radius:4px;background:#ff8126}

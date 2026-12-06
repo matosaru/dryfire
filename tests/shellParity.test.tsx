@@ -24,6 +24,6 @@ test('the typed shell exactly preserves the released DOM, text, SVGs, IDs and de
   const safety = <dialog id="safetyModal" />, context = <section id="gunContext" />, page = <section id="homeView" />;
   const expected = legacy.replace('{{safetyModal}}', renderToStaticMarkup(safety))
     .replace('{{context}}', renderToStaticMarkup(context)).replace('{{pages}}', renderToStaticMarkup(page));
-  const actual = renderToStaticMarkup(<AppShell safety={safety} context={context} footerNotice={<p id="previewModeBadge" className="preview-mode-badge" role="status">Private preview · Free mode</p>}>{page}</AppShell>);
+  const actual = renderToStaticMarkup(<AppShell locale="en" labels={{languageLabel:"Language"}} safety={safety} context={context} footerNotice={<p id="previewModeBadge" className="preview-mode-badge" role="status">Private preview · Free mode</p>}>{page}</AppShell>);
   expect(shell(actual)).toEqual(shell(expected));
 });

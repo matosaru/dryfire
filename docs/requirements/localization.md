@@ -32,7 +32,7 @@ Localized public pages must be crawlable in initial HTML where current SEO archi
 
 ## Accessibility and layout
 
-The language selector has a visible associated label, correct current value, keyboard operation and a non-color selected state. Locale changes preserve focus where the same control exists and expose the changed language to assistive technology. German long strings may wrap; no labels, buttons, actions, headings or validation copy may clip, overlap or become unreachable at the supported mobile width. All interactive states and copy are functional-testable. Visual screenshot tests remain English-only, in the project's one configured browser/mobile viewport policy.
+The reusable shared bottom navigation includes language selection on every app and public page. Interactive app screens use the native accessible select. Static SEO pages use the same component's keyboard-operable language menu with real links to the equivalent translated route, so switching works before JavaScript and preserves crawlable initial HTML. Both forms visibly identify the active locale, provide localized accessible labels/options and expose the current page; locale changes preserve focus when the same control remains available. German long strings may wrap; no labels, buttons, actions, headings or validation copy may clip, overlap or become unreachable at the supported mobile width. All interactive states and copy are functional-testable. Visual screenshot tests remain English-only, in the project's one configured browser/mobile viewport policy.
 
 ## Acceptance and exclusions
 

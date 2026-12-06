@@ -2,7 +2,7 @@ import { listeningReadiness, type ListeningReadinessInput, type ListeningReason 
 const ready = { gunAvailable: true, count: 3, minimum: 3 };
 
 test.each<[string,Partial<ListeningReadinessInput>,ListeningReason,boolean]>([
-  ['no gun', { gunAvailable: false }, 'gun', true],
+  ['no gun', { gunAvailable: false }, 'gun', false],
   ['loading an otherwise trained gun', { loading: true }, 'loading', true],
   ['recording', { busy: true }, 'busy', true],
   ['saving preferences', { saving: true }, 'saving', true],

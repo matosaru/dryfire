@@ -187,7 +187,7 @@ try {
       for(let i=0;i<data[1].startupPayload.length;i++) {
         const acceptedStartup = { edition: reports[1].edition, critical: {
           js: payloadBudget.startupJs,
-          css: data[0].startupPayload[i].css,
+          css: payloadBudget.critical.css,
         } };
         errors.push(...payloadViolations({edition:reports[1].edition,critical:data[1].startupPayload[i]},
           acceptedStartup).map(error=>`${name} actual startup: ${error}`));

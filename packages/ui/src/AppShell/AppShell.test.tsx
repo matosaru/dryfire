@@ -38,3 +38,11 @@ test('default static composition requires no callbacks', async () => {
   render(<AppShell />);
   await userEvent.setup().click(screen.getByRole('button', { name: 'Settings' }));
 });
+
+test('the language selector is a fifth shared control with the active locale and accessible label',async()=>{
+ const onLocaleChange=jest.fn();render(<AppShell locale="nl" labels={{languageLabel:'Taal'}} onLocaleChange={onLocaleChange}/>);
+ expect(screen.getAllByRole('navigation')).toHaveLength(2);
+ const select=screen.getByRole('combobox',{name:'Taal'});expect(select).toHaveValue('nl');
+ expect(document.querySelector('.tabs')).toHaveClass('tabs-with-language');expect(document.querySelectorAll('.tabs .tab')).toHaveLength(5);
+ await userEvent.setup().selectOptions(select,'de');expect(onLocaleChange).toHaveBeenCalledWith('de');
+});

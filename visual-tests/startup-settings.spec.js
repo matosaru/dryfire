@@ -2,6 +2,26 @@ import {test,expect} from '@playwright/test';
 import {readFileSync} from 'node:fs';
 const library=JSON.parse(readFileSync(new URL('./fixtures/library.json',import.meta.url)));
 
+test('first-gun setup keeps the bottom menu responsive and lets users change locale',async({page})=>{
+ await page.goto('/');
+ await page.evaluate(async()=>{for(const name of await caches.keys())await caches.delete(name);await new Promise(resolve=>{const request=indexedDB.deleteDatabase('dryfire-sound-trainer');request.onsuccess=request.onerror=request.onblocked=resolve;});});
+ await page.reload();
+ await expect(page.locator('#gunSetupView')).toBeVisible();
+ await expect(page.locator('.tabs .tab:enabled')).toHaveCount(4);
+ await page.locator('.tab[data-view="learn"]').click();
+ await expect(page.locator('#gunSetupView')).toBeVisible();
+ await expect(page.locator('#languageSwitcher')).toBeEnabled();
+ await page.locator('#gunName').fill('My first handgun');
+ await page.locator('input[name="gunTypeChoice"][value="Handguns"]').check();
+ await page.locator('#languageSwitcher').selectOption('de');
+ await expect(page.locator('#language')).toHaveValue('de');
+ await expect(page).toHaveURL(/\/de\/$/);
+ await expect(page.locator('#gunSetupTitle')).toHaveText('Erste Waffe hinzufügen');
+ await expect(page.locator('#languageSwitcher')).toHaveValue('de');
+ await expect(page.locator('#gunName')).toHaveValue('My first handgun');
+ await expect(page.locator('input[name="gunTypeChoice"][value="Handguns"]')).toBeChecked();
+});
+
 test('onboarding Settings stays usable without downloading its React enhancement; trained profiles still enhance',async({page})=>{
  page.on('dialog',dialog=>dialog.accept());
  const enhancements=[];

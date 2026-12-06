@@ -67,7 +67,7 @@ export async function getLibraryOverview() {
   const guns = orderGuns(rows.guns);
   return { guns, activeGun: rows[ACTIVE_GUN] ? guns.find(gun => gun.id === rows[ACTIVE_GUN]) ?? null : null,
     devicePreferences: { appearance: rows.appearance ?? 'dark', vibrationFeedback: rows.vibrationFeedback ?? false,
-      measurementSystem: normalizeMeasurementSystem(rows.measurementSystem),language:normalizeLocale(rows.language) } };
+      measurementSystem: normalizeMeasurementSystem(rows.measurementSystem),language:normalizeLocale(rows.language) },storedLanguage:rows.language };
 }
 
 export async function getActiveGun() {

@@ -6,6 +6,11 @@ navigation:
   drills: Übungen
   liveListen: Live hören
   history: Verlauf
+  language: Sprache
+  languages:
+    en: English
+    de: Deutsch
+    nl: Nederlands
 header:
   information: Informationen
   home: Startseite — Dry Fire With Ease
@@ -44,6 +49,7 @@ runtimeAudio:
   liveWorklet: Live-Hören (AudioWorklet)
   compatibility: Live-Hören (Kompatibilitätsmodus)
 runtimeMain:
+  setupGunToContinue: Füge deine Waffendaten hinzu, um Trainingsseiten zu öffnen. Die Sprache kannst du bereits ändern.
   navigationLocked: Beende die aktuelle Aktion oder speichere die Ergebnisse,
     bevor du diese Seite verlässt.
   sequenceUnavailable: Diese Sequenz ist für die ausgewählte Waffe nicht

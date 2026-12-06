@@ -8,15 +8,15 @@ type Module = { mountInformationPages: typeof mountInformationPages; mountChrome
  * Static content and delegated Back work before a chunk resolves or offline. */
 export function createInformationBridge({ onBack, onError, doc = document,
   load = () => import('./informationPages.tsx'),
-  onNavigate, canEnhance = () => true,
+  onNavigate,onLocaleChange, canEnhance = () => true,
 }: { onBack: () => void; onError: (error: unknown) => void; doc?: Document; load?: () => Promise<Module>;
-  onNavigate: (view: string) => void; canEnhance?: () => boolean }) {
+  onNavigate: (view: string) => void;onLocaleChange?:(locale:'en'|'de'|'nl')=>void; canEnhance?: () => boolean }) {
   let pages: Pages | undefined, pending: Promise<void> | undefined;
   let ready: Module | undefined;
   let full = false, disposed = false;
   let summary = doc.getElementById('aboutFeatureSummary') ?? doc.getElementById('aboutView')?.querySelector('template')?.content.getElementById('aboutFeatureSummary');
   let freeSummary = summary?.textContent ?? '';
-  const chrome = createChromeBridge(doc, onNavigate);
+  const chrome = createChromeBridge(doc, onNavigate,onLocaleChange);
   const enhance = () => {
     if (disposed || !ready) return;
     try {
