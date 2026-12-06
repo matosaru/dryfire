@@ -12,7 +12,7 @@ type Actions={onBack:()=>void;onAction:(id:string)=>void;onOpen:(record:SavedSes
 /** History owns result presentation; exact numeric drafts and optional graph/filter lifetimes are retained. */
 export function mountHistoryPage(host:Element,initial:Data,actions:Actions){
  const get=<T extends HTMLElement>(id:string)=>host.querySelector<T>('#'+id)!;
- const limit=get('maxResults').closest<HTMLElement>('.settings-row')!;
+ const limit=get('maxResults').closest<HTMLElement>('.settings-row')!,progress=get('progressSection');
  const backup=[...host.childNodes],active=host.ownerDocument.activeElement as HTMLElement|null;
  const selectIndex=[...host.querySelectorAll('select[aria-label^="Actual sound for "]')].indexOf(active as HTMLSelectElement);
  const selections=[...host.querySelectorAll<HTMLSelectElement>('select[aria-label^="Actual sound for "]')].map(node=>node.value);
