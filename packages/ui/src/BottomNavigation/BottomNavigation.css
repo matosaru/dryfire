@@ -1,10 +1,9 @@
 .tabs { display:flex;gap:3px;padding:5px;border:1px solid #2b363d;background:#10161a;border-radius:15px; }
-.tab { flex:1;min-width:0;min-height:48px;color:#8b99a9;border:0;border-radius:11px;background:transparent;cursor:pointer;font-weight:500;position:relative; }
+.tab { display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;flex:1;min-width:0;min-height:48px;padding:4px 2px;text-align:center;line-height:1.15;color:#8b99a9;border:0;border-radius:11px;background:transparent;cursor:pointer;font-weight:500;position:relative; }
 .tab.active { background:#2e241c; color:#ff9b56; }
+.tabs .nav-glyph { margin:0; }
 .tab select { position:absolute;inset:0;opacity:0; }
 .tab:focus-within { outline:auto; }
-.tabs-with-language .tab { display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:4px 2px;text-align:center;line-height:1.15; }
-.tabs-with-language .nav-glyph { margin:0; }
 .tabs-with-language .tab-language { overflow:hidden; }
 .tabs-with-language .language-select { position:absolute;inset:0;width:100%;height:100%;z-index:2;opacity:0;cursor:pointer;touch-action:manipulation; }
 .tabs-with-language .language-code { pointer-events:none; }

@@ -45,6 +45,12 @@ for (const width of [320, 390, 1024]) for (const theme of ['dark', 'light']) {
       expect(header.badgeRight).toBeLessThanOrEqual(header.toolbarLeft - 4);
       await expect(page.locator('.tabs')).toBeInViewport();
       await expect(page.locator('.tabs .tab')).toHaveCount(5);
+      for(const tab of await page.locator('.tabs .tab').all()){
+        await expect(tab).toHaveCSS('display','flex');
+        await expect(tab).toHaveCSS('flex-direction','column');
+        await expect(tab).toHaveCSS('align-items','center');
+        await expect(tab).toHaveCSS('text-align','center');
+      }
       expect(await page.locator('.tabs').evaluate(node => getComputedStyle(node).position)).toBe('fixed');
       await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
       await expect(page.locator('.tabs')).toBeInViewport();
