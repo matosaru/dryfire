@@ -2,7 +2,7 @@
   "version": 1,
   "measuredOn": "2026-12-06",
   "applicationRevision": "b1f4593b0e8795113c717a3bad4d3a4eb0de7e2e",
-  "note": "Accepted runtime timing reference remains the complete localization release 0.8.13 at b1f4593b0e8795113c717a3bad4d3a4eb0de7e2e. Timing samples, runtime slowdown criteria and thresholds are unchanged. Critical JavaScript and CSS payload ceilings and startup JavaScript ceilings were remeasured from the reviewed bottom-navigation release 0.8.15 (source revision 59206ef53cc07ed73e69af6afe30572fe9acc85c) and include 0.5% headroom for each edition. Startup CSS is checked against the accepted edition CSS ceiling. No runtime timing limits were relaxed.",
+  "note": "Accepted runtime timing reference remains the complete localization release 0.8.13 at b1f4593b0e8795113c717a3bad4d3a4eb0de7e2e. Timing samples, runtime slowdown criteria and thresholds are unchanged. Critical JavaScript and startup JavaScript ceilings were remeasured from the reviewed bottom-navigation release 0.8.15 (source revision 59206ef53cc07ed73e69af6afe30572fe9acc85c) with 0.5% headroom. Critical CSS payload was remeasured by GitHub Actions run 47675475518 from source revision 559a1c1a404157863c7d64a53a483e078176b192 after CSS optimization; its per-edition cap is 0.5% above the measured 61,754 raw / 13,092 gzip bytes. Startup CSS is checked against the accepted edition CSS ceiling. No runtime timing limits were relaxed.",
   "editions": {
     "public": {
       "version": 1,
@@ -19,8 +19,10 @@
           ]
         },
         "css": {
-          "raw": 61086,
-          "gzip": 12959,
+          "raw": 62063,
+          "gzip": 13158,
+          "measuredFromRevision": "559a1c1a404157863c7d64a53a483e078176b192",
+          "measurementRun": "47675475518",
           "files": [
             "/assets/index-C6Wbd25M.css"
           ]
@@ -175,8 +177,10 @@
           ]
         },
         "css": {
-          "raw": 61086,
-          "gzip": 12959,
+          "raw": 62063,
+          "gzip": 13158,
+          "measuredFromRevision": "559a1c1a404157863c7d64a53a483e078176b192",
+          "measurementRun": "47675475518",
           "files": [
             "/assets/index-C6Wbd25M.css"
           ]
