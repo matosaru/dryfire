@@ -212,14 +212,14 @@ async function loadDevicePreferences() {
   await applyDevicePreferences({appearance:saved,vibrationFeedback:vibration,measurementSystem,language:routeLocale});
   if(storedLanguage!==routeLocale)await setSetting('language',routeLocale);
 }
-async function applyDevicePreferences({appearance:saved,vibrationFeedback:vibration,measurementSystem,language='en',refreshLocale=true}) {
+async function applyDevicePreferences({appearance:saved,vibrationFeedback:vibration,measurementSystem,language='en',refreshLocale=true,refreshShell=true}) {
   preferenceState.theme = ['dark', 'light', 'system'].includes(saved) ? saved : 'dark';
   preferenceState.measurementSystem=normalizeMeasurementSystem(measurementSystem);
   preferenceState.language=['en','de','nl'].includes(language)?language:'en';
   preferenceState.vibration = vibration === true;
   preferenceState.rejected = false;
   applyAppearance();
-  if(refreshLocale){await loadLocale(preferenceState.language);await refreshAppShellLocale();}
+  if(refreshLocale){await loadLocale(preferenceState.language);if(refreshShell)await refreshAppShellLocale();}
   renderInstallStatus();renderDeviceCheck();renderSafetyDisclosure();
 }
 async function refreshAppShellLocale(){
@@ -350,7 +350,7 @@ async function loadActiveGun(overview) {
   const library = overview ?? await getLibraryOverview();
   activeGun = library.activeGun; guns = library.guns;
   const pathLocale=appURLs?(parseAppPath(location.pathname)?.locale??'en'):library.devicePreferences.language??'en';
-  await applyDevicePreferences({...library.devicePreferences,language:pathLocale,refreshLocale:currentLocale()!==pathLocale||!Object.keys(currentCatalog()).length});
+  await applyDevicePreferences({...library.devicePreferences,language:pathLocale,refreshLocale:currentLocale()!==pathLocale||!Object.keys(currentCatalog()).length,refreshShell:pathLocale!=='en'});
   const id = activeGun?.id;
   if (id) initializeTimedControllers();
   examples = id ? await getExamples(id) : [];
