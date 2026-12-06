@@ -831,7 +831,7 @@
   ],
   "reviewedSources": {
     "index.html": "db6d69a7b602ec83519dc35c5dca208ccc5061c45155f3046110c114a46191d5",
-    "src/main.js": "63b9528c2d55a12f91a4769c1f0709dbd0c81d9941b46d3eb97637a9582965b0",
+    "src/main.js": "5ac811b8d4a022c8c813907d2b61842e8a8a0aa67fa03f18c81ff2d591a5993a",
     "src/styles.css": "8ffd2be91b0372419a98dd631ee465b6c02368d4c6f4febff01ad78f9713ffbc",
     "src/screenNavigation.js": "e4404aacd5ea30cdba05ddd2593e00c18ab78b994f9942bc6410b99b68132a74",
     "src/practiceSession.js": "e7d955a7e05db50e7a7d3bc2da38d7488fada897bf6b8c0b7319063e7c0f37f5",
@@ -839,7 +839,7 @@
     "src/sessionController.js": "ca420248d61ebcb667ace10167ebdaae8be93fafca5d6d6407e7451ae0bebe40",
     "src/safetyGate.js": "71b6805d8981265b18118a764ea78379db1996bec4194b8fff61d01dda4edbbb",
     "src/inputLimits.js": "1aeeb5369f15b50b0510b6463537b92beb6a5d0d1763a140a0915f9b9126fbc6",
-    "src/optional/progressView.js": "285e6f5b33522e9f3b14abddb177876e188634dd3019819cfdce54cea427385b",
+    "src/optional/progressView.js": "4825c12abc6dd1b6e676a47000123a6eb9ab808565dc30eee60b8582aa66440e",
     "src/buildEdition.js": "564c90134c15e21bca974bdfa4bbb03887b6a28d756476ad0517ad1a033d1c43",
     "src/optional/customDrillEditor.js": "00e01287a7d6adaaff92dc9c45b7dcc573f1b8e468b4172c5d0caaa7fc4ef7fe",
     "src/storage.js": "3ccac1ce123193aa403afde4f74cd5469ef6ffd1a560aa2cddb1dc799c14612f",
