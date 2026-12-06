@@ -882,7 +882,7 @@
     "packages/ui/src/AppShell/AppShell.css": "54bcc912cee34e862675a5d8bb7d6f73ab2a9ee073960a95c8f315713f2a24d7",
     "packages/ui/src/AppShell/AppShell.tsx": "a30f3f07f9bb0c5dd71fc03e543137c747315caa7e9e72182b342d798de2a48b",
     "packages/ui/src/AppShell/index.ts": "fd2a7ca0f5dc81821e1b940c03b6c2fa15f73d2997aacb7f23f0a16c4e1002c3",
-    "packages/ui/src/BottomNavigation/BottomNavigation.css": "b7e596943a0ad9f3f34679206f9821c47dd4c7c38a7a8a6f9131af8946ed1c11",
+    "packages/ui/src/BottomNavigation/BottomNavigation.css": "acd9cb590cf5ab11b3bb3651119a57500c92b48fbc6b013afc11a920037544cc",
     "packages/ui/src/BottomNavigation/BottomNavigation.tsx": "ebd7e16551abeeb05f0463f0508fd10a85c8f599d34cd91c2935a7fa010cc94b",
     "packages/ui/src/BottomNavigation/index.ts": "cd44fa73fcbc57adbcb618d50ae415cca66ddeaf75552ae312d7d27a4b32fff3",
     "packages/ui/src/BrandHeader/BrandHeader.css": "24d1365b7346c90d8c0781525c16068cb2943a49eff096797847b8bc6ee901d2",
