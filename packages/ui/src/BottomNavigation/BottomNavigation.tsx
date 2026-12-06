@@ -9,12 +9,17 @@ const items = [
   { view: 'history', title: 'History', shape: <path d="M4 14h3v7H4zm7-6h3v13h-3zm7-5h3v18h-3z" /> },
 ] satisfies { view: Destination; title: string; shape: React.ReactNode }[];
 
+function NavigationItem({item,selected,label,href,onNavigate,disabled}:{item:typeof items[number];selected:string;label:string;href?:string;onNavigate?:BottomNavigationProps['onNavigate'];disabled:boolean}) {
+  const content=<><span className="nav-glyph"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">{item.shape}</svg></span>{label}</>;
+  return href
+    ? <a className={`tab${item.view===selected?' active':''}`} href={href} aria-current={item.view===selected?'page':undefined}>{content}</a>
+    : <button className={`tab${item.view===selected?' active':''}`} data-view={item.view} aria-current={item.view===selected?'page':undefined} type="button" disabled={disabled} onClick={()=>onNavigate?.(item.view)}>{content}</button>;
+}
+
 export function BottomNavigationContent({ view = 'home', disabled = false, onNavigate, hrefs,labels,locale,languageLabel='Language',languageOptions={en:'English',de:'Deutsch',nl:'Nederlands'},languageLinks,onLocaleChange }: BottomNavigationProps) {
   const selected = ['session', 'practice', 'practiceGuide'].includes(view) ? 'drills' : view;
   return <>
-    {items.map(item => hrefs?<a key={item.view} className={`tab${item.view===selected?' active':''}`} href={hrefs[item.view]} aria-current={item.view===selected?'page':undefined}><span className="nav-glyph"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">{item.shape}</svg></span>{labels?.[item.view]??item.title}</a>:<button key={item.view} className={`tab${item.view === selected ? ' active' : ''}`} data-view={item.view} aria-current={item.view === selected ? 'page' : undefined} type="button" disabled={disabled} onClick={() => onNavigate?.(item.view)}>
-      <span className="nav-glyph"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">{item.shape}</svg></span>{labels?.[item.view]??item.title}
-    </button>)}
+    {items.map(item=><NavigationItem key={item.view} item={item} selected={selected} label={labels?.[item.view]??item.title} href={hrefs?.[item.view]} onNavigate={onNavigate} disabled={disabled}/>) }
     {locale&&languageLinks?<details className="tab tab-language tab-language-menu" data-locale={locale}>
       <summary aria-label={`${languageLabel}: ${languageOptions[locale]}`}>
         <span className="nav-glyph"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg></span>
