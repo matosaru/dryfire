@@ -14,8 +14,8 @@ Estimates are active Codex engineering hours. Ranges include focused testing and
 | LSW-01 | Record approved behavior in requirements/design/approval records and update the screen registry as needed | 0.6 h | 0.4–0.8 h | Done | Not tracked |
 | LSW-02 | Add the shared fifth Language control to server/native and React-owned chrome; preserve the active screen when changing locale; disable it with locked navigation | 1.2 h | 1.0–1.6 h | Done | Not tracked |
 | LSW-03 | Add EN/DE/NL labels and tests for locale choice, persistence handoff, selected code, accessibility and fallback/lock state | 1.0 h | 0.8–1.3 h | Done | Not tracked |
-| LSW-04 | Update current visual references, generate/check docs, run full acceptance and report branch/release status | 1.0 h | 0.8–1.4 h | In progress: b CI/timing gate pending | Not tracked |
-| **Total** | **Implementation and b acceptance; no main promotion** | **3.8 h** | **3.0–5.1 h** | **Candidate ready for b; CI pending** | **Not tracked** |
+| LSW-04 | Update current visual references, generate/check docs, run full acceptance and report branch/release status | 1.0 h | 0.8–1.4 h | In progress: latest GitHub checks and PR merge pending | Not tracked |
+| **Total** | **Implementation, b acceptance and authorized main promotion** | **3.8 h** | **3.0–5.1 h** | **Candidate accepted on b; final docs CI and merge pending** | **Not tracked** |
 
 ## Acceptance checks
 
@@ -28,4 +28,4 @@ Estimates are active Codex engineering hours. Ranges include focused testing and
 
 ## Progress
 
-- 2026-12-05: User selected bottom placement after reviewing three concepts and directed implementation. Requirements, shared chrome, EN/DE/NL selector, persistence/navigation tests, versioned 0.8.15 candidate and docs are complete. Verification: 199 Jest suites / 1,385 tests, coverage ratchet, 16 smoke tests, typecheck/lint/architecture, public and preview artifact verification and payload limits pass; 26 mobile Chromium page captures and the locale-navigation interaction pass. Local timing comparison is pending because a baseline build could not be produced from the detached worktree; verify the unchanged timing gate in b CI. Push b candidate, then report observed CI; no main merge or deployment.
+- 2026-12-07: Acceptance remediation fixed missing initial native History labels and added unit/browser regression coverage. On `a085869`, GitHub push and PR validate/build, public/preview screenshot suites, and primary Chromium/WebKit timing comparisons pass; Chromium same-runner control/proof steps are completing. The earlier isolated +3.4 ms Chromium failure did not reproduce on subsequent unchanged-runtime measurements. No screenshot baseline or timing threshold changed. Version remains **0.8.15**. Final documentation accuracy update is being checked on `b`; then merge PR #57 after all required checks pass. Deployment state will be reported only if verified.
