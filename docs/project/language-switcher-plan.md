@@ -14,8 +14,8 @@ Estimates are active Codex engineering hours. Ranges include focused testing and
 | LSW-01 | Record approved behavior in requirements/design/approval records and update the screen registry as needed | 0.6 h | 0.4–0.8 h | Done | Not tracked |
 | LSW-02 | Add the shared fifth Language control to server/native and React-owned chrome; preserve the active screen when changing locale; disable it with locked navigation | 1.2 h | 1.0–1.6 h | Done | Not tracked |
 | LSW-03 | Add EN/DE/NL labels and tests for locale choice, persistence handoff, selected code, accessibility and fallback/lock state | 1.0 h | 0.8–1.3 h | Done | Not tracked |
-| LSW-04 | Update current visual references, generate/check docs, run full acceptance and report branch/release status | 1.0 h | 0.8–1.4 h | In progress: latest GitHub checks and PR merge pending | Not tracked |
-| **Total** | **Implementation, b acceptance and authorized main promotion** | **3.8 h** | **3.0–5.1 h** | **Candidate accepted on b; final docs CI and merge pending** | **Not tracked** |
+| LSW-04 | Update current visual references, generate/check docs, run full acceptance and report branch/release status | 1.0 h | 0.8–1.4 h | In progress: Chromium timing discrepancy and final PR checks pending | Not tracked |
+| **Total** | **Implementation, b acceptance and authorized main promotion** | **3.8 h** | **3.0–5.1 h** | **History parity fixed; not yet accepted for merge** | **Not tracked** |
 
 ## Acceptance checks
 
@@ -28,4 +28,4 @@ Estimates are active Codex engineering hours. Ranges include focused testing and
 
 ## Progress
 
-- 2026-12-07: Acceptance remediation fixed missing initial native History labels and added unit/browser regression coverage. On `a085869`, GitHub push and PR validate/build, public/preview screenshot suites, and primary Chromium/WebKit timing comparisons pass; Chromium same-runner control/proof steps are completing. The earlier isolated +3.4 ms Chromium failure did not reproduce on subsequent unchanged-runtime measurements. No screenshot baseline or timing threshold changed. Version remains **0.8.15**. Final documentation accuracy update is being checked on `b`; then merge PR #57 after all required checks pass. Deployment state will be reported only if verified.
+- 2026-12-07: Acceptance remediation fixed missing initial native History labels and added unit/browser regression coverage. PR run `47710774037` passed validate, public/preview screenshots and all four timing gates. The parallel push run `47710769821` failed public Chromium warm startup (35/40 slower pairs, +4.2 ms median; positive 99% interval), though its other completed gates passed. Since a previous run showed a similar isolated slowdown, removed the shared helper import from the History React page while preserving locale updates; fresh GitHub verification is pending. No screenshot baseline or timing threshold changed. Version remains **0.8.15**. Do not merge until the timing discrepancy is resolved and all required checks pass.
