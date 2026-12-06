@@ -932,7 +932,7 @@
     "apps/web/src/styles/legacy-before-settings.css": "d796631fab5158684181d488c644afeaae2d5bc8453d086c6098793e39e14426",
     "apps/web/src/app/settingsPage.tsx": "472bfd602e7f5e9f3ede88f3c825b6cc00ce829e2b0b3c1e1386c97c0848bc80",
     "apps/web/src/pages/LearnPage/LearnPage.tsx": "d41a70f0e61afb730aafdfccc4b3d1ca596004bc3277cb9859032becfb4ed66e",
-    "apps/web/src/pages/LearnPage/LearnPage.css": "1be7874e8228e2159550a7d8f41ef0c0e6cd6bfe73b481eeffc8afdd3cb8da2d",
+    "apps/web/src/pages/LearnPage/LearnPage.css": "c4d4c6ad93c4a0e928bb91f2d0cff53577cc307b144b031ecd39233efd676d09",
     "packages/ui/src/SoundCard/SoundCard.tsx": "fc753e60499ae127637591cf87b5b75ac83d8598f2d7b8124674af1735738121",
     "packages/ui/src/SoundCard/SoundCard.css": "de9362726c2df6a620ee0f4e14cd7d8a1fac0c35bdbf000103ccf954c3358856",
     "apps/web/src/app/renderLearnPage.tsx": "da03c7af80d3dcb3a8c7cbab429c322bed539a71b9d7ed751ce30be043cd649f",

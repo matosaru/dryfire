@@ -20,6 +20,8 @@ Entry: Learn tab, Home card or missing-sound link. App anchor: `learnView`. This
 
 Primary Trigger training card; a dedicated learned-sound recognition-test card; optional Draw/Rack/Magazine disclosure with per-label recognition controls; optional reset/noise/external-beep calibration disclosure. Preview, Train, Test and confirmed per-category Reset are distinct. Three compatible samples are required; 8–10 recommended. New recordings stop at ten per gun/type/category; older over-cap data remains. Capture asks for safety first.
 
+On narrow screens, the recording action spans the available card width and the replace/reset actions share a second row. This keeps localized button labels from shrinking or overlapping the primary action in German and Dutch.
+
 Functional specifications: [core](../../../requirements/core.md) · [practice-modes](../../../requirements/practice-modes.md) · [practice-improvements](../../../requirements/practice-improvements.md). These define acceptance behavior and input bounds; the layout here does not introduce a second set of requirement IDs.
 
 ## Current visual references

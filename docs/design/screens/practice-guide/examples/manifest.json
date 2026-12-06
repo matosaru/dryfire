@@ -14,7 +14,7 @@
     "packages/ui/src/BottomNavigation/BottomNavigation.css": "85cc04ac2ebbb7c0e7edcc595040bb8eff1ac51ea12cca718fff443ff826789f",
     "apps/web/src/styles/legacy-cards.css": "1859a192b56f8d040b6380ab4b85ae8317245d353ba93ab3f4715b799ef1cc54",
     "packages/ui/src/PageHeading/PageHeading.css": "17a188929d245b237da7e8832a3779beb7f3a3208acc7131d1433f3617225b5d",
-    "apps/web/src/pages/LearnPage/LearnPage.css": "1be7874e8228e2159550a7d8f41ef0c0e6cd6bfe73b481eeffc8afdd3cb8da2d",
+    "apps/web/src/pages/LearnPage/LearnPage.css": "c4d4c6ad93c4a0e928bb91f2d0cff53577cc307b144b031ecd39233efd676d09",
     "apps/web/src/pages/SoundCheckPage/SoundCheckPage.css": "0c85827e2ec528e4d392f95189115150f7e36fda235ffbe041f0271c0c84c375",
     "packages/ui/src/SoundCard/SoundCard.css": "de9362726c2df6a620ee0f4e14cd7d8a1fac0c35bdbf000103ccf954c3358856",
     "apps/web/src/styles/legacy-before-history-list.css": "f13587c5b6d6928dfc3bcce139e925529cce18f5a5b645445cb145bf3e163825",
