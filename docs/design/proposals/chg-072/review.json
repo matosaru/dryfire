@@ -1,6 +1,6 @@
 {
   "status": "reviewed implementation candidate; one representative mobile Chromium screenshot per app page type",
-  "composedCssSha256": "c9360fb10731a4f6262600a7482e20a35d18255c4179584720b1be4f99adae01",
+  "composedCssSha256": "8164907abd95245ff5b9ec2ed700666d44e8bbcec4a6d9e48655b7ab75a96d22",
   "viewport": "390x844 CSS pixels",
   "browser": "pinned Chromium 1.58.2",
   "physicalDeviceEvidence": false,
