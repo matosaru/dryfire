@@ -38,6 +38,7 @@ for(const locale of ['de','nl'])for(const width of [320,390])test(`${locale} Lea
  await page.goto(`/${locale}/settings/`);await page.locator('#importFile').setInputFiles({name:'library.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(library))});
  await expect(page.locator('#homeView')).toBeVisible();await page.goto(`/${locale}/learn/`);await expect(page.locator('#learn-title')).toBeVisible();
  const card=page.locator('#classCards [data-sound-label="trigger"]'),actions=card.locator('.class-actions');await expect(actions).toBeVisible();
+ await expect(actions).toHaveCSS('display','grid');
  const buttons=await actions.locator('button').evaluateAll(nodes=>nodes.map(node=>{const box=node.getBoundingClientRect();return {text:node.textContent?.trim(),left:box.left,right:box.right,top:box.top,bottom:box.bottom,scrollWidth:node.scrollWidth,clientWidth:node.clientWidth};}));
  expect(buttons).toHaveLength(3);for(const button of buttons){expect(button.left).toBeGreaterThanOrEqual(0);expect(button.right).toBeLessThanOrEqual(width);expect(button.scrollWidth).toBeLessThanOrEqual(button.clientWidth);}
  for(let i=0;i<buttons.length;i++)for(let j=i+1;j<buttons.length;j++)expect(buttons[i].bottom<=buttons[j].top||buttons[j].bottom<=buttons[i].top||buttons[i].right<=buttons[j].left||buttons[j].right<=buttons[i].left).toBe(true);

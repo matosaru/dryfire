@@ -1,4 +1,5 @@
 import './LearnPage.css';
+import './LearnPage.recording-actions.css';
 import {GunContext} from '@dryfire/ui/GunContext';
 import {PageHeading} from '@dryfire/ui/PageHeading';
 import type {ReactNode} from 'react';

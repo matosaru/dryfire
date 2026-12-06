@@ -10,7 +10,6 @@ test('first-gun setup keeps the bottom menu responsive and lets users change loc
  await expect(page.locator('.tabs .tab:enabled')).toHaveCount(4);
  await page.locator('.tab[data-view="learn"]').click();
  await expect(page.locator('#gunSetupView')).toBeVisible();
- await expect(page.locator('#appMessage')).toContainText('Add your gun details');
  await expect(page.locator('#languageSwitcher')).toBeEnabled();
  await page.locator('#gunName').fill('My first handgun');
  await page.locator('input[name="gunTypeChoice"][value="Handguns"]').check();

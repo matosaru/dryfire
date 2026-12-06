@@ -3,7 +3,8 @@ import { resolve, relative, dirname } from 'node:path';
 
 export const lazyStyleOwners = Object.freeze({
   'src/optional/progressView.js': Object.freeze(['packages/ui/src/ProgressContent/ProgressContent.css']),
-  'packages/ui/src/HistoryDeleteControl/HistoryDeleteControl.tsx': Object.freeze(['packages/ui/src/HistoryDeleteControl/HistoryDeleteControl.css'])
+  'packages/ui/src/HistoryDeleteControl/HistoryDeleteControl.tsx': Object.freeze(['packages/ui/src/HistoryDeleteControl/HistoryDeleteControl.css']),
+  'apps/web/src/pages/LearnPage/LearnPage.tsx': Object.freeze(['apps/web/src/pages/LearnPage/LearnPage.recording-actions.css'])
 });
 
 /** Component-owned styles already present in the startup compatibility sheet.

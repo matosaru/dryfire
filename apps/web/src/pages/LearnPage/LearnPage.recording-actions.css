@@ -1,0 +1,13 @@
+/* Keep the localized recording controls in the route's lazy CSS chunk. */
+@media(max-width:680px) {
+  html:lang(de) .class-grid .class-actions,
+  html:lang(nl) .class-grid .class-actions {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    align-items:stretch;
+  }
+  html:lang(de) .class-grid .class-actions .record-example,
+  html:lang(nl) .class-grid .class-actions .record-example { grid-column:1/-1; }
+  html:lang(de) .class-grid .class-actions .button,
+  html:lang(nl) .class-grid .class-actions .button { width:100%; min-width:0; white-space:normal; overflow-wrap:anywhere; }
+}

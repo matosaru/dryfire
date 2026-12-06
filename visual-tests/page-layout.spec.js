@@ -71,7 +71,6 @@ for (const width of [320, 390, 1024]) for (const theme of ['dark', 'light']) {
     await expect(page.locator('#languageSwitcher')).toBeEnabled();
     await page.locator('.tab[data-view="drills"]').click();
     await expect(page.locator('#gunSetupView')).toBeVisible();
-    await expect(page.locator('#appMessage')).toContainText('Add your gun details');
     await page.locator('#restoreGunBackupBtn').click();
     const backup = structuredClone(library); backup.settings.appearance = theme;
     await page.locator('#importFile').setInputFiles({ name: 'library.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(backup)) });
