@@ -402,6 +402,7 @@ function submitGun(event) { return gunLibraryCoordinator.submit(event); }
 
 function renderLegacyDrills(){
  if(activeView!=='drills'||drillsPage)return;
+ updateSequenceDescription();
  legacyDrillsPending||=Promise.all([import('./optional/renderLegacyDrillCollection.js'),import('./optional/renderLegacyCustomCatalog.js')]).then(([collection,catalog])=>{
   if(activeView!=='drills'||drillsPage)return;
   renderLegacyPracticeCatalog();
@@ -409,6 +410,11 @@ function renderLegacyDrills(){
   collection.renderLegacyDrillCollection(document,{custom:customDrillCollectionSelected,limited,creation:CAPABILITIES.customDrillCreation});
   catalog.renderLegacyCustomCatalog(document,customDrills,{drillCard,titleFor,onChoose:chooseDrill,onEdit:drill=>customEditor.open(drill)});
  }).catch(showError).finally(()=>{legacyDrillsPending=null;});
+}
+function updateSequenceDescription(){
+ const node=$('#sequenceDescription');
+ if(!node||drillsPage)return;
+ node.textContent=translate('drills',CAPABILITIES.advancedGraphs?'sequenceGroup.descriptionFull':'sequenceGroup.description');
 }
 function renderLegacyPracticeCatalog(){
  updateLegacyPracticeCatalog(document,{practiceModes:PRACTICE_MODE_IDS,translate});
@@ -490,7 +496,7 @@ async function refreshLocalizedViews(){
   await refreshAppShellLocale();
   gunLibraryCoordinator.refreshSetup();
   renderGunControls();renderPreferences();renderInstallStatus();renderDeviceCheck();renderSettingsOutcome();renderSafetyDisclosure();
-  renderClassCards();renderDrillCatalog();renderCustomCatalog();renderLiveButton();renderDrill();
+  renderClassCards();renderDrillCatalog();renderCustomCatalog();renderLiveButton();renderDrill();updateSequenceDescription();
   await Promise.all([practiceController?.refresh(),sessionController?.refresh()]);practiceGuideController?.refreshLocale();soundCheckController?.updateLocale?.();
   if(activeView==='home')renderHome().catch(showError);
   if(activeView==='history')await renderHistory();
@@ -1221,7 +1227,7 @@ async function init() {
       const full = CAPABILITIES.advancedGraphs;
       document.documentElement.dataset.featureEdition = CAPABILITIES.edition;
       gunLibraryCoordinator.setNotice(full ? 'full' : 'public');
-      if(drillsPage)drillsPage.update({sequenceFull:full});else $('#sequenceDescription').textContent=translate('drills',full?'sequenceGroup.descriptionFull':'sequenceGroup.description');
+      if(drillsPage)drillsPage.update({sequenceFull:full});else updateSequenceDescription();
       informationPages.setFull(full);
     };
     previewTesting = createPreviewTesting({ doc: document, storage,
