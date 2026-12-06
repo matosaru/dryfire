@@ -11,7 +11,7 @@
     "apps/web/src/styles/legacy-card-foundation.css": "80e3c7a80c373fe764f4cde19f02f26878133335fb798c1db7580a98eb02b74d",
     "packages/ui/src/SafetyDisclosure/SafetyDisclosure.css": "f7e523996aef9862a7b22f2814422601fd38a22f7361810d0aeba45d886c043f",
     "apps/web/src/styles/legacy-checkbox-foundation.css": "3ce8b38973f9e3c9c74d990a429b21a3316c6d14e88f86a163d89bc010530faa",
-    "packages/ui/src/BottomNavigation/BottomNavigation.css": "85cc04ac2ebbb7c0e7edcc595040bb8eff1ac51ea12cca718fff443ff826789f",
+    "packages/ui/src/BottomNavigation/BottomNavigation.css": "e5eeef15637b3251ea164cf5c445c206938d4e885625f0e1c7a8311f7a4fd767",
     "apps/web/src/styles/legacy-cards.css": "1859a192b56f8d040b6380ab4b85ae8317245d353ba93ab3f4715b799ef1cc54",
     "packages/ui/src/PageHeading/PageHeading.css": "17a188929d245b237da7e8832a3779beb7f3a3208acc7131d1433f3617225b5d",
     "apps/web/src/pages/LearnPage/LearnPage.css": "1be7874e8228e2159550a7d8f41ef0c0e6cd6bfe73b481eeffc8afdd3cb8da2d",
