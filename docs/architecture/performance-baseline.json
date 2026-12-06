@@ -2,7 +2,7 @@
   "version": 1,
   "measuredOn": "2026-12-06",
   "applicationRevision": "b1f4593b0e8795113c717a3bad4d3a4eb0de7e2e",
-  "note": "Accepted runtime timing reference remains the complete localization release 0.8.13 at b1f4593b0e8795113c717a3bad4d3a4eb0de7e2e. Timing samples, runtime slowdown criteria and thresholds are unchanged. Critical JavaScript and CSS payload ceilings were remeasured from the reviewed bottom-navigation release 0.8.15 (source revision 59206ef53cc07ed73e69af6afe30572fe9acc85c) and include 0.5% headroom for each edition. Startup CSS is checked against the accepted edition CSS ceiling; startup JavaScript and all runtime timing limits remain unchanged.",
+  "note": "Accepted runtime timing reference remains the complete localization release 0.8.13 at b1f4593b0e8795113c717a3bad4d3a4eb0de7e2e. Timing samples, runtime slowdown criteria and thresholds are unchanged. Critical JavaScript and CSS payload ceilings and startup JavaScript ceilings were remeasured from the reviewed bottom-navigation release 0.8.15 (source revision 59206ef53cc07ed73e69af6afe30572fe9acc85c) and include 0.5% headroom for each edition. Startup CSS is checked against the accepted edition CSS ceiling. No runtime timing limits were relaxed.",
   "editions": {
     "public": {
       "version": 1,
@@ -34,8 +34,8 @@
         }
       },
       "startupJs": {
-        "raw": 261132,
-        "gzip": 78817
+        "raw": 264072,
+        "gzip": 79700
       },
       "total": {
         "js": {
@@ -190,8 +190,8 @@
         }
       },
       "startupJs": {
-        "raw": 264454,
-        "gzip": 80126
+        "raw": 267384,
+        "gzip": 80969
       },
       "total": {
         "js": {
