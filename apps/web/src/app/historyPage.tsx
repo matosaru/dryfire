@@ -5,19 +5,20 @@ import {RetainedNode} from '@dryfire/ui/RetainedNode';
 import type {SavedSessionSummary} from '@dryfire/ui/SavedSessionList';
 import {HistoryPage,type HistoryState} from '../pages/HistoryPage';
 import {recognitionRows,evaluationPresentation,type RetainedEvent,type EvaluationStats} from '../features/history/presentation';
+import {updateProgressStaticLabels} from '../features/history/progressStaticLabels';
 import {subscribeLocale,translate} from '../localization/runtime.ts';
 type Data={rows:RetainedEvent[];sessions:SavedSessionSummary[];stats:EvaluationStats;gunId:string|undefined};
 type Actions={onBack:()=>void;onAction:(id:string)=>void;onOpen:(record:SavedSessionSummary)=>void;onVerify:(id:string,value:string,gunId:string|undefined)=>void;onDeleteSession:(record:SavedSessionSummary,gunId:string|undefined)=>void;onDeleteEvent:(row:{id:string},gunId:string|undefined)=>void;titleFor:(label:string)=>string;drillTitleFor:(id:string|undefined)=>string|undefined;labels:string[];actual:string[];predicted:string[]};
 /** History owns result presentation; exact numeric drafts and optional graph/filter lifetimes are retained. */
 export function mountHistoryPage(host:Element,initial:Data,actions:Actions){
  const get=<T extends HTMLElement>(id:string)=>host.querySelector<T>('#'+id)!;
- const limit=get('maxResults').closest<HTMLElement>('.settings-row')!,progress=get('progressSection');
+ const limit=get('maxResults').closest<HTMLElement>('.settings-row')!;
  const backup=[...host.childNodes],active=host.ownerDocument.activeElement as HTMLElement|null;
  const selectIndex=[...host.querySelectorAll('select[aria-label^="Actual sound for "]')].indexOf(active as HTMLSelectElement);
  const selections=[...host.querySelectorAll<HTMLSelectElement>('select[aria-label^="Actual sound for "]')].map(node=>node.value);
  let owner=initial.gunId,disposed=false,failure:unknown;
  const initialDisabled=Object.fromEntries(['clearHistoryBtn','clearSessionsBtn'].map(id=>[id,(get(id) as HTMLButtonElement).disabled]));
- const updateLabels=()=>{const label=limit.querySelector('label');if(label)label.textContent=translate('history','recognition.limitLabel');const staticLabels=[['progressTitle','progress.title'],['progressGroupLabel','progress.compareLabel'],['progressRangeLabel','progress.rangeLabel'],['progressDisclosure','progress.trendDisclosure']] as const;for(const[id,key]of staticLabels){const node=progress?.querySelector<HTMLElement>(`#${id}`);if(node)node.textContent=translate('history',key);}const compare=progress?.querySelector<HTMLSelectElement>('#progressGroup');if(compare)compare.setAttribute('aria-label',translate('history','progress.compareAriaLabel'));const range=progress?.querySelector<HTMLSelectElement>('#progressRange');if(range)for(const[value,key]of [['0','rangeAll'],['7','range7'],['30','range30']] as const){const option=range.querySelector<HTMLOptionElement>(`option[value="${value}"]`);if(option)option.textContent=translate('history',`progress.${key}`);}};
+ const updateLabels=()=>{const label=limit.querySelector('label');if(label)label.textContent=translate('history','recognition.limitLabel');updateProgressStaticLabels(host,key=>translate('history',`progress.${key}`));};
  updateLabels();
  const unsubscribeLocale=subscribeLocale(updateLabels);
  let state:HistoryState={gunName:host.querySelector('.gun-context-name')!.textContent!,contextHidden:host.querySelector('.gun-context')!.classList.contains('hidden'),texts:Object.fromEntries(['historyClearOutcome','sessionsClearOutcome'].map(id=>[id,get(id).textContent!])),disabled:{...initialDisabled,historyRecordActions:false},options:[{value:'',title:translate('history','recognition.notVerified')},...actions.labels.map(value=>({value,title:actions.titleFor(value)})),{value:'other',title:translate('history','recognition.otherNoise')}]};

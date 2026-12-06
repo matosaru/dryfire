@@ -1,9 +1,9 @@
 # Working context
 
-Updated 2026-12-06. Active request: resolve the outstanding NAV-LOCALE-REC-01 GitHub failures. Work on `b`; preserve `main`. The user requires GitHub `b` Actions for builds and verification. Full source and status history: [implementation history](../implementation-history.md).
+Updated 2026-12-07. Active task: resolve NAV-LOCALE-REC-01 acceptance failures on `b`; preserve `main` until checks pass. The user requires GitHub `b` workflows for builds and verification. Full source and status history: [implementation history](../implementation-history.md).
 
-- **Done:** `b` commit `715ea84` passed validation, all 201 public screenshots, and all four Chromium/WebKit timing gates in both editions. The English-only shell skip restored startup timings within the existing thresholds. Preview Drills handoff passes.
-- **Open:** Four preview History native-to-React screenshot comparisons still fail (dark/light × Chromium/WebKit) after chart stylesheet and computed-color checks pass. Added changed-pixel bounds and History text/height/landmark diagnostics; the next `b` run must identify the exact visual delta.
-- **Checks:** GitHub `b` validation, public screenshots, and public/preview Chromium/WebKit performance pass. Do not update screenshots or timing limits to hide the failure. No local browser/build tests.
-- **Next:** Push the History diagnostics and inspect their output, fix the remaining parity issue, then require a clean branch/PR run before main merge.
-- **Estimate:** 20–40 minutes for the next diagnosis and acceptance cycle; active time not tracked.
+- **Confirmed screenshot failure:** preview History native-to-React capture differs in dark/light Chromium and WebKit. Root cause: native retained progress controls start with blank localized labels/options/disclosure; React `HistoryPage` fills them during enhancement, adding about 130 px and changing the screenshot. The approved progress content itself is retained; no screenshot baseline or pixel threshold change is allowed.
+- **Current fix:** test-only commit `7adbdd2` requires native labels before handoff. It was pushed to `b`; GitHub run `47708124207` validation passed, pinned screenshot and performance jobs were still running at last check. Shared localized-label updater and unit coverage are prepared locally; not yet committed/pushed.
+- **Performance evidence:** public Chromium failed once with +3.4 ms warm median and a positive paired interval, then passed on the parallel workflow for the same runtime SHA. Treat as unresolved until the test-only run provides another unchanged-runtime sample; do not alter thresholds.
+- **Next:** wait for run `47708124207`, push the shared updater to `b`, then inspect its full GitHub CI/PR result. If public Chromium slowdown repeats, investigate runtime changes against the accepted 0.8.15 baseline. Promote `b` to `main` only after all required checks pass and report the released version.
+- **Estimates:** initial likely total 2h45m (range 1h50m–6h15m), including CI and promotion; active time is not tracked. Reforecast once browser/performance evidence arrives.
