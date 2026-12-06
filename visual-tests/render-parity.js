@@ -8,6 +8,10 @@ export async function captureRenderParity(page, rootSelector, selectors) {
     return {
       text: root.innerText,
       dimensions: [root.scrollWidth, root.scrollHeight],
+      layout: [root, root.parentElement, root.parentElement?.parentElement, root.parentElement?.parentElement?.parentElement].filter(Boolean).map(element => {
+        const bounds=element.getBoundingClientRect(),style=getComputedStyle(element);
+        return {selector:element.id?`#${element.id}`:element.className?.toString()||element.tagName.toLowerCase(),rect:[bounds.x,bounds.y,bounds.width,bounds.height].map(value=>Math.round(value*100)/100),client:[element.clientWidth,element.clientHeight],scroll:[element.scrollWidth,element.scrollHeight],display:style.display,height:style.height,minHeight:style.minHeight,maxHeight:style.maxHeight,overflowY:style.overflowY,flex:style.flex,position:style.position};
+      }),
       landmarks: landmarks.map(selector => {
         const element = document.querySelector(selector);
         if (!element) throw new Error(`Missing render parity landmark: ${selector}`);
