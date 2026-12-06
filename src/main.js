@@ -2,7 +2,7 @@ import {registerReleaseWorker} from './serviceWorkerRegistration.js';
 import {createGunLibraryCoordinator} from './gunLibraryCoordinator.js';
 import {createPreferenceState,createPreferenceActions} from './preferenceCoordinator.js';
 import {normalizeMeasurementSystem} from './measurementUnits.js';
-import {loadLocale} from '../apps/web/src/localization/runtime.ts';
+import {currentCatalog,currentLocale,loadLocale} from '../apps/web/src/localization/runtime.ts';
 import {startGunPreferenceReads} from './gunPreferenceReads.js';
 import {parseAppPath,isAppPath,appPathFor,appTitleFor,isIndexableAppPath,setupForGuide} from './appPaths.js';
 import {selectNode,setNodeText,setNodeDisabled} from './domUpdates.js';
@@ -212,15 +212,14 @@ async function loadDevicePreferences() {
   await applyDevicePreferences({appearance:saved,vibrationFeedback:vibration,measurementSystem,language:routeLocale});
   if(storedLanguage!==routeLocale)await setSetting('language',routeLocale);
 }
-async function applyDevicePreferences({appearance:saved,vibrationFeedback:vibration,measurementSystem,language='en'}) {
+async function applyDevicePreferences({appearance:saved,vibrationFeedback:vibration,measurementSystem,language='en',refreshLocale=true}) {
   preferenceState.theme = ['dark', 'light', 'system'].includes(saved) ? saved : 'dark';
   preferenceState.measurementSystem=normalizeMeasurementSystem(measurementSystem);
   preferenceState.language=['en','de','nl'].includes(language)?language:'en';
   preferenceState.vibration = vibration === true;
   preferenceState.rejected = false;
   applyAppearance();
-  await loadLocale(preferenceState.language);
-  await refreshAppShellLocale();
+  if(refreshLocale){await loadLocale(preferenceState.language);await refreshAppShellLocale();}
   renderInstallStatus();renderDeviceCheck();renderSafetyDisclosure();
 }
 async function refreshAppShellLocale(){
@@ -351,7 +350,7 @@ async function loadActiveGun(overview) {
   const library = overview ?? await getLibraryOverview();
   activeGun = library.activeGun; guns = library.guns;
   const pathLocale=appURLs?(parseAppPath(location.pathname)?.locale??'en'):library.devicePreferences.language??'en';
-  await applyDevicePreferences({...library.devicePreferences,language:pathLocale});
+  await applyDevicePreferences({...library.devicePreferences,language:pathLocale,refreshLocale:currentLocale()!==pathLocale||!Object.keys(currentCatalog()).length});
   const id = activeGun?.id;
   if (id) initializeTimedControllers();
   examples = id ? await getExamples(id) : [];
@@ -656,14 +655,7 @@ function resolveRoute(route) {
   if(typeof preferenceState!=='undefined'&&locale!==preferenceState.language){return loadLocale(locale).then(()=>{preferenceState.language=locale;return setSetting('language',locale);}).then(async()=>{await refreshLocalizedViews();return routeFor(resolved);});}
   return routeFor(resolved);
 }
-function switchView(name) {
-  if ((!activeGun || activeGun.needsDetails) && !['gunSetup','guns','settings','about','contact'].includes(name) && !(name==='practiceGuide'&&practiceGuideController?.current()?.publicEntry)) {
-    openGunSetup(activeGun);
-    setMessage(translate('common','runtimeMain.setupGunToContinue'));
-    return;
-  }
-  return screenNavigation ? screenNavigation.navigate(routeFor(name)) : displayView(name);
-}
+function switchView(name) { return screenNavigation ? screenNavigation.navigate(routeFor(name)) : displayView(name); }
 function goBack(fallback = 'home') { return screenNavigation ? screenNavigation.back(routeFor(fallback)) : switchView(fallback); }
 function displayView(name) {
   if (busy || profileLoading || !PAGE_IDS.includes(name)) return;
